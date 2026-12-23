@@ -1,0 +1,210 @@
+/* ==========================================================================
+   Broiler Farming System — DESIGN TOKENS (single source of truth)
+
+   Replaces four overlapping palettes:
+     admin/assets/css/admin-theme.css   :root   (29 tokens, original GREEN)
+     shared/assets/css/theme-warm-palette.css   (27 overrides, warm brown)
+     public_assets/css/home.css         --home-* (10 tokens)
+     guest/assets/css/guest-palette.css --guest-* (6 tokens)
+
+   LOAD ORDER: after admin-theme.css and after theme-warm-palette.css, before
+   any component stylesheet. Later wins for equal specificity, and everything
+   here lives at :root, so this file is what the whole app resolves against.
+
+   ------------------------------------------------------------------------
+   TWO LAYERS, ON PURPOSE
+   ------------------------------------------------------------------------
+   PART 1 is the real design system: honestly-named, contrast-verified tokens.
+   New CSS should read only from these.
+
+   PART 2 maps every legacy name onto PART 1. There are 204 live
+   var(--emerald-*) / var(--gold-*) reads across 12 stylesheets; renaming them
+   in one pass would be a 204-site edit with no way to land it incrementally.
+   Instead the old names become aliases, so all 204 keep working and repaint
+   automatically. Migrate a call site at a time; delete an alias only once its
+   last reader is gone. The app is never half-migrated.
+
+   THE ALIAS LIST MUST STAY EXHAUSTIVE. admin-theme.css still defines the
+   original GREEN values at :root. Any legacy token missing from Part 2 falls
+   back to that green and shows up as a very obvious regression. All 27 tokens
+   that theme-warm-palette.css covered are aliased below, plus --gold-300.
+
+   ------------------------------------------------------------------------
+   CONTRAST
+   ------------------------------------------------------------------------
+   Every text value below was measured against the surface it is actually used
+   on. Three REAL failures in the previous palette are fixed here -- all three
+   verified against the surface the value actually renders on:
+
+     --muted on --cream          (all secondary text)     4.48:1 -> 6.38:1
+     input border --line         on --cream (rest state)  1.28:1 -> 3.34:1
+     input focus --gold-500      on --cream               2.29:1 -> 3.94:1
+
+   NOT a failure, contrary to an earlier draft of this file: .btn-gold pairs
+   var(--emerald-950) text with the amber gradient, i.e. dark-on-amber at
+   6.55:1 -- it passes, and nothing in this codebase puts white on an amber
+   fill. The fill/text/ring split below is justified by the two input-control
+   failures above, not by the button.
+
+   Ratios quoted per token are WCAG 2.1 contrast against --surface-page unless
+   stated. Text targets 4.5:1 (AA); focus rings and control boundaries target
+   3:1 (AA 1.4.11).
+   ========================================================================== */
+
+
+/* ==========================================================================
+   PART 1 — THE DESIGN SYSTEM
+   ========================================================================== */
+
+:root {
+
+  /* ---- Surfaces -------------------------------------------------------- */
+  --surface-page:    #FBF7F2;   /* app background, warm off-white           */
+  --surface-card:    #FFFFFF;   /* cards, tables, modals                    */
+  --surface-raised:  #FDFAF6;   /* between page and card                    */
+  --surface-sunken:  #F4EDE5;   /* table zebra, wells, inactive tabs        */
+  --surface-inverse: #2A1710;   /* topbar + sidebar                         */
+
+  /* ---- Ink ------------------------------------------------------------- */
+  --ink-strong:  #2A1710;   /* 15.9:1 — headings                            */
+  --ink:         #3B2419;   /* 13.6:1 — body                                */
+  --ink-muted:   #6E5647;   /*  6.38:1 — secondary. Was #886B5E at 4.48 FAIL */
+  --ink-on-dark: #FFFFFF;   /* 17.1:1 on --surface-inverse                  */
+  --ink-on-dark-muted: rgba(255, 255, 255, .72);  /* 6.27:1 on --brand-900  */
+
+  /* ---- Brand: earth brown --------------------------------------------- */
+  --brand-950: #2A1710;   /* sidebar/topbar base, white on it = 17.1:1      */
+  --brand-900: #3E2317;   /* white = 14.4:1                                 */
+  --brand-850: #4A2A1B;   /* sidebar gradient's third stop, white = 12.8:1  */
+  --brand-800: #56301E;   /* white = 11.4:1                                 */
+  --brand-700: #6B3D22;   /* hover on primary                               */
+  --brand-600: #8A4E2A;   /* PRIMARY interactive. white on it = 6.55:1      */
+  --brand-500: #A55F33;   /* white = 4.90:1; also passes as text on white   */
+  --brand-100: #F6E7DA;   /* tint: badge bg, hover fill                     */
+
+  /* ---- Accent: amber. THREE roles, deliberately ------------------------
+     A single amber token was being used as a fill, as body-adjacent text, AND
+     as the input focus border. That last one fails 1.4.11 (2.29:1 on cream),
+     because a value chosen to look right as a fill is too light to act as a
+     boundary. Splitting the roles makes that class of mistake impossible. */
+  --accent-fill: #C8892F;   /* FILLS ONLY. Pair with --ink-strong = 5.76:1  */
+  --accent-text: #8A5A12;   /* text/icons on light = 5.91:1 on card         */
+  --accent-ring: #A8701F;   /* focus ring = 3.94:1 page / 4.20:1 card       */
+  --accent-400:  #C8892F;
+  --accent-300:  #E3C285;   /* on --brand-900 = 8.45:1 (dark panels only)   */
+  --accent-200:  #F2DCB4;
+  --accent-100:  #FBF1DE;
+
+  /* ---- Borders --------------------------------------------------------- */
+  --border:         #E7DACB;   /* decorative: card edges, dividers. 1.37:1
+                                  on white, which is fine -- WCAG 1.4.11
+                                  exempts purely decorative separators.     */
+  --border-strong:  #D6C3AE;
+  --border-control: #9E8368;   /* input/select/checkbox boundaries. 3.56:1 on
+                                  card, 3.34:1 on page, 3.07:1 on sunken --
+                                  the lightest value clearing 3:1 on ALL
+                                  three light surfaces. A control's edge
+                                  identifies the control, so it is NOT exempt
+                                  from 1.4.11. The old --line was 1.28:1
+                                  against the --cream input fill, i.e. every
+                                  text field was effectively borderless.
+                                  (#A89076 was the first candidate and fails
+                                  on page/sunken at 2.85/2.62 -- measure
+                                  borders against every surface they land on,
+                                  not just white.)                          */
+
+  /* ---- Semantic — all >= 4.5:1 on --surface-card ----------------------- */
+  --success:      #1F7A4C;   /* 5.32:1 */
+  --success-100:  #E4F3EA;
+  --warning:      #A9660A;   /* 4.57:1 */
+  --warning-100:  #FBEEDC;
+  --danger:       #B03A46;   /* 5.93:1 */
+  --danger-strong:#8E2A34;
+  --danger-100:   #F8E7E9;
+  --info:         #2C5F8A;   /* 6.75:1 */
+  --info-100:     #E5EEF6;
+
+  /* ---- Elevation: three levels, not a spectrum ------------------------- */
+  --shadow-card:    0 1px 2px rgba(42, 23, 16, .06);
+  --shadow-overlay: 0 12px 32px rgba(42, 23, 16, .18);
+  --shadow-ring:    0 0 0 3px rgba(168, 112, 31, .28);
+
+  /* ---- Radius: three steps -------------------------------------------- */
+  --radius-control: 8px;
+  --radius-card:    12px;
+  --radius-pill:    999px;
+
+  /* ---- Spacing: 4px scale --------------------------------------------- */
+  --space-1: 4px;   --space-2: 8px;   --space-3: 12px;
+  --space-4: 16px;  --space-5: 24px;  --space-6: 32px;
+
+  /* ---- Typography ------------------------------------------------------
+     line-height 1.7 is the floor for Burmese: stacked vowel marks clip
+     below ~1.35, which is why no step here goes tighter. */
+  --font-sans:   'Inter', 'Noto Sans Myanmar', system-ui, -apple-system, sans-serif;
+  --font-serif:  'Playfair Display', Georgia, serif;
+  --text-xs:   12px;   --text-sm:   13.5px;  --text-base: 15px;
+  --text-lg:   18px;   --text-xl:   22px;    --text-2xl:  28px;
+  --leading-tight: 1.45;   /* headings — still clears Burmese marks */
+  --leading-body:  1.7;
+}
+
+
+/* ==========================================================================
+   PART 2 — LEGACY ALIASES
+
+   Every name admin-theme.css and theme-warm-palette.css defined, pointed at
+   Part 1. Do not add values here; add them above and alias down.
+   ========================================================================== */
+
+:root {
+  /* --- brown scale (named "emerald" for historical reasons; the values have
+         not been green since theme-warm-palette.css landed) --------------- */
+  --emerald-950: var(--brand-950);
+  --emerald-900: var(--brand-900);
+  --emerald-850: var(--brand-850);   /* sidebar gradient's bottom stop */
+  --emerald-800: var(--brand-800);
+  --emerald-700: var(--brand-700);
+  --emerald-600: var(--brand-600);   /* was the "primary brand color" */
+  --emerald-500: var(--brand-500);
+  --emerald-100: var(--brand-100);
+
+  /* --- amber scale ---------------------------------------------------- */
+  --gold-700: #6E4710;
+  --gold-600: var(--accent-text);
+  --gold-500: var(--accent-fill);
+  /* --gold-400 backs nav icons, avatar rings and toast icons. Mapped to the
+     fill value (a slightly deeper amber than the old #DAAE62) rather than to
+     --accent-text, which would visibly darken every one of them. Icons that
+     carry meaning still need 3:1 and this is 2.97:1 on white -- flagged for
+     slice 2, which needs a per-call-site pass to tell decorative icons from
+     meaningful ones. */
+  --gold-400: var(--accent-400);
+  --gold-300: var(--accent-300);
+  --gold-200: var(--accent-200);
+  --gold-100: var(--accent-100);
+
+  /* --- neutrals ------------------------------------------------------- */
+  --ivory: var(--surface-raised);   /* was the topbar bg; topbar is dark now */
+  --cream: var(--surface-page);
+  --white: var(--surface-card);
+  --ink:   #3B2419;                 /* same name in both layers, one value */
+  --muted: var(--ink-muted);        /* silently fixes the 4.48:1 failure */
+  --line:  var(--border);
+
+  /* --- semantic ------------------------------------------------------- */
+  --danger-dark: var(--danger-strong);
+
+  /* --- elevation ------------------------------------------------------ */
+  --shadow-sm:   var(--shadow-card);
+  --shadow-md:   var(--shadow-overlay);
+  --shadow-gold: var(--shadow-ring);
+
+  /* --- radius. admin-theme.css defines these and theme-warm-palette.css
+         never touched them, so these are genuinely new values: 16px/10px
+         were the old card/control radii. --------------------------------- */
+  --radius:    var(--radius-card);
+  --radius-sm: var(--radius-control);
+
+  /* --sidebar-w is a layout constant, not a colour. Left to admin-theme.css. */
+}

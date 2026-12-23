@@ -1,0 +1,1347 @@
+/* ==========================================================================
+   Broiler Farming System — Admin Frontend
+   Theme: Classic Emerald & Gold
+   Shared by every page under /admin/*.html
+   ========================================================================== */
+
+:root{
+  --emerald-950:#041e18;
+  --emerald-900:#06332a;
+  --emerald-850:#0a4638;
+  --emerald-800:#0b4d3e;
+  --emerald-700:#0f6650;
+  --emerald-600:#148063;
+  --emerald-500:#1a9b76;
+  --emerald-100:#e3f3ec;
+
+  --gold-700:#8f6a1c;
+  --gold-600:#b98d2a;
+  --gold-500:#d4af37;
+  --gold-400:#e3c669;
+  --gold-200:#f2e2ae;
+  --gold-100:#faf3e0;
+
+  --ivory:#fbf8f1;
+  --cream:#f5f0e4;
+  --ink:#1c2b26;
+  --muted:#6b7d76;
+  --line:#e4dcc8;
+
+  --danger:#9a2f2f;
+  --danger-dark:#7a2323;
+  --danger-100:#fbe9e7;
+
+  --white:#ffffff;
+  --shadow-sm:0 2px 8px rgba(6,51,42,.06);
+  --shadow-md:0 10px 30px rgba(6,51,42,.10);
+  --shadow-gold:0 6px 18px rgba(212,175,55,.25);
+  --radius:16px;
+  --radius-sm:10px;
+  --sidebar-w:276px;
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html,body{height:100%;}
+body{
+  margin:0;
+  font-family:'Inter','Noto Sans Myanmar',system-ui,-apple-system,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.brand-name{
+  font-family:'Playfair Display','Noto Sans Myanmar',serif;
+}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;}
+img{max-width:100%;display:block;}
+
+/* ---------- Shell layout ---------- */
+.admin-shell{display:flex;min-height:100vh;}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  width:var(--sidebar-w);
+  flex-shrink:0;
+  background:linear-gradient(180deg,var(--emerald-950) 0%,var(--emerald-900) 55%,var(--emerald-850) 100%);
+  color:var(--gold-100);
+  display:flex;
+  flex-direction:column;
+  position:fixed;
+  top:0;left:0;bottom:0;
+  border-right:1px solid rgba(212,175,55,.25);
+  z-index:40;
+  transition:transform .25s ease;
+}
+.sidebar-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:26px 22px;
+  border-bottom:1px solid rgba(212,175,55,.18);
+}
+/* Small, flat rounded-square icon tile -- reverted from the larger
+   embossed/gradient "medallion" treatment, which read as an oversized
+   image rather than a compact brand mark next to the title. */
+.sidebar-brand .brand-icon{
+  width:34px;height:34px;
+  border-radius:9px;
+  background:var(--gold-500);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--emerald-950);
+  flex-shrink:0;
+  overflow:hidden;
+}
+.sidebar-brand .brand-icon img{
+  width:100%;height:100%;
+  object-fit:cover;
+}
+.sidebar-brand .brand-name{
+  font-family:'Playfair Display','Noto Sans Myanmar',serif;
+  font-size:23px;
+  font-weight:700;
+  letter-spacing:.03em;
+  color:var(--gold-200);
+  line-height:1.15;
+  white-space:nowrap;
+  text-shadow:0 1px 0 rgba(0,0,0,.35);
+}
+.sidebar-brand .brand-tag{
+  font-family:'Noto Serif Myanmar','Noto Sans Myanmar',serif;
+  font-size:11.5px;
+  letter-spacing:.03em;
+  color:rgba(250,243,224,.6);
+  margin-top:3px;
+}
+
+.sidebar-nav{
+  flex:1;
+  overflow-y:auto;
+  padding:18px 14px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.sidebar-section-label{
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:rgba(250,243,224,.4);
+  padding:14px 12px 6px;
+}
+.nav-link{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 14px;
+  border-radius:10px;
+  color:rgba(250,243,224,.82);
+  font-size:14.5px;
+  font-weight:500;
+  border-left:3px solid transparent;
+  transition:background .15s ease,color .15s ease;
+  position:relative;
+}
+.nav-link i{width:18px;text-align:center;color:var(--gold-400);font-size:15px;}
+.nav-link:hover{background:rgba(212,175,55,.10);color:var(--gold-100);}
+.nav-link.active{
+  background:linear-gradient(90deg,rgba(212,175,55,.20),rgba(212,175,55,.05));
+  border-left-color:var(--gold-500);
+  color:var(--white);
+  font-weight:700;
+}
+.nav-link.active i{color:var(--gold-500);}
+.nav-link.disabled{
+  cursor:not-allowed;
+  opacity:.45;
+  pointer-events:auto;
+}
+.nav-link.disabled:hover{background:transparent;color:rgba(250,243,224,.82);}
+
+.sidebar-footer{
+  padding:16px 14px 20px;
+  border-top:1px solid rgba(212,175,55,.18);
+}
+.sidebar-footer .nav-link.nav-link-logout i{color:#e7a6a0;}
+
+/* ---------- Main column ---------- */
+.main{
+  margin-left:var(--sidebar-w);
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+}
+
+/* ---------- Topbar ---------- */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  background:var(--ivory);
+  border-bottom:1px solid var(--line);
+  padding:16px 30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  box-shadow:var(--shadow-sm);
+}
+.topbar-title h1{
+  margin:0;
+  font-size:22px;
+  color:var(--emerald-900);
+  font-weight:700;
+}
+.topbar-title p{
+  margin:2px 0 0;
+  font-size:13px;
+  color:var(--muted);
+}
+/* Pages that set no topbarSubMy render an empty <p> -- drop it so it doesn't
+   spend its top margin pushing the title off-centre. */
+.topbar-title p:empty{display:none;}
+.menu-toggle{
+  display:none;
+  background:none;border:none;font-size:20px;color:var(--emerald-900);cursor:pointer;
+}
+.topbar-actions{display:flex;align-items:center;gap:18px;}
+
+/* language switcher */
+.lang-switch{
+  display:inline-flex;
+  border:1.5px solid var(--gold-500);
+  border-radius:999px;
+  overflow:hidden;
+  background:var(--white);
+}
+.lang-switch button{
+  border:none;
+  background:transparent;
+  padding:6px 14px;
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--emerald-800);
+  cursor:pointer;
+  transition:background .15s ease,color .15s ease;
+}
+.lang-switch button.active{
+  background:linear-gradient(135deg,var(--gold-500),var(--gold-600));
+  color:var(--emerald-950);
+}
+
+.admin-profile{display:flex;align-items:center;gap:10px;}
+.admin-profile .avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--emerald-600),var(--emerald-800));
+  color:var(--gold-300,var(--gold-400));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;
+  border:2px solid var(--gold-500);
+}
+.admin-profile .name{font-size:13.5px;font-weight:600;color:var(--ink);}
+.admin-profile .role{font-size:11.5px;color:var(--muted);}
+
+/* ---------- Content ---------- */
+.content{padding:28px 30px 60px;}
+
+/* ---------- Cards / generic ---------- */
+.card{
+  background:var(--white);
+  border-radius:var(--radius);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+
+/* Stat cards (dashboard) */
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:18px;
+  margin-bottom:28px;
+}
+.stat-card{
+  background:var(--white);
+  border-radius:var(--radius);
+  padding:20px;
+  position:relative;
+  overflow:hidden;
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.stat-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--emerald-600),var(--gold-500));
+}
+.stat-card .stat-icon{
+  width:42px;height:42px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--emerald-100);color:var(--emerald-700);
+  font-size:18px;margin-bottom:14px;
+}
+.stat-card .stat-value{font-size:26px;font-weight:800;color:var(--emerald-900);}
+.stat-card .stat-label{font-size:13px;color:var(--muted);margin-top:2px;}
+.stat-card .stat-trend{font-size:12px;margin-top:10px;color:var(--emerald-600);font-weight:600;}
+.stat-card-link{
+  display:block;
+  cursor:pointer;
+  transition:box-shadow .15s ease, transform .15s ease;
+}
+.stat-card-link:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+
+.section-heading{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:6px 0 16px;
+}
+.section-heading h2{margin:0;font-size:18px;color:var(--emerald-900);}
+.section-heading .view-all{font-size:13px;font-weight:700;color:var(--gold-700);}
+.section-heading .view-all:hover{text-decoration:underline;}
+
+/* ---------- Page header (posts page) ---------- */
+.page-header{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:22px;
+}
+.page-header h1{margin:0 0 4px;font-size:23px;color:var(--emerald-900);}
+.page-header h2{margin:0 0 4px;font-size:19px;color:var(--emerald-900);}
+.page-header p{margin:0;color:var(--muted);font-size:13.5px;}
+/* Several pages let the topbar carry the title and leave .page-header as an
+   empty placeholder (or one holding only an HTML comment). Left alone it
+   still burns its 22px bottom margin and pushes the toolbar out of
+   alignment with the pages that do use a header. */
+.page-header:empty{display:none;}
+/* On those same pages the header holds nothing but the primary action, and
+   justify-content:space-between parks a lone child on the left -- which reads
+   as a stray button. Push it back to the right edge where the action lives on
+   every page that does have a title beside it. */
+.page-header > .btn:only-child,
+.page-header > .page-header-actions:only-child{margin-left:auto;}
+
+.toolbar{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.filter-tabs{
+  display:inline-flex;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:4px;
+  gap:2px;
+}
+.filter-tabs button{
+  border:none;background:transparent;
+  padding:8px 16px;
+  font-size:13px;font-weight:600;
+  color:var(--muted);
+  border-radius:999px;
+  cursor:pointer;
+  transition:background .15s ease,color .15s ease;
+}
+.filter-tabs button.active{
+  background:linear-gradient(135deg,var(--emerald-700),var(--emerald-900));
+  color:var(--gold-200);
+}
+.search-box{
+  display:flex;align-items:center;gap:8px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:9px 16px;
+  min-width:240px;
+  flex:1;
+  max-width:340px;
+}
+.search-box i{color:var(--muted);}
+.search-box input{
+  border:none;outline:none;background:transparent;
+  font-size:13.5px;width:100%;color:var(--ink);
+}
+.results-count{margin-left:auto;font-size:12.5px;color:var(--muted);}
+
+/* ---------- Posts feed ---------- */
+.posts-feed{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(340px,1fr));
+  gap:18px;
+}
+.post-card{
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:18px;
+  box-shadow:var(--shadow-sm);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  transition:box-shadow .15s ease,transform .15s ease;
+}
+.post-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.post-card-head{display:flex;align-items:center;gap:12px;}
+.post-avatar{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--emerald-600),var(--emerald-900));
+  color:var(--gold-300,var(--gold-400));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:14px;flex-shrink:0;
+  border:2px solid var(--gold-400);
+}
+.post-user{flex:1;min-width:0;}
+.post-user .name{font-size:14px;font-weight:700;color:var(--ink);}
+.post-user .time{font-size:12px;color:var(--muted);}
+.post-type-badge{
+  font-size:10.5px;font-weight:700;letter-spacing:.03em;
+  padding:4px 10px;border-radius:999px;white-space:nowrap;
+}
+.post-type-badge.sale{background:var(--emerald-100);color:var(--emerald-700);}
+.post-type-badge.request{background:var(--gold-100);color:var(--gold-700);}
+
+.post-title{font-size:15.5px;font-weight:700;color:var(--emerald-900);margin:0;}
+.post-content{font-size:13.5px;line-height:1.55;color:#3d473f;margin:0;}
+
+.post-meta{display:flex;flex-wrap:wrap;gap:8px;}
+.post-chip{
+  font-size:12px;font-weight:600;
+  background:var(--cream);border:1px solid var(--line);
+  padding:5px 11px;border-radius:8px;color:var(--emerald-800);
+}
+
+/* A muted/dark treatment for a record that isn't currently "live" -- a
+   PENDING post, a lapsed licence, a cancelled batch, a rejected payment.
+   Generic (not scoped to .post-card) so both the standalone post card and
+   the profile-accordion rows below can use it. */
+.is-inactive{
+  filter:grayscale(.55) brightness(.94);
+  position:relative;
+}
+.is-inactive::before{
+  content:'';
+  position:absolute;inset:0;
+  background:rgba(20,18,14,.16);
+  border-radius:inherit;
+  pointer-events:none;
+}
+.post-card-rejection{
+  display:flex;align-items:flex-start;gap:6px;
+  background:var(--danger-100);
+  border:1px solid rgba(154,47,47,.25);
+  border-radius:8px;
+  padding:8px 10px;
+  font-size:12.5px;
+  line-height:1.5;
+  color:var(--danger);
+  margin-top:8px;
+}
+.post-card-rejection i{flex-shrink:0;margin-top:1px;}
+
+/* ---------- Admin User Profile: Content & Activity tabs ----------
+   user-profile-page.js renders every tab (posts/feedback/farms/batches/
+   licenses/payments/warnings) as this same accordion: a one-line collapsed
+   header, expanding in place to the record's full detail on click. One
+   shared component instead of seven bespoke list layouts, so every category
+   opens the same way. */
+.profile-accordion-item{
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+  margin-bottom:8px;
+  overflow:hidden;
+  background:var(--white);
+}
+.profile-accordion-header{
+  width:100%;
+  display:flex;align-items:center;gap:10px;
+  padding:12px 14px;
+  background:none;border:none;
+  cursor:pointer;
+  text-align:left;
+  font-size:13px;
+  color:var(--ink);
+}
+.profile-accordion-header:hover{background:var(--cream);}
+.profile-accordion-title{
+  flex:1;min-width:0;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.profile-accordion-summary{
+  color:var(--muted);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  max-width:320px;
+}
+.profile-accordion-date{
+  color:var(--muted);font-size:11.5px;white-space:nowrap;flex-shrink:0;
+}
+.profile-accordion-caret{
+  color:var(--muted);font-size:12px;
+  transition:transform .15s ease;
+  flex-shrink:0;
+}
+.profile-accordion-item.open .profile-accordion-caret{transform:rotate(180deg);}
+.profile-accordion-body{
+  display:none;
+  padding:0 14px 14px;
+  border-top:1px solid var(--line);
+  padding-top:12px;
+}
+.profile-accordion-item.open .profile-accordion-body{display:block;}
+
+.profile-detail-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));
+  gap:10px;
+  margin-bottom:8px;
+}
+.profile-detail-field{font-size:12.5px;}
+.profile-detail-field .label{
+  display:block;margin-bottom:2px;
+  color:var(--muted);text-transform:uppercase;letter-spacing:.03em;font-size:10.5px;
+}
+.profile-detail-field .value{font-weight:600;color:var(--ink);}
+
+.profile-subrows-title{
+  font-size:11px;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.03em;
+  margin:10px 0 6px;
+}
+.profile-subrow{
+  display:flex;align-items:center;gap:10px;
+  padding:6px 0;
+  border-bottom:1px solid var(--line);
+  font-size:12.5px;
+}
+.profile-subrow:last-child{border-bottom:none;}
+.profile-subrow > span:first-child{flex:1;min-width:0;font-weight:600;}
+
+.post-card-footer{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;
+  gap:10px;
+  padding-top:10px;
+  border-top:1px dashed var(--line);
+}
+
+/* Wraps the approve/reject buttons in posts-page.js's moderationActions().
+   Without this, the two buttons sit in a plain block-level div and wrap
+   like inline text when the card is too narrow -- landing at whatever
+   width their own label happens to need instead of matching each other.
+   flex-wrap stays "nowrap" and there's no min-width -- the pair shrinks
+   together to fit the card rather than one dropping to its own line. */
+.post-card-actions{
+  display:flex;flex-wrap:nowrap;gap:8px;
+}
+.post-card-actions .btn{
+  flex:1 1 0;justify-content:center;
+  padding-left:10px;padding-right:10px;
+  white-space:nowrap;
+}
+
+/* ---------- Breed cards (admin breeds.jsp) ----------
+   The breeds list is reference data an admin scans by eye -- a bird is
+   recognised from its photo long before its name is read -- so it is a card
+   grid rather than a row of table cells with a 45px thumbnail in them.
+   Deliberately its own component and not .post-card: a post card leads with
+   an author avatar and has no image banner, and bending it into this shape
+   would make both worse. */
+/* Articles reuse this exact card shape (requirement: "same card design as
+   Chicken Breeds"). Aliased onto the same rules rather than copied, so the two
+   grids cannot drift apart -- an .article-card differs only in what it puts
+   inside: a category badge instead of a family badge, and no stat chips. */
+.breed-grid,
+.article-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(272px,1fr));
+  gap:18px;
+}
+.breed-card,
+.article-card{
+  display:flex;
+  flex-direction:column;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+  transition:box-shadow .15s ease, transform .15s ease;
+}
+.breed-card:hover,
+.article-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+
+/* Fixed aspect ratio so a grid row's cards line up whatever the source image
+   is shaped like. */
+.breed-card-media,
+.article-card-media{
+  position:relative;
+  aspect-ratio:16/10;
+  background:var(--cream);
+  overflow:hidden;
+}
+.breed-card-media img,
+.article-card-media img{width:100%;height:100%;object-fit:cover;}
+/* The thumbnail's <img> is wrapped in a plain <a target="_blank"> (see
+   renderBreedCard in breeds-page.js) that opens the full-size image
+   natively -- no JS, no modal. The anchor needs to be a block filling the
+   media box, or the img's width/height:100% above has nothing to size
+   against. */
+.breed-card-media a{display:block;width:100%;height:100%;}
+.breed-card-thumb{cursor:pointer;transition:filter .15s ease;}
+.breed-card-thumb:hover{filter:brightness(.92);}
+
+/* Post detail modal's photo (posts.jsp) -- same click-to-lightbox
+   affordance as .breed-card-thumb above. */
+.post-detail-photo-clickable{cursor:pointer;transition:filter .15s ease;}
+.post-detail-photo-clickable:hover{filter:brightness(.92);}
+/* Placeholder for a breed with no photo. The old table pointed <img> at
+   /admin/assets/images/default-chicken.png, which is not a file that exists
+   in this project -- so every breed without an image rendered a broken-image
+   icon. Drawing the fallback in CSS means there is no file to go missing. */
+.breed-card-media-empty,
+.article-card-media-empty{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--cream),var(--gold-100));
+  color:var(--gold-600);
+  font-size:34px;
+}
+/* Badges sit on the image, so they need to stay readable over a photo. */
+.breed-card-media .badge,
+.article-card-media .badge{
+  position:absolute;top:10px;
+  backdrop-filter:blur(2px);
+  box-shadow:0 1px 4px rgba(6,51,42,.18);
+}
+.breed-card-media .breed-family-badge,
+.article-card-media .article-category-badge{left:10px;}
+.breed-card-media .breed-status-badge{right:10px;}
+
+.breed-card-body,
+.article-card-body{
+  padding:16px 16px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  flex:1;
+}
+.breed-card-name,
+.article-card-name{
+  margin:0;
+  font-size:16px;
+  font-weight:700;
+  color:var(--emerald-900);
+  font-family:'Playfair Display','Noto Sans Myanmar',serif;
+}
+.breed-card-stats{display:flex;flex-wrap:wrap;gap:6px;}
+/* Same shape as .post-chip but tabular-nums, since these are all figures
+   being compared down a column of cards. */
+.breed-stat{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--emerald-100);
+  color:var(--emerald-800);
+  border-radius:999px;
+  padding:4px 10px;
+  font-size:11.5px;
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.breed-stat i{color:var(--emerald-600);font-size:12px;}
+.breed-card-desc,
+.article-card-desc{
+  margin:0;
+  font-size:13px;
+  line-height:1.55;
+  color:#3d473f;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.breed-card-desc-empty,
+.article-card-desc-empty{color:var(--muted);font-style:italic;}
+
+/* margin-top:auto pins the footer to the bottom however tall the description
+   above it is, so the action rows line up across a grid row. */
+.breed-card-footer,
+.article-card-footer{
+  margin-top:auto;
+  padding:10px 16px;
+  border-top:1px solid var(--line);
+  background:var(--ivory);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.breed-card-actions,
+.article-card-actions{display:flex;gap:6px;}
+.breed-card-actions .btn,
+.article-card-actions .btn{padding:6px 10px;font-size:12.5px;}
+
+/* The family tab strip reuses .filter-tabs; this only adds the count
+   bubble, which tells the admin whether a tab is worth opening. */
+.filter-tabs button .tab-count{
+  display:inline-block;
+  margin-left:6px;
+  padding:1px 7px;
+  border-radius:999px;
+  background:var(--cream);
+  color:var(--muted);
+  font-size:11px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.filter-tabs button.active .tab-count{
+  background:rgba(250,243,224,.22);
+  color:var(--gold-200);
+}
+
+/* Breed family (မျိုးရင်း) manager dialog: one row per family, with its breed
+   count and the reason Delete is unavailable when it has breeds in it. */
+.family-manager-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  max-height:320px;
+  overflow-y:auto;
+  border:1px solid var(--line);
+  border-radius:var(--radius-sm);
+}
+.family-manager-list li{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 12px;
+  border-bottom:1px solid var(--line);
+}
+.family-manager-list li:last-child{border-bottom:none;}
+.family-manager-list li:hover{background:var(--cream);}
+.family-manager-name{
+  flex:1;
+  min-width:0;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--ink);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.family-manager-count{
+  font-size:11.5px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.family-manager-actions{display:flex;gap:4px;flex-shrink:0;}
+.family-manager-actions .btn{padding:4px 9px;font-size:12px;}
+.family-manager-empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:13px;}
+/* Inline rename field, shown in place of the name when Edit is clicked. */
+.family-manager-list input.form-control{font-size:13.5px;padding:5px 10px;}
+
+@media (max-width:576px){
+  .breed-grid,
+  .article-grid{grid-template-columns:1fr;}
+}
+
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  border:none;border-radius:9px;
+  padding:9px 16px;
+  font-size:13px;font-weight:700;
+  cursor:pointer;
+  transition:filter .15s ease,transform .1s ease;
+}
+.btn:active{transform:translateY(1px);}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold-500),var(--gold-600));
+  color:var(--emerald-950);
+}
+.btn-gold:hover{filter:brightness(1.05);}
+.btn-outline{
+  background:transparent;border:1.5px solid var(--emerald-700);color:var(--emerald-800);
+}
+.btn-outline:hover{background:var(--emerald-100);}
+.btn-danger{
+  background:linear-gradient(135deg,var(--danger),var(--danger-dark));
+  color:var(--white);
+}
+.btn-danger:hover{filter:brightness(1.08);}
+.btn-ghost{background:transparent;color:var(--muted);}
+.btn-ghost:hover{color:var(--ink);}
+
+/* ---------- Pagination (admin-pagination.js) ----------
+   One control for every admin list page, client- or server-paged. The host
+   element is emptied and hidden when there is only a single page, so a short
+   list never grows a permanent footer. */
+.pagination-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:18px;
+  padding:12px 16px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:999px;
+  box-shadow:var(--shadow-sm);
+}
+.pager-summary{
+  font-size:12.5px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.pager{display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
+.pager-btn{
+  min-width:34px;
+  height:34px;
+  padding:0 10px;
+  border:1px solid transparent;
+  border-radius:10px;
+  background:transparent;
+  color:var(--emerald-800);
+  font-size:13px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  cursor:pointer;
+  transition:background .15s ease,color .15s ease,border-color .15s ease;
+}
+.pager-btn:hover:not(:disabled){background:var(--emerald-100);}
+.pager-btn.active{
+  background:linear-gradient(135deg,var(--emerald-700),var(--emerald-900));
+  color:var(--gold-200);
+  box-shadow:var(--shadow-sm);
+}
+.pager-btn:disabled{color:var(--muted);opacity:.45;cursor:not-allowed;}
+.pager-btn-icon{border-color:var(--line);}
+.pager-btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(212,175,55,.35);}
+.pager-ellipsis{padding:0 4px;color:var(--muted);font-weight:700;}
+.pager-size{
+  display:flex;align-items:center;gap:8px;
+  font-size:12.5px;color:var(--muted);margin:0;
+}
+.pager-size .form-select{width:auto;padding:4px 28px 4px 10px;font-size:12.5px;}
+
+@media (max-width:576px){
+  .pagination-bar{
+    border-radius:var(--radius);
+    justify-content:center;
+    padding:12px;
+  }
+  /* On a phone the row/count line is the first thing to go -- the page
+     buttons themselves have to stay reachable. */
+  .pager-summary{width:100%;text-align:center;}
+}
+
+/* ---------- Empty state ---------- */
+.empty-state{
+  grid-column:1/-1;
+  text-align:center;
+  padding:60px 20px;
+  color:var(--muted);
+}
+.empty-state i{font-size:36px;color:var(--gold-500);margin-bottom:14px;}
+.empty-state h3{margin:0 0 6px;color:var(--emerald-900);}
+
+/* ---------- Bootstrap modal accent (delete confirm etc.) ---------- */
+.modal-content{
+  border:none;
+  border-radius:var(--radius);
+  border-top:4px solid var(--danger);
+  box-shadow:var(--shadow-md);
+}
+.modal-content.modal-accent-gold{border-top-color:var(--gold-500);}
+.modal-icon{
+  width:48px;height:48px;border-radius:50%;
+  background:var(--danger-100);color:var(--danger);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;margin-bottom:14px;
+}
+.modal-title{color:var(--ink);}
+.modal-footer{border-top:none;}
+
+/* ---------- Bootstrap table ---------- */
+.table thead th{
+  color:var(--emerald-800);
+  font-size:12px;
+  text-transform:uppercase;
+  letter-spacing:.04em;
+  border-bottom-width:1px;
+  border-color:var(--line);
+  white-space:nowrap;
+}
+.table td{vertical-align:middle;font-size:13.5px;border-color:var(--line);}
+.table-hover>tbody>tr:hover>*{background-color:var(--emerald-100);}
+
+/* Wraps every admin data table so the card clips its own horizontal scroll
+   instead of the page body scrolling sideways on a narrow screen. */
+.table-card{padding:6px 4px;overflow-x:auto;}
+
+/* ---------- Badges ---------- */
+.badge-emerald{background:var(--emerald-100);color:var(--emerald-700);font-weight:700;}
+.badge-gold{background:var(--gold-100);color:var(--gold-700);font-weight:700;}
+.badge-danger-soft{background:var(--danger-100);color:var(--danger);font-weight:700;}
+.badge-muted{background:#eef0ec;color:var(--muted);font-weight:700;}
+
+/* Pill used for resolved/pending state in tables (feedback-page.js). The
+   .badge-on/.badge-off colours come from
+   shared/assets/css/theme-warm-palette.css. */
+.status-badge{
+  display:inline-block;
+  padding:4px 12px;
+  border-radius:999px;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+/* ---------- Forms ---------- */
+.form-control,.form-select{
+  border-color:var(--line);
+  background:var(--cream);
+  font-size:13.5px;
+  border-radius:var(--radius-sm);
+}
+.form-control:focus,.form-select:focus{
+  border-color:var(--gold-500);
+  box-shadow:0 0 0 3px rgba(212,175,55,.18);
+  background:var(--white);
+}
+.form-label{font-size:12.5px;font-weight:700;color:var(--emerald-800);}
+
+/* ---------- Field-level validation (shared/assets/js/phone-validation.js) ----------
+   Bootstrap's own .is-invalid styling only reaches inputs that are also
+   .form-control, and only shows .invalid-feedback as a direct sibling. The
+   register form wraps its inputs in .input-wrap for the leading icon, so
+   neither applies there. These rules are written against the input itself and
+   a .field-error placed after the wrapper, so one script styles correctly on
+   every form in the app. !important overrides Bootstrap's own .is-invalid
+   border, which would otherwise win on .form-control inputs. */
+.is-invalid,
+.input-wrap:has(.is-invalid){
+  border-color:var(--danger) !important;
+  box-shadow:0 0 0 3px rgba(154,47,47,.12) !important;
+}
+.is-invalid:focus,
+.input-wrap:has(.is-invalid:focus){
+  border-color:var(--danger) !important;
+  box-shadow:0 0 0 3px rgba(154,47,47,.22) !important;
+}
+/* The icon inside .input-wrap turns red with the border so the whole control
+   reads as one invalid unit. */
+.input-wrap:has(.is-invalid) > i{color:var(--danger);}
+
+.field-error{
+  display:flex;
+  align-items:flex-start;
+  gap:6px;
+  margin:6px 2px 0;
+  font-size:12.5px;
+  line-height:1.5;
+  font-weight:600;
+  color:var(--danger);
+}
+.field-error::before{
+  content:'\F33A'; /* bi-exclamation-circle-fill */
+  font-family:'bootstrap-icons';
+  font-weight:400;
+  line-height:1.4;
+  flex-shrink:0;
+}
+
+/* ---------- Accordion (FAQs) ---------- */
+.accordion-button{font-weight:700;color:var(--emerald-900);background:var(--white);}
+.accordion-button:not(.collapsed){
+  background:var(--emerald-100);
+  color:var(--emerald-800);
+  box-shadow:inset 0 -1px 0 var(--line);
+}
+.accordion-button:focus{box-shadow:0 0 0 3px rgba(212,175,55,.18);}
+.accordion-item{border-color:var(--line);}
+
+/* ---------- Toast ---------- */
+.toast{
+  position:fixed;bottom:24px;right:24px;
+  background:var(--emerald-900);
+  color:var(--gold-200);
+  padding:14px 20px;
+  border-radius:10px;
+  box-shadow:var(--shadow-md);
+  font-size:13.5px;font-weight:600;
+  display:flex;align-items:center;gap:10px;
+  transform:translateY(20px);opacity:0;
+  pointer-events:none;
+  transition:all .25s ease;
+  z-index:200;
+  border-left:4px solid var(--gold-500);
+}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast i{color:var(--gold-400);}
+
+/* ---------- Group Chats (Viber-style split view) ---------- */
+.chat-shell{
+  display:flex;
+  height:calc(100vh - 168px);
+  min-height:420px;
+  background:var(--white);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  overflow:hidden;
+}
+.chat-list-pane{
+  width:320px;
+  flex-shrink:0;
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+}
+.chat-list-search{padding:14px;border-bottom:1px solid var(--line);}
+.chat-list{flex:1;overflow-y:auto;}
+.chat-list-item{
+  display:flex;
+  gap:12px;
+  padding:13px 16px;
+  cursor:pointer;
+  border-bottom:1px solid var(--line);
+  transition:background .15s ease;
+}
+.chat-list-item:hover{background:var(--cream);}
+.chat-list-item.active{background:var(--emerald-100);}
+.chat-list-item .avatar{
+  width:46px;height:46px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--emerald-600),var(--emerald-900));
+  color:var(--gold-300,var(--gold-400));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:15px;
+  border:2px solid var(--gold-400);
+}
+.chat-list-item .meta{flex:1;min-width:0;}
+.chat-list-item .meta .top-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;}
+.chat-list-item .meta .name{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chat-list-item .meta .time{font-size:10.5px;color:var(--muted);white-space:nowrap;flex-shrink:0;}
+.chat-list-item .meta .preview{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;}
+.chat-list-item .meta .stats{font-size:11px;color:var(--gold-700);margin-top:3px;font-weight:600;}
+.chat-list-empty{padding:40px 20px;text-align:center;color:var(--muted);font-size:13px;}
+
+.chat-thread-pane{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--cream);}
+.chat-thread-empty{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--muted);gap:10px;
+}
+.chat-thread-empty i{font-size:40px;color:var(--gold-500);}
+.chat-thread-active{flex:1;min-height:0;display:flex;flex-direction:column;}
+.chat-thread-header{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:14px 20px;background:var(--white);border-bottom:1px solid var(--line);
+}
+.chat-thread-header .avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.chat-thread-header .avatar{
+  width:40px;height:40px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--emerald-600),var(--emerald-900));
+  color:var(--gold-300,var(--gold-400));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:13.5px;
+  border:2px solid var(--gold-400);
+}
+.chat-thread-header .info{flex:1;min-width:0;}
+.chat-thread-header .info .name{font-size:15px;font-weight:700;color:var(--ink);}
+.chat-thread-header .info .sub{font-size:11.5px;color:var(--muted);}
+.chat-back-btn{
+  display:none;border:none;background:transparent;color:var(--emerald-800);
+  font-size:18px;cursor:pointer;padding:4px;
+}
+.chat-thread-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;}
+.chat-bubble-row{display:flex;flex-direction:column;max-width:66%;}
+.chat-bubble-row.own{align-self:flex-end;align-items:flex-end;}
+.chat-bubble-row.other{align-self:flex-start;align-items:flex-start;}
+.chat-bubble-sender{font-size:11px;font-weight:700;color:var(--emerald-700);margin:0 4px 3px;}
+.chat-bubble-wrap{display:flex;align-items:flex-end;gap:6px;}
+.chat-bubble-row.own .chat-bubble-wrap{flex-direction:row-reverse;}
+.chat-bubble{
+  position:relative;padding:9px 14px;border-radius:15px;
+  font-size:13.5px;line-height:1.5;box-shadow:var(--shadow-sm);
+  word-break:break-word;
+}
+.chat-bubble-row.own .chat-bubble{
+  background:linear-gradient(135deg,var(--emerald-600),var(--emerald-700));
+  color:var(--white);border-bottom-right-radius:4px;
+}
+.chat-bubble-row.other .chat-bubble{
+  background:var(--white);color:var(--ink);border:1px solid var(--line);border-bottom-left-radius:4px;
+}
+.chat-bubble-delete{
+  border:none;background:transparent;color:var(--muted);
+  font-size:13px;cursor:pointer;padding:4px;opacity:0;transition:opacity .15s ease,color .15s ease;
+}
+.chat-bubble-row:hover .chat-bubble-delete{opacity:1;}
+.chat-bubble-delete:hover{color:var(--danger);}
+.chat-bubble-time{font-size:10px;color:var(--muted);margin:3px 4px 0;}
+
+.chat-composer{
+  display:flex;align-items:center;gap:10px;
+  padding:12px 20px;background:var(--white);border-top:1px solid var(--line);
+}
+.chat-composer input{
+  flex:1;border:1px solid var(--line);background:var(--cream);
+  border-radius:999px;padding:10px 18px;font-size:13.5px;color:var(--ink);outline:none;
+  transition:border-color .15s ease,background .15s ease;
+}
+.chat-composer input:focus{border-color:var(--gold-500);background:var(--white);}
+.chat-composer-send{
+  width:40px;height:40px;flex-shrink:0;border:none;border-radius:50%;
+  background:linear-gradient(135deg,var(--emerald-600),var(--emerald-800));
+  color:var(--gold-300,var(--gold-400));font-size:15px;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:filter .15s ease,transform .1s ease;
+}
+.chat-composer-send:hover{filter:brightness(1.1);}
+.chat-composer-send:active{transform:translateY(1px);}
+.chat-composer-send:disabled{opacity:.5;cursor:not-allowed;}
+.chat-composer-error{
+  padding:0 20px 10px;background:var(--white);
+  font-size:12px;color:var(--danger,#dc2626);font-weight:600;
+}
+
+/* Per-field inline warning under a table input (payment slip amount /
+   reference rows on the buyer checkout forms) -- shared across guest pages
+   since this file already loads there. Hidden by default in markup via
+   style="display:none" and toggled from JS. */
+.slip-field-error{
+  display:none;margin-top:4px;font-size:11.5px;line-height:1.3;
+  color:var(--danger,#dc2626);font-weight:600;
+}
+input.is-invalid.form-control{
+  border-color:var(--danger,#dc2626) !important;
+}
+
+@media (max-width:960px){
+  .chat-shell{height:calc(100vh - 220px);}
+  .chat-list-pane{
+    position:absolute;inset:0;width:100%;z-index:2;background:var(--white);
+  }
+  .chat-shell.thread-open .chat-list-pane{display:none;}
+  .chat-thread-pane{position:relative;}
+  .chat-shell:not(.thread-open) .chat-thread-pane{display:none;}
+  .chat-shell{position:relative;}
+  .chat-back-btn{display:inline-flex;}
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width:960px){
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);box-shadow:var(--shadow-md);}
+  .main{margin-left:0;}
+  .menu-toggle{display:inline-flex;}
+}
+
+/* Prevent grid tracks that use a fixed minmax() floor from forcing
+   horizontal overflow on very narrow screens -- min(340px,100%) shrinks
+   the column to the viewport instead of exceeding it. */
+@media (max-width:480px){
+  .stats-grid{grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));}
+  .posts-feed{grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));}
+}
+
+@media (max-width:720px){
+  .content{padding:18px 14px 40px;}
+  .topbar{padding:14px 16px;}
+  .page-header h1{font-size:19px;}
+  .card{border-radius:var(--radius-sm);}
+}
+
+/* ---------- Phone-width overflow fixes. admin-theme.css's original
+   breakpoints (960 / 720) handle the sidebar and content padding, but on
+   real phones (<=576px) several rows still don't fit: topbar squeezes
+   title + lang-switch + full profile into one non-wrapping flex row,
+   admin-profile prints a name AND a role next to a 38px avatar, and the
+   toast is pinned 24px from the right edge with no width cap. ---------- */
+@media (max-width:576px){
+  .topbar{
+    flex-wrap:wrap;
+    row-gap:10px;
+  }
+  .topbar-title{
+    order:2;
+    flex-basis:100%;
+  }
+  .topbar-actions{
+    order:1;
+    margin-left:auto;
+    gap:12px;
+  }
+  /* Name + role next to the avatar is what overflows first -- collapse to
+     just the avatar and keep the profile tappable/identifiable. */
+  .admin-profile .name,
+  .admin-profile .role{display:none;}
+  .lang-switch button{padding:6px 10px;}
+
+  .page-header{flex-direction:column;align-items:stretch;}
+  .page-header .btn{width:100%;justify-content:center;}
+
+  .toolbar{gap:10px;}
+  .search-box{min-width:0;width:100%;max-width:none;}
+  .filter-tabs{
+    width:100%;
+    overflow-x:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .filter-tabs button{flex-shrink:0;}
+  .results-count{margin-left:0;width:100%;}
+
+  .toast{
+    left:14px;
+    right:14px;
+    bottom:14px;
+    max-width:none;
+  }
+}
+
+/* ---------- Responsive tables: stack rows into cards instead of
+   horizontal-scrolling. Add class="table-responsive-stack" to any
+   <table> whose rows may be too wide for a narrow screen, and add
+   data-label="<column header text>" to every <td> the JS renders (the
+   header cell itself is hidden below the breakpoint; data-label supplies
+   the label per-cell instead). ---------- */
+@media (max-width:720px){
+  .table-responsive-stack{width:100%;}
+  .table-responsive-stack thead{display:none;}
+  .table-responsive-stack,
+  .table-responsive-stack tbody,
+  .table-responsive-stack tr,
+  .table-responsive-stack td{
+    display:block;
+    width:100%;
+  }
+  .table-responsive-stack tr{
+    margin-bottom:12px;
+    border:1px solid var(--line);
+    border-radius:var(--radius-sm);
+    padding:4px 14px;
+    background:var(--white);
+  }
+  .table-responsive-stack tr:last-child{margin-bottom:0;}
+  .table-responsive-stack td{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:14px;
+    padding:9px 0;
+    border:none;
+    border-bottom:1px dashed var(--line);
+    text-align:right;
+    white-space:normal;
+  }
+  .table-responsive-stack td:last-child{border-bottom:none;}
+  .table-responsive-stack td::before{
+    content:attr(data-label);
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+    color:var(--emerald-800);
+    text-align:left;
+    flex-shrink:0;
+  }
+  /* Cells with no meaningful label (thumbnails, action buttons) can opt
+     out of the label prefix with data-label="" and just right/left-align
+     their content full-width instead. */
+  .table-responsive-stack td[data-label=""]{justify-content:flex-start;}
+  .table-responsive-stack td[data-label=""]::before{content:none;}
+  .table-responsive-stack td.text-end{justify-content:space-between;}
+}
+
+/* ---------- Shared image lightbox (admin-common.js showImageLightbox) ----------
+   A plain Bootstrap modal underneath -- backdrop click and Esc already
+   dismiss it for free, this just strips the modal chrome down to "dark
+   overlay + centered image + a close button". Built once, reused by any
+   admin page that wants a click-a-thumbnail-for-the-full-image lightbox
+   (currently: content-library.jsp's breed thumbnail). */
+.image-lightbox-modal .modal-dialog{
+  max-width:min(92vw,900px);
+  display:flex;align-items:center;justify-content:center;
+}
+.image-lightbox-modal .modal-content{
+  background:transparent;border:none;box-shadow:none;
+  width:auto;max-width:100%;
+  align-items:center;
+}
+.image-lightbox-modal img{
+  display:block;
+  max-width:100%;
+  max-height:85vh;
+  border-radius:var(--radius-sm);
+  box-shadow:0 12px 40px rgba(0,0,0,.5);
+}
+.image-lightbox-close{
+  position:absolute;
+  top:-40px;right:-6px;
+  opacity:.9;
+}
+.image-lightbox-close:hover{opacity:1;}
+
+/* ---------- Shared "See More" text clamp (breeds.jsp, articles.jsp) ---------- */
+.clamp-4-lines{
+  display:-webkit-box;
+  -webkit-line-clamp:4;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.btn-link-see-more{
+  border:none;
+  background:none;
+  padding:2px 0;
+  margin-top:2px;
+  font-size:12px;
+  font-weight:600;
+  color:var(--gold-700);
+  cursor:pointer;
+  display:block;
+}
+.btn-link-see-more:hover{text-decoration:underline;}
+
+/* ---------- Estimate settings (estimate-settings.jsp) ---------- */
+.estimate-base-card{padding:22px 24px;margin-bottom:24px;}
+.num-cell{font-variant-numeric:tabular-nums;font-weight:700;color:var(--emerald-800);}
+
+/* ---------- Payment channel radio chips (premium.jsp) ---------- */
+.payment-channel-options{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:4px;
+}
+.payment-channel-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 14px;
+  border:1.5px solid var(--line);
+  border-radius:999px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+  cursor:pointer;
+  background:var(--white);
+  transition:border-color .15s ease,background .15s ease,color .15s ease;
+}
+.payment-channel-chip input{margin:0;}
+.payment-channel-chip:hover{border-color:var(--gold-500);}
+.payment-channel-chip.active{
+  border-color:var(--gold-500);
+  background:linear-gradient(135deg,var(--gold-100),var(--gold-100));
+  color:var(--gold-700);
+}
+.payment-channel-phone{
+  margin-top:10px;
+  padding:10px 14px;
+  background:var(--cream);
+  border:1px dashed var(--gold-500);
+  border-radius:var(--radius-sm);
+  font-size:13px;
+  color:var(--ink);
+}

@@ -1,0 +1,937 @@
+================================================================================================
+BROILER FARMING SYSTEM -- ER DIAGRAM SOURCE (20 ESSENTIAL TABLES)
+================================================================================================
+
+Source        : live MySQL schema `boiler_db` (information_schema), queried directly.
+Scope         : 20 of the 50 physical tables, curated for documentation clarity
+                (config/log/attachment/junction/orphaned tables excluded -- see the
+                prior 'top 20 essential tables' selection for the full rationale).
+No source code or database objects were modified to produce this file.
+
+How to use this file:
+  1. The 'ENTITY DEFINITIONS' section below lists every table's real columns,
+     types, keys and nullability, grouped by module.
+  2. The 'RELATIONSHIPS' section lists every actual foreign key, in plain English,
+     with cardinality inferred from nullability/uniqueness.
+  3. The 'DBML' section at the end is ready to paste directly into dbdiagram.io
+     (or any DBML-compatible tool) to auto-generate the ER diagram.
+
+================================================================================================
+1. ENTITY DEFINITIONS
+================================================================================================
+
+--- Module: Identity ------------------------------------------------------------------
+
+TABLE: users
+  Description: All accounts: Admin, Farmer and Buyer (Guest), distinguished by role/account_type.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  account_type                    enum('FARMER','GUEST')      NO          
+  created_date                    datetime(6)                 NO          
+  email                           varchar(150)                NO    UNI   UNIQUE
+  full_name                       varchar(150)                NO          
+  is_banned                       bit(1)                      NO          
+  is_flagged_for_review           bit(1)                      NO          
+  location                        varchar(255)                YES         
+  marketplace_posting_approved    bit(1)                      NO          
+  password                        varchar(255)                NO          
+  phone_number                    varchar(20)                 NO          
+  posting_extension_expiry        datetime(6)                 YES         
+  preferred_language              varchar(10)                 NO          
+  profile_image_url               varchar(500)                YES         
+  role                            enum('ADMIN','FREE','PAID') NO          
+  username                        varchar(50)                 NO    UNI   UNIQUE
+
+--- Module: Farm Operations -----------------------------------------------------------
+
+TABLE: farms
+  Description: A farmer's registered physical farm.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  created_date                    datetime(6)                 NO          
+  farm_name                       varchar(150)                NO          
+  initial_chicken_count           int                         YES         
+  farmer_id                       bigint                      NO    MUL   FK -> users.id
+  address                         varchar(300)                YES         
+  district                        varchar(100)                YES         
+  farm_capacity                   int                         YES         
+  region                          varchar(100)                YES         
+  township                        varchar(100)                YES         
+  ward_village                    varchar(150)                YES         
+  license_id                      bigint                      YES   MUL   FK -> licenses.id
+
+TABLE: batches
+  Description: One broiler farming cycle raised on a farm.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  admin_approved_at               datetime(6)                 YES         
+  batch_name                      varchar(150)                YES         
+  batch_number                    int                         YES         
+  created_date                    datetime(6)                 NO          
+  cycle_duration_days             int                         YES         
+  initial_chicken_count           int                         YES         
+  is_started                      bit(1)                      NO          
+  start_date                      date                        YES         
+  status                          enum('ACTIVE','CANCELLED','COMPLETED')NO          
+  farm_id                         bigint                      YES   MUL   FK -> farms.id
+  farmer_id                       bigint                      NO    MUL   FK -> users.id
+  license_id                      bigint                      YES   MUL   FK -> licenses.id
+  cost_finalized                  bit(1)                      NO          
+
+TABLE: breeds
+  Description: Reference catalogue of chicken breeds.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  avg_market_weight_kg            decimal(6,2)                YES         
+  created_date                    datetime(6)                 NO          
+  description                     varchar(2000)               YES         
+  fcr                             decimal(6,2)                YES         
+  growth_period_days              int                         YES         
+  image_url                       varchar(500)                YES         
+  name                            varchar(150)                NO          
+  origin                          varchar(100)                YES         
+  status                          enum('ACTIVE','ARCHIVED')   NO          
+  family_id                       bigint                      YES   MUL   references breed_families.id  (breed_families is outside the 20-table set; treat family_id as a plain attribute)
+
+TABLE: daily_logs
+  Description: Daily operational record (mortality, remaining count) for a batch.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  daily_mortality_count           int                         NO          
+  log_date                        date                        NO          
+  total_remaining_chicken_count   int                         NO          
+  batch_id                        bigint                      NO    MUL   FK -> batches.id
+
+TABLE: inventory_items
+  Description: Feed/medicine stock tracked per batch.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  created_date                    datetime(6)                 NO          
+  item_name                       varchar(150)                NO          
+  quantity_in_stock               decimal(12,2)               NO          
+  unit                            varchar(20)                 NO          
+  updated_at                      datetime(6)                 NO          
+  batch_id                        bigint                      NO    MUL   FK -> batches.id
+
+--- Module: Licensing -----------------------------------------------------------------
+
+TABLE: licenses
+  Description: A farmer's verified government farming license.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  capacity                        int                         NO          
+  created_at                      datetime(6)                 NO          
+  document_url                    varchar(500)                YES         
+  expiry_date                     date                        NO          
+  issue_date                      date                        NO          
+  license_no                      varchar(80)                 NO    UNI   UNIQUE
+  region                          varchar(100)                NO          
+  rejection_reason                varchar(500)                YES         
+  status                          enum('ACTIVE','EXPIRED','PENDING_VERIFICATION','REJECTED','REVOKED')NO          
+  updated_at                      datetime(6)                 NO          
+  verified_at                     datetime(6)                 YES         
+  version_no                      int                         NO          
+  farmer_id                       bigint                      NO    MUL   FK -> users.id
+  verified_by                     bigint                      YES   MUL   FK -> users.id
+  address                         varchar(255)                YES         
+
+--- Module: Marketplace ---------------------------------------------------------------
+
+TABLE: sales_posts
+  Description: A farmer's marketplace sell listing.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  average_weight                  decimal(10,2)               YES         
+  contact_phone                   varchar(30)                 YES         
+  created_date                    datetime(6)                 NO          
+  description                     text                        YES         
+  farm_address                    varchar(500)                YES         
+  location                        varchar(255)                YES         
+  photo_url                       varchar(500)                YES         
+  price                           decimal(12,2)               YES         
+  price_unit                      enum('PER_BIRD','PER_VISS') YES         
+  quantity                        int                         YES         
+  rejection_reason                varchar(500)                YES         
+  reviewed_at                     datetime(6)                 YES         
+  status                          enum('APPROVED','PENDING','REJECTED')NO          
+  title                           varchar(200)                NO          
+  weight_unit                     enum('KG','VISS')           YES         
+  batch_id                        bigint                      YES   MUL   FK -> batches.id
+  creator_id                      bigint                      NO    MUL   FK -> users.id
+  reviewed_by_admin_id            bigint                      YES   MUL   FK -> users.id
+
+TABLE: buy_requests
+  Description: A buyer's marketplace demand listing.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  contact_phone                   varchar(30)                 YES         
+  created_date                    datetime(6)                 NO          
+  demand_status                   enum('FULFILLED','OPEN')    NO          
+  description                     text                        YES         
+  fulfilled_at                    datetime(6)                 YES         
+  location                        varchar(255)                YES         
+  photo_url                       varchar(500)                YES         
+  quantity                        int                         YES         
+  rejection_reason                varchar(500)                YES         
+  required_date                   date                        YES         
+  reviewed_at                     datetime(6)                 YES         
+  size_weight                     varchar(120)                YES         
+  status                          enum('APPROVED','PENDING','REJECTED')NO          
+  target_price                    decimal(12,2)               YES         
+  title                           varchar(200)                NO          
+  creator_id                      bigint                      NO    MUL   FK -> users.id
+  fulfilled_with_offer_id         bigint                      YES   MUL   FK -> buy_request_offers.id
+  reviewed_by_admin_id            bigint                      YES   MUL   FK -> users.id
+
+TABLE: buy_request_offers
+  Description: A farmer's offer made against a buy request.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  average_weight                  decimal(10,2)               YES         
+  created_date                    datetime(6)                 NO          
+  farm_address                    varchar(500)                YES         
+  message                         text                        YES         
+  offered_price                   decimal(12,2)               YES         
+  offered_quantity                int                         YES         
+  price_unit                      enum('PER_BIRD','PER_VISS') YES         
+  responded_at                    datetime(6)                 YES         
+  status                          enum('ACCEPTED','DECLINED','PENDING','WITHDRAWN')NO          
+  weight_unit                     enum('KG','VISS')           YES         
+  batch_id                        bigint                      YES   MUL   FK -> batches.id
+  buy_request_id                  bigint                      NO    MUL   FK -> buy_requests.id
+  farmer_id                       bigint                      NO    MUL   FK -> users.id
+
+TABLE: marketplace_orders
+  Description: A confirmed transaction between a buyer and seller.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  average_weight                  decimal(10,2)               YES         
+  buyer_location                  varchar(255)                YES         
+  buyer_name                      varchar(150)                NO          
+  buyer_phone                     varchar(30)                 NO          
+  ordered_at                      datetime(6)                 NO          
+  payment_account_number          varchar(50)                 YES         
+  payment_method_name             varchar(50)                 YES         
+  payment_screenshot_url          varchar(500)                YES         
+  price_unit                      enum('PER_BIRD','PER_VISS') NO          
+  quantity                        int                         NO          
+  rejection_reason                varchar(500)                YES         
+  responded_at                    datetime(6)                 YES         
+  response_seen_by_buyer          bit(1)                      NO          
+  seen_by_seller                  bit(1)                      NO          
+  status                          enum('ACCEPTED','PENDING','REJECTED')NO          
+  total_amount                    decimal(14,2)               NO          
+  transaction_last6               varchar(6)                  YES         
+  unit_price                      decimal(12,2)               NO          
+  weight_unit                     enum('KG','VISS')           YES         
+  buy_request_offer_id            bigint                      YES   MUL   FK -> buy_request_offers.id
+  buyer_id                        bigint                      NO    MUL   FK -> users.id
+  sales_post_id                   bigint                      YES   MUL   FK -> sales_posts.id
+  seller_id                       bigint                      NO    MUL   FK -> users.id
+
+TABLE: offline_sales
+  Description: A direct farm-gate sale recorded outside the marketplace.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  average_weight                  decimal(10,2)               YES         
+  buyer_name                      varchar(150)                YES         
+  buyer_phone                     varchar(30)                 YES         
+  created_at                      datetime(6)                 NO          
+  note                            varchar(255)                YES         
+  price_unit                      enum('PER_BIRD','PER_VISS') NO          
+  quantity                        int                         NO          
+  sale_date                       date                        NO          
+  total_amount                    decimal(14,2)               NO          
+  unit_price                      decimal(12,2)               NO          
+  weight_unit                     enum('KG','VISS')           YES         
+  batch_id                        bigint                      NO    MUL   FK -> batches.id
+
+--- Module: Payments ------------------------------------------------------------------
+
+TABLE: payment_transactions
+  Description: A payment (batch registration / posting extension) submitted for admin review.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  amount                          decimal(12,2)               YES         
+  payment_method                  varchar(50)                 YES         
+  payment_phone_number            varchar(30)                 YES         
+  payment_type                    enum('BATCH_REGISTRATION','POSTING_EXTENSION')NO          
+  posting_extension_duration_monthsint                         YES         
+  rejection_reason                varchar(500)                YES         
+  reviewed_at                     datetime(6)                 YES         
+  screenshot_url                  varchar(500)                NO          
+  status                          enum('APPROVED','PENDING','REJECTED')NO          
+  transaction_timestamp           datetime(6)                 NO          
+  batch_id                        bigint                      YES   MUL   FK -> batches.id
+  reviewed_by_admin_id            bigint                      YES   MUL   FK -> users.id
+  user_id                         bigint                      NO    MUL   FK -> users.id
+  transaction_last6               varchar(6)                  YES         
+
+TABLE: payment_channels
+  Description: Reference list of accepted payment methods (bank/mobile wallet).
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  created_at                      datetime(6)                 NO          
+  display_order                   int                         NO          
+  is_active                       bit(1)                      NO          
+  method_name                     varchar(50)                 NO    UNI   UNIQUE
+  phone_number                    varchar(30)                 NO          
+  updated_at                      datetime(6)                 NO          
+
+--- Module: Content -------------------------------------------------------------------
+
+TABLE: knowledge_posts
+  Description: Admin-authored articles, tips, announcements and disease guides.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  content_en                      text                        NO          
+  content_my                      text                        NO          
+  created_date                    datetime(6)                 NO          
+  post_type                       enum('ANNOUNCEMENT','ARTICLE','DISEASE_GUIDE','TIP')NO          
+  status                          enum('DRAFT','PUBLISHED')   NO          
+  title_en                        varchar(255)                NO          
+  title_my                        varchar(255)                NO          
+  admin_id                        bigint                      NO    MUL   FK -> users.id
+  category_id                     bigint                      YES   MUL   references article_categories.id  (article_categories is outside the 20-table set; treat category_id as a plain attribute)
+
+--- Module: Support -------------------------------------------------------------------
+
+TABLE: feedback_tickets
+  Description: A support ticket submitted by a user.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  content                         text                        NO          
+  created_date                    datetime(6)                 NO          
+  reject_reason                   text                        YES         
+  resolved_date                   datetime(6)                 YES         
+  status                          enum('CLOSED','IN_PROGRESS','PENDING','REJECTED','RESOLVED')NO          
+  handled_by_admin_id             bigint                      YES   MUL   FK -> users.id
+  submitted_by_id                 bigint                      NO    MUL   FK -> users.id
+
+--- Module: Moderation ----------------------------------------------------------------
+
+TABLE: user_warnings
+  Description: A moderation warning issued by an admin to a user.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  created_at                      datetime(6)                 NO          
+  reason                          text                        NO          
+  admin_id                        bigint                      NO    MUL   FK -> users.id
+  recipient_id                    bigint                      NO    MUL   FK -> users.id
+
+TABLE: appeals
+  Description: A user's dispute against a warning.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  admin_response                  text                        YES         
+  created_at                      datetime(6)                 NO          
+  message                         text                        NO          
+  resolved_at                     datetime(6)                 YES         
+  status                          enum('ACCEPTED','PENDING','REJECTED')NO          
+  resolved_by                     bigint                      YES   MUL   FK -> users.id
+  warning_id                      bigint                      NO    UNI   FK -> user_warnings.id  (UNIQUE => 1:1)
+
+--- Module: Communication -------------------------------------------------------------
+
+TABLE: group_chats
+  Description: The system-wide group chat entity.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  created_date                    datetime(6)                 NO          
+  group_name                      varchar(150)                NO          
+  image_url                       varchar(500)                YES         
+  created_by_id                   bigint                      NO    MUL   FK -> users.id
+
+TABLE: notifications
+  Description: An in-app notification delivered to a user.
+  Column                          Type                        Null  Key   Notes
+  --------------------------------------------------------------------------------------------
+  id                              bigint                      NO    PRI   PRIMARY KEY
+  created_at                      datetime(6)                 NO          
+  is_read                         bit(1)                      NO          
+  message_en                      text                        NO          
+  message_my                      text                        NO          
+  related_entity_id               bigint                      YES         
+  related_entity_type             varchar(40)                 YES         
+  title_en                        varchar(255)                NO          
+  title_my                        varchar(255)                NO          
+  type                            enum('ADMIN_WARNING_ISSUED','BATCH_ARRIVAL_CARE_TASK','BATCH_AUTO_COMPLETED','BATCH_CYCLE_ENDING_SOON','BUY_REQUEST_APPROVED','BUY_REQUEST_OFFER_ACCEPTED','BUY_REQUEST_OFFER_DECLINED','BUY_REQUEST_OFFER_RECEIVED','BUY_REQUEST_REJECTED','COST_VARIANCE_WARNING','DAILY_LOG_MISSING','FEEDBACK_TICKET_RESOLVED','LICENSE_EXPIRING_SOON','MEDICINE_ALARM_DUE','ORDER_ACCEPTED','ORDER_RECEIVED','ORDER_REJECTED','PAYMENT_APPROVED','PAYMENT_REJECTED','POSTING_EXTENSION_EXPIRING_SOON','SALES_POST_APPROVED','SALES_POST_REJECTED','USER_APPEAL_RESOLVED')NO          
+  recipient_id                    bigint                      NO    MUL   FK -> users.id
+
+================================================================================================
+2. RELATIONSHIPS (from actual FOREIGN KEY constraints in boiler_db)
+================================================================================================
+
+  R01. farms (farmer_id) --many-to-one, mandatory--> users (id)
+  R02. farms (license_id) --many-to-one, optional--> licenses (id)
+  R03. batches (farm_id) --many-to-one, optional--> farms (id)
+  R04. batches (farmer_id) --many-to-one, mandatory--> users (id)
+  R05. batches (license_id) --many-to-one, optional--> licenses (id)
+  R06. daily_logs (batch_id) --many-to-one, mandatory--> batches (id)
+  R07. inventory_items (batch_id) --many-to-one, mandatory--> batches (id)
+  R08. licenses (farmer_id) --many-to-one, mandatory--> users (id)
+  R09. licenses (verified_by) --many-to-one, optional--> users (id)
+  R10. sales_posts (batch_id) --many-to-one, optional--> batches (id)
+  R11. sales_posts (creator_id) --many-to-one, mandatory--> users (id)
+  R12. sales_posts (reviewed_by_admin_id) --many-to-one, optional--> users (id)
+  R13. buy_requests (creator_id) --many-to-one, mandatory--> users (id)
+  R14. buy_requests (fulfilled_with_offer_id) --many-to-one, optional--> buy_request_offers (id)
+  R15. buy_requests (reviewed_by_admin_id) --many-to-one, optional--> users (id)
+  R16. buy_request_offers (batch_id) --many-to-one, optional--> batches (id)
+  R17. buy_request_offers (buy_request_id) --many-to-one, mandatory--> buy_requests (id)
+  R18. buy_request_offers (farmer_id) --many-to-one, mandatory--> users (id)
+  R19. marketplace_orders (buy_request_offer_id) --many-to-one, optional--> buy_request_offers (id)
+  R20. marketplace_orders (buyer_id) --many-to-one, mandatory--> users (id)
+  R21. marketplace_orders (sales_post_id) --many-to-one, optional--> sales_posts (id)
+  R22. marketplace_orders (seller_id) --many-to-one, mandatory--> users (id)
+  R23. offline_sales (batch_id) --many-to-one, mandatory--> batches (id)
+  R24. payment_transactions (batch_id) --many-to-one, optional--> batches (id)
+  R25. payment_transactions (reviewed_by_admin_id) --many-to-one, optional--> users (id)
+  R26. payment_transactions (user_id) --many-to-one, mandatory--> users (id)
+  R27. knowledge_posts (admin_id) --many-to-one, mandatory--> users (id)
+  R28. feedback_tickets (handled_by_admin_id) --many-to-one, optional--> users (id)
+  R29. feedback_tickets (submitted_by_id) --many-to-one, mandatory--> users (id)
+  R30. user_warnings (admin_id) --many-to-one, mandatory--> users (id)
+  R31. user_warnings (recipient_id) --many-to-one, mandatory--> users (id)
+  R32. appeals (resolved_by) --many-to-one, optional--> users (id)
+  R33. appeals (warning_id) --one-to-one, mandatory--> user_warnings (id)
+  R34. group_chats (created_by_id) --many-to-one, mandatory--> users (id)
+  R35. notifications (recipient_id) --many-to-one, mandatory--> users (id)
+
+  Notes:
+   - breed_families.id  (breed_families is outside the 20-table set; treat family_id as a plain attribute)
+   - article_categories.id  (article_categories is outside the 20-table set; treat category_id as a plain attribute)
+   - payment_transactions.payment_method and marketplace_orders.payment_method_name are plain VARCHAR columns (e.g. 'KBZPay', 'WavePay') -- there is NO foreign-key constraint linking them to payment_channels.method_name in the database. Add that relationship on the diagram only as a dashed / logical reference, not an enforced FK, if you choose to show it at all.
+   - Every *_id column above pointing at users.id represents a DIFFERENT role
+     depending on the table (e.g. batches.farmer_id = the owning farmer,
+     licenses.verified_by = the reviewing admin, appeals.resolved_by = the
+     reviewing admin) -- label the relationship edges accordingly on the diagram
+     rather than drawing every users.id link identically.
+
+================================================================================================
+3. DBML (paste into https://dbdiagram.io or any DBML-compatible ER tool)
+================================================================================================
+
+```dbml
+// Broiler Farming System -- 20 essential tables
+// Generated from the live boiler_db schema (information_schema)
+// MySQL ENUM columns are declared as named DBML Enums below, referenced by type.
+
+Enum users_account_type_enum {
+  FARMER
+  GUEST
+}
+
+Enum users_role_enum {
+  ADMIN
+  FREE
+  PAID
+}
+
+Enum batches_status_enum {
+  ACTIVE
+  CANCELLED
+  COMPLETED
+}
+
+Enum breeds_status_enum {
+  ACTIVE
+  ARCHIVED
+}
+
+Enum licenses_status_enum {
+  ACTIVE
+  EXPIRED
+  PENDING_VERIFICATION
+  REJECTED
+  REVOKED
+}
+
+Enum sales_posts_price_unit_enum {
+  PER_BIRD
+  PER_VISS
+}
+
+Enum sales_posts_status_enum {
+  APPROVED
+  PENDING
+  REJECTED
+}
+
+Enum sales_posts_weight_unit_enum {
+  KG
+  VISS
+}
+
+Enum buy_requests_demand_status_enum {
+  FULFILLED
+  OPEN
+}
+
+Enum buy_requests_status_enum {
+  APPROVED
+  PENDING
+  REJECTED
+}
+
+Enum buy_request_offers_price_unit_enum {
+  PER_BIRD
+  PER_VISS
+}
+
+Enum buy_request_offers_status_enum {
+  ACCEPTED
+  DECLINED
+  PENDING
+  WITHDRAWN
+}
+
+Enum buy_request_offers_weight_unit_enum {
+  KG
+  VISS
+}
+
+Enum marketplace_orders_price_unit_enum {
+  PER_BIRD
+  PER_VISS
+}
+
+Enum marketplace_orders_status_enum {
+  ACCEPTED
+  PENDING
+  REJECTED
+}
+
+Enum marketplace_orders_weight_unit_enum {
+  KG
+  VISS
+}
+
+Enum offline_sales_price_unit_enum {
+  PER_BIRD
+  PER_VISS
+}
+
+Enum offline_sales_weight_unit_enum {
+  KG
+  VISS
+}
+
+Enum payment_transactions_payment_type_enum {
+  BATCH_REGISTRATION
+  POSTING_EXTENSION
+}
+
+Enum payment_transactions_status_enum {
+  APPROVED
+  PENDING
+  REJECTED
+}
+
+Enum knowledge_posts_post_type_enum {
+  ANNOUNCEMENT
+  ARTICLE
+  DISEASE_GUIDE
+  TIP
+}
+
+Enum knowledge_posts_status_enum {
+  DRAFT
+  PUBLISHED
+}
+
+Enum feedback_tickets_status_enum {
+  CLOSED
+  IN_PROGRESS
+  PENDING
+  REJECTED
+  RESOLVED
+}
+
+Enum appeals_status_enum {
+  ACCEPTED
+  PENDING
+  REJECTED
+}
+
+Enum notifications_type_enum {
+  ADMIN_WARNING_ISSUED
+  BATCH_ARRIVAL_CARE_TASK
+  BATCH_AUTO_COMPLETED
+  BATCH_CYCLE_ENDING_SOON
+  BUY_REQUEST_APPROVED
+  BUY_REQUEST_OFFER_ACCEPTED
+  BUY_REQUEST_OFFER_DECLINED
+  BUY_REQUEST_OFFER_RECEIVED
+  BUY_REQUEST_REJECTED
+  COST_VARIANCE_WARNING
+  DAILY_LOG_MISSING
+  FEEDBACK_TICKET_RESOLVED
+  LICENSE_EXPIRING_SOON
+  MEDICINE_ALARM_DUE
+  ORDER_ACCEPTED
+  ORDER_RECEIVED
+  ORDER_REJECTED
+  PAYMENT_APPROVED
+  PAYMENT_REJECTED
+  POSTING_EXTENSION_EXPIRING_SOON
+  SALES_POST_APPROVED
+  SALES_POST_REJECTED
+  USER_APPEAL_RESOLVED
+}
+
+Table users {
+  id bigint [pk, increment]
+  account_type users_account_type_enum [not null]
+  created_date datetime [not null]
+  email varchar(150) [not null]
+  full_name varchar(150) [not null]
+  is_banned boolean [not null]
+  is_flagged_for_review boolean [not null]
+  location varchar(255)
+  marketplace_posting_approved boolean [not null]
+  password varchar(255) [not null]
+  phone_number varchar(20) [not null]
+  posting_extension_expiry datetime
+  preferred_language varchar(10) [not null]
+  profile_image_url varchar(500)
+  role users_role_enum [not null]
+  username varchar(50) [not null]
+}
+
+Table farms {
+  id bigint [pk, increment]
+  created_date datetime [not null]
+  farm_name varchar(150) [not null]
+  initial_chicken_count int
+  farmer_id bigint [not null]
+  address varchar(300)
+  district varchar(100)
+  farm_capacity int
+  region varchar(100)
+  township varchar(100)
+  ward_village varchar(150)
+  license_id bigint
+}
+
+Table batches {
+  id bigint [pk, increment]
+  admin_approved_at datetime
+  batch_name varchar(150)
+  batch_number int
+  created_date datetime [not null]
+  cycle_duration_days int
+  initial_chicken_count int
+  is_started boolean [not null]
+  start_date date
+  status batches_status_enum [not null]
+  farm_id bigint
+  farmer_id bigint [not null]
+  license_id bigint
+  cost_finalized boolean [not null]
+}
+
+Table breeds {
+  id bigint [pk, increment]
+  avg_market_weight_kg decimal(6,2)
+  created_date datetime [not null]
+  description varchar(2000)
+  fcr decimal(6,2)
+  growth_period_days int
+  image_url varchar(500)
+  name varchar(150) [not null]
+  origin varchar(100)
+  status breeds_status_enum [not null]
+  family_id bigint
+}
+
+Table daily_logs {
+  id bigint [pk, increment]
+  daily_mortality_count int [not null]
+  log_date date [not null]
+  total_remaining_chicken_count int [not null]
+  batch_id bigint [not null]
+}
+
+Table inventory_items {
+  id bigint [pk, increment]
+  created_date datetime [not null]
+  item_name varchar(150) [not null]
+  quantity_in_stock decimal(12,2) [not null]
+  unit varchar(20) [not null]
+  updated_at datetime [not null]
+  batch_id bigint [not null]
+}
+
+Table licenses {
+  id bigint [pk, increment]
+  capacity int [not null]
+  created_at datetime [not null]
+  document_url varchar(500)
+  expiry_date date [not null]
+  issue_date date [not null]
+  license_no varchar(80) [not null]
+  region varchar(100) [not null]
+  rejection_reason varchar(500)
+  status licenses_status_enum [not null]
+  updated_at datetime [not null]
+  verified_at datetime
+  version_no int [not null]
+  farmer_id bigint [not null]
+  verified_by bigint
+  address varchar(255)
+}
+
+Table sales_posts {
+  id bigint [pk, increment]
+  average_weight decimal(10,2)
+  contact_phone varchar(30)
+  created_date datetime [not null]
+  description text
+  farm_address varchar(500)
+  location varchar(255)
+  photo_url varchar(500)
+  price decimal(12,2)
+  price_unit sales_posts_price_unit_enum
+  quantity int
+  rejection_reason varchar(500)
+  reviewed_at datetime
+  status sales_posts_status_enum [not null]
+  title varchar(200) [not null]
+  weight_unit sales_posts_weight_unit_enum
+  batch_id bigint
+  creator_id bigint [not null]
+  reviewed_by_admin_id bigint
+}
+
+Table buy_requests {
+  id bigint [pk, increment]
+  contact_phone varchar(30)
+  created_date datetime [not null]
+  demand_status buy_requests_demand_status_enum [not null]
+  description text
+  fulfilled_at datetime
+  location varchar(255)
+  photo_url varchar(500)
+  quantity int
+  rejection_reason varchar(500)
+  required_date date
+  reviewed_at datetime
+  size_weight varchar(120)
+  status buy_requests_status_enum [not null]
+  target_price decimal(12,2)
+  title varchar(200) [not null]
+  creator_id bigint [not null]
+  fulfilled_with_offer_id bigint
+  reviewed_by_admin_id bigint
+}
+
+Table buy_request_offers {
+  id bigint [pk, increment]
+  average_weight decimal(10,2)
+  created_date datetime [not null]
+  farm_address varchar(500)
+  message text
+  offered_price decimal(12,2)
+  offered_quantity int
+  price_unit buy_request_offers_price_unit_enum
+  responded_at datetime
+  status buy_request_offers_status_enum [not null]
+  weight_unit buy_request_offers_weight_unit_enum
+  batch_id bigint
+  buy_request_id bigint [not null]
+  farmer_id bigint [not null]
+}
+
+Table marketplace_orders {
+  id bigint [pk, increment]
+  average_weight decimal(10,2)
+  buyer_location varchar(255)
+  buyer_name varchar(150) [not null]
+  buyer_phone varchar(30) [not null]
+  ordered_at datetime [not null]
+  payment_account_number varchar(50)
+  payment_method_name varchar(50)
+  payment_screenshot_url varchar(500)
+  price_unit marketplace_orders_price_unit_enum [not null]
+  quantity int [not null]
+  rejection_reason varchar(500)
+  responded_at datetime
+  response_seen_by_buyer boolean [not null]
+  seen_by_seller boolean [not null]
+  status marketplace_orders_status_enum [not null]
+  total_amount decimal(14,2) [not null]
+  transaction_last6 varchar(6)
+  unit_price decimal(12,2) [not null]
+  weight_unit marketplace_orders_weight_unit_enum
+  buy_request_offer_id bigint
+  buyer_id bigint [not null]
+  sales_post_id bigint
+  seller_id bigint [not null]
+}
+
+Table offline_sales {
+  id bigint [pk, increment]
+  average_weight decimal(10,2)
+  buyer_name varchar(150)
+  buyer_phone varchar(30)
+  created_at datetime [not null]
+  note varchar(255)
+  price_unit offline_sales_price_unit_enum [not null]
+  quantity int [not null]
+  sale_date date [not null]
+  total_amount decimal(14,2) [not null]
+  unit_price decimal(12,2) [not null]
+  weight_unit offline_sales_weight_unit_enum
+  batch_id bigint [not null]
+}
+
+Table payment_transactions {
+  id bigint [pk, increment]
+  amount decimal(12,2)
+  payment_method varchar(50)
+  payment_phone_number varchar(30)
+  payment_type payment_transactions_payment_type_enum [not null]
+  posting_extension_duration_months int
+  rejection_reason varchar(500)
+  reviewed_at datetime
+  screenshot_url varchar(500) [not null]
+  status payment_transactions_status_enum [not null]
+  transaction_timestamp datetime [not null]
+  batch_id bigint
+  reviewed_by_admin_id bigint
+  user_id bigint [not null]
+  transaction_last6 varchar(6)
+}
+
+Table payment_channels {
+  id bigint [pk, increment]
+  created_at datetime [not null]
+  display_order int [not null]
+  is_active boolean [not null]
+  method_name varchar(50) [not null]
+  phone_number varchar(30) [not null]
+  updated_at datetime [not null]
+}
+
+Table knowledge_posts {
+  id bigint [pk, increment]
+  content_en text [not null]
+  content_my text [not null]
+  created_date datetime [not null]
+  post_type knowledge_posts_post_type_enum [not null]
+  status knowledge_posts_status_enum [not null]
+  title_en varchar(255) [not null]
+  title_my varchar(255) [not null]
+  admin_id bigint [not null]
+  category_id bigint
+}
+
+Table feedback_tickets {
+  id bigint [pk, increment]
+  content text [not null]
+  created_date datetime [not null]
+  reject_reason text
+  resolved_date datetime
+  status feedback_tickets_status_enum [not null]
+  handled_by_admin_id bigint
+  submitted_by_id bigint [not null]
+}
+
+Table user_warnings {
+  id bigint [pk, increment]
+  created_at datetime [not null]
+  reason text [not null]
+  admin_id bigint [not null]
+  recipient_id bigint [not null]
+}
+
+Table appeals {
+  id bigint [pk, increment]
+  admin_response text
+  created_at datetime [not null]
+  message text [not null]
+  resolved_at datetime
+  status appeals_status_enum [not null]
+  resolved_by bigint
+  warning_id bigint [unique, not null]
+}
+
+Table group_chats {
+  id bigint [pk, increment]
+  created_date datetime [not null]
+  group_name varchar(150) [not null]
+  image_url varchar(500)
+  created_by_id bigint [not null]
+}
+
+Table notifications {
+  id bigint [pk, increment]
+  created_at datetime [not null]
+  is_read boolean [not null]
+  message_en text [not null]
+  message_my text [not null]
+  related_entity_id bigint
+  related_entity_type varchar(40)
+  title_en varchar(255) [not null]
+  title_my varchar(255) [not null]
+  type notifications_type_enum [not null]
+  recipient_id bigint [not null]
+}
+
+// -- Relationships --
+Ref: farms.farmer_id > users.id
+Ref: farms.license_id > licenses.id
+Ref: batches.farm_id > farms.id
+Ref: batches.farmer_id > users.id
+Ref: batches.license_id > licenses.id
+Ref: daily_logs.batch_id > batches.id
+Ref: inventory_items.batch_id > batches.id
+Ref: licenses.farmer_id > users.id
+Ref: licenses.verified_by > users.id
+Ref: sales_posts.batch_id > batches.id
+Ref: sales_posts.creator_id > users.id
+Ref: sales_posts.reviewed_by_admin_id > users.id
+Ref: buy_requests.creator_id > users.id
+Ref: buy_requests.fulfilled_with_offer_id > buy_request_offers.id
+Ref: buy_requests.reviewed_by_admin_id > users.id
+Ref: buy_request_offers.batch_id > batches.id
+Ref: buy_request_offers.buy_request_id > buy_requests.id
+Ref: buy_request_offers.farmer_id > users.id
+Ref: marketplace_orders.buy_request_offer_id > buy_request_offers.id
+Ref: marketplace_orders.buyer_id > users.id
+Ref: marketplace_orders.sales_post_id > sales_posts.id
+Ref: marketplace_orders.seller_id > users.id
+Ref: offline_sales.batch_id > batches.id
+Ref: payment_transactions.batch_id > batches.id
+Ref: payment_transactions.reviewed_by_admin_id > users.id
+Ref: payment_transactions.user_id > users.id
+Ref: knowledge_posts.admin_id > users.id
+Ref: feedback_tickets.handled_by_admin_id > users.id
+Ref: feedback_tickets.submitted_by_id > users.id
+Ref: user_warnings.admin_id > users.id
+Ref: user_warnings.recipient_id > users.id
+Ref: appeals.resolved_by > users.id
+Ref: appeals.warning_id - user_warnings.id
+Ref: group_chats.created_by_id > users.id
+Ref: notifications.recipient_id > users.id
+```

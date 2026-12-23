@@ -1,0 +1,466 @@
+================================================================================================
+BROILER FARMING SYSTEM -- TABLES, COLUMNS & RELATIONSHIPS (20 essential tables)
+================================================================================================
+
+Source : er/er-diagram-source.txt (live MySQL schema `boiler_db`, information_schema).
+Method : Every table, column and foreign key below was read directly from that file --
+         none were invented or assumed.
+
+FK/PK NAMING VERIFICATION (the crucial requirement)
+----------------------------------------------------------------------------------------------
+Every one of the 20 tables uses a single surrogate primary key column named exactly "id"
+(bigint, auto-increment). All 35 foreign keys documented below were checked one by one against
+their parent table's actual primary key: in 100% of cases the FK correctly references "id" --
+there is no case anywhere in this schema where an FK points at a differently-named column.
+
+Two additional FK-like columns exist on tables in this 20-table set but reference tables
+OUTSIDE the curated 20 (per the source file, treated as plain attributes here, not
+relationships): breeds.family_id -> breed_families.id, and knowledge_posts.category_id
+-> article_categories.id. Both are still listed below as columns of their table, but are
+excluded from the RELATIONSHIPS section since their parent table is out of scope.
+
+Legend:  PK = Primary Key   FK = Foreign Key   UK = Unique Key   N = nullable   NN = not null
+
+================================================================================================
+PART 1 -- TABLES AND COLUMNS
+================================================================================================
+
+--- Module: Identity ---------------------------------------------------------------------------
+
+TABLE: users
+Description: All accounts: Admin, Farmer and Buyer (Guest), distinguished by role/account_type.
+  Column                          Type                            Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------
+  id                              bigint                          NN    PK
+  account_type                    enum('FARMER','GUEST')         NN
+  created_date                    datetime(6)                    NN
+  email                           varchar(150)                   NN    UK
+  full_name                       varchar(150)                   NN
+  is_banned                       bit(1)                         NN
+  is_flagged_for_review           bit(1)                         NN
+  location                        varchar(255)                   N
+  marketplace_posting_approved    bit(1)                         NN
+  password                        varchar(255)                   NN
+  phone_number                    varchar(20)                    NN
+  posting_extension_expiry        datetime(6)                    N
+  preferred_language              varchar(10)                    NN
+  profile_image_url               varchar(500)                   N
+  role                            enum('ADMIN','FREE','PAID')    NN
+  username                        varchar(50)                    NN    UK
+
+--- Module: Farm Operations --------------------------------------------------------------------
+
+TABLE: farms
+Description: A farmer's registered physical farm.
+  Column                          Type                            Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------
+  id                              bigint                          NN    PK
+  created_date                    datetime(6)                     NN
+  farm_name                       varchar(150)                    NN
+  initial_chicken_count           int                             N
+  farmer_id                       bigint                          NN    FK    -> users.id
+  address                         varchar(300)                    N
+  district                        varchar(100)                    N
+  farm_capacity                   int                             N
+  region                          varchar(100)                    N
+  township                        varchar(100)                    N
+  ward_village                    varchar(150)                    N
+  license_id                      bigint                          N     FK    -> licenses.id
+
+TABLE: batches
+Description: One broiler farming cycle raised on a farm.
+  Column                          Type                                    Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------
+  id                              bigint                                  NN    PK
+  admin_approved_at               datetime(6)                             N
+  batch_name                      varchar(150)                            N
+  batch_number                    int                                     N
+  created_date                    datetime(6)                             NN
+  cycle_duration_days             int                                     N
+  initial_chicken_count           int                                     N
+  is_started                      bit(1)                                  NN
+  start_date                      date                                    N
+  status                          enum('ACTIVE','CANCELLED','COMPLETED')  NN
+  farm_id                         bigint                                  N     FK    -> farms.id
+  farmer_id                       bigint                                  NN    FK    -> users.id
+  license_id                      bigint                                  N     FK    -> licenses.id
+  cost_finalized                  bit(1)                                  NN
+
+TABLE: breeds
+Description: Reference catalogue of chicken breeds.
+  Column                          Type                            Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------
+  id                              bigint                          NN    PK
+  avg_market_weight_kg            decimal(6,2)                    N
+  created_date                    datetime(6)                     NN
+  description                     varchar(2000)                   N
+  fcr                             decimal(6,2)                    N
+  growth_period_days              int                             N
+  image_url                       varchar(500)                    N
+  name                            varchar(150)                    NN
+  origin                          varchar(100)                    N
+  status                          enum('ACTIVE','ARCHIVED')       NN
+  family_id                       bigint                          N     --    references breed_families.id (out of scope; plain attribute here)
+
+TABLE: daily_logs
+Description: Daily operational record (mortality, remaining count) for a batch.
+  Column                          Type                            Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------
+  id                              bigint                          NN    PK
+  daily_mortality_count           int                             NN
+  log_date                        date                            NN
+  total_remaining_chicken_count   int                             NN
+  batch_id                        bigint                          NN    FK    -> batches.id
+
+TABLE: inventory_items
+Description: Feed/medicine stock tracked per batch.
+  Column                          Type                            Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------
+  id                              bigint                          NN    PK
+  created_date                    datetime(6)                     NN
+  item_name                       varchar(150)                    NN
+  quantity_in_stock               decimal(12,2)                   NN
+  unit                            varchar(20)                     NN
+  updated_at                      datetime(6)                     NN
+  batch_id                        bigint                          NN    FK    -> batches.id
+
+--- Module: Licensing --------------------------------------------------------------------------
+
+TABLE: licenses
+Description: A farmer's verified government farming license.
+  Column                          Type                                                            Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------------------------------
+  id                              bigint                                                          NN    PK
+  capacity                        int                                                             NN
+  created_at                      datetime(6)                                                     NN
+  document_url                    varchar(500)                                                    N
+  expiry_date                     date                                                            NN
+  issue_date                      date                                                            NN
+  license_no                      varchar(80)                                                     NN    UK
+  region                          varchar(100)                                                     NN
+  rejection_reason                varchar(500)                                                    N
+  status                          enum('ACTIVE','EXPIRED','PENDING_VERIFICATION','REJECTED','REVOKED') NN
+  updated_at                      datetime(6)                                                     NN
+  verified_at                     datetime(6)                                                     N
+  version_no                      int                                                             NN
+  farmer_id                       bigint                                                          NN    FK    -> users.id
+  verified_by                     bigint                                                          N     FK    -> users.id
+  address                         varchar(255)                                                    N
+
+--- Module: Marketplace ------------------------------------------------------------------------
+
+TABLE: sales_posts
+Description: A farmer's marketplace sell listing.
+  Column                          Type                                    Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------
+  id                              bigint                                  NN    PK
+  average_weight                  decimal(10,2)                          N
+  contact_phone                   varchar(30)                             N
+  created_date                    datetime(6)                            NN
+  description                     text                                    N
+  farm_address                    varchar(500)                            N
+  location                        varchar(255)                            N
+  photo_url                       varchar(500)                            N
+  price                           decimal(12,2)                          N
+  price_unit                      enum('PER_BIRD','PER_VISS')            N
+  quantity                        int                                     N
+  rejection_reason                varchar(500)                            N
+  reviewed_at                     datetime(6)                             N
+  status                          enum('APPROVED','PENDING','REJECTED')  NN
+  title                           varchar(200)                           NN
+  weight_unit                     enum('KG','VISS')                      N
+  batch_id                        bigint                                  N     FK    -> batches.id
+  creator_id                      bigint                                 NN    FK    -> users.id
+  reviewed_by_admin_id            bigint                                  N     FK    -> users.id
+
+TABLE: buy_requests
+Description: A buyer's marketplace demand listing.
+  Column                          Type                                    Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------
+  id                              bigint                                  NN    PK
+  contact_phone                   varchar(30)                             N
+  created_date                    datetime(6)                            NN
+  demand_status                   enum('FULFILLED','OPEN')               NN
+  description                     text                                    N
+  fulfilled_at                    datetime(6)                             N
+  location                        varchar(255)                            N
+  photo_url                       varchar(500)                            N
+  quantity                        int                                     N
+  rejection_reason                varchar(500)                            N
+  required_date                   date                                    N
+  reviewed_at                     datetime(6)                             N
+  size_weight                     varchar(120)                            N
+  status                          enum('APPROVED','PENDING','REJECTED')  NN
+  target_price                    decimal(12,2)                          N
+  title                           varchar(200)                           NN
+  creator_id                      bigint                                 NN    FK    -> users.id
+  fulfilled_with_offer_id         bigint                                  N     FK    -> buy_request_offers.id
+  reviewed_by_admin_id            bigint                                  N     FK    -> users.id
+
+TABLE: buy_request_offers
+Description: A farmer's offer made against a buy request.
+  Column                          Type                                            Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------------
+  id                              bigint                                          NN    PK
+  average_weight                  decimal(10,2)                                  N
+  created_date                    datetime(6)                                    NN
+  farm_address                    varchar(500)                                    N
+  message                         text                                            N
+  offered_price                   decimal(12,2)                                  N
+  offered_quantity                int                                             N
+  price_unit                      enum('PER_BIRD','PER_VISS')                    N
+  responded_at                    datetime(6)                                     N
+  status                          enum('ACCEPTED','DECLINED','PENDING','WITHDRAWN') NN
+  weight_unit                     enum('KG','VISS')                              N
+  batch_id                        bigint                                          N     FK    -> batches.id
+  buy_request_id                  bigint                                         NN    FK    -> buy_requests.id
+  farmer_id                       bigint                                         NN    FK    -> users.id
+
+TABLE: marketplace_orders
+Description: A confirmed transaction between a buyer and seller.
+  Column                          Type                                    Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------
+  id                              bigint                                  NN    PK
+  average_weight                  decimal(10,2)                          N
+  buyer_location                  varchar(255)                            N
+  buyer_name                      varchar(150)                           NN
+  buyer_phone                     varchar(30)                            NN
+  ordered_at                      datetime(6)                            NN
+  payment_account_number          varchar(50)                             N
+  payment_method_name             varchar(50)                             N
+  payment_screenshot_url          varchar(500)                            N
+  price_unit                      enum('PER_BIRD','PER_VISS')            NN
+  quantity                        int                                    NN
+  rejection_reason                varchar(500)                            N
+  responded_at                    datetime(6)                             N
+  response_seen_by_buyer          bit(1)                                 NN
+  seen_by_seller                  bit(1)                                 NN
+  status                          enum('ACCEPTED','PENDING','REJECTED')  NN
+  total_amount                    decimal(14,2)                          NN
+  transaction_last6               varchar(6)                              N
+  unit_price                      decimal(12,2)                          NN
+  weight_unit                     enum('KG','VISS')                       N
+  buy_request_offer_id            bigint                                  N     FK    -> buy_request_offers.id
+  buyer_id                        bigint                                 NN    FK    -> users.id
+  sales_post_id                   bigint                                  N     FK    -> sales_posts.id
+  seller_id                       bigint                                 NN    FK    -> users.id
+
+TABLE: offline_sales
+Description: A direct farm-gate sale recorded outside the marketplace.
+  Column                          Type                            Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------
+  id                              bigint                          NN    PK
+  average_weight                  decimal(10,2)                  N
+  buyer_name                      varchar(150)                    N
+  buyer_phone                     varchar(30)                     N
+  created_at                      datetime(6)                    NN
+  note                            varchar(255)                    N
+  price_unit                      enum('PER_BIRD','PER_VISS')    NN
+  quantity                        int                             NN
+  sale_date                       date                            NN
+  total_amount                    decimal(14,2)                  NN
+  unit_price                      decimal(12,2)                  NN
+  weight_unit                     enum('KG','VISS')                N
+  batch_id                        bigint                          NN    FK    -> batches.id
+
+--- Module: Payments ---------------------------------------------------------------------------
+
+TABLE: payment_transactions
+Description: A payment (batch registration / posting extension) submitted for admin review.
+  Column                          Type                                            Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------------
+  id                              bigint                                          NN    PK
+  amount                          decimal(12,2)                                  N
+  payment_method                  varchar(50)                                     N
+  payment_phone_number            varchar(30)                                     N
+  payment_type                    enum('BATCH_REGISTRATION','POSTING_EXTENSION') NN
+  posting_extension_duration_months int                                           N
+  rejection_reason                varchar(500)                                    N
+  reviewed_at                     datetime(6)                                     N
+  screenshot_url                  varchar(500)                                   NN
+  status                          enum('APPROVED','PENDING','REJECTED')          NN
+  transaction_timestamp           datetime(6)                                    NN
+  batch_id                        bigint                                          N     FK    -> batches.id
+  reviewed_by_admin_id            bigint                                          N     FK    -> users.id
+  user_id                         bigint                                         NN    FK    -> users.id
+  transaction_last6               varchar(6)                                      N
+
+TABLE: payment_channels
+Description: Reference list of accepted payment methods (bank/mobile wallet).
+  Column                          Type                            Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------
+  id                              bigint                          NN    PK
+  created_at                      datetime(6)                    NN
+  display_order                   int                             NN
+  is_active                       bit(1)                          NN
+  method_name                     varchar(50)                    NN    UK
+  phone_number                    varchar(30)                    NN
+  updated_at                      datetime(6)                    NN
+
+--- Module: Content ----------------------------------------------------------------------------
+
+TABLE: knowledge_posts
+Description: Admin-authored articles, tips, announcements and disease guides.
+  Column                          Type                                                    Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------------------------
+  id                              bigint                                                  NN    PK
+  content_en                      text                                                    NN
+  content_my                      text                                                    NN
+  created_date                    datetime(6)                                             NN
+  post_type                       enum('ANNOUNCEMENT','ARTICLE','DISEASE_GUIDE','TIP')    NN
+  status                          enum('DRAFT','PUBLISHED')                               NN
+  title_en                        varchar(255)                                            NN
+  title_my                        varchar(255)                                            NN
+  admin_id                        bigint                                                  NN    FK    -> users.id
+  category_id                     bigint                                                   N    --    references article_categories.id (out of scope; plain attribute here)
+
+--- Module: Support ----------------------------------------------------------------------------
+
+TABLE: feedback_tickets
+Description: A support ticket submitted by a user.
+  Column                          Type                                                                            Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------------------------------------------------
+  id                              bigint                                                                          NN    PK
+  content                         text                                                                            NN
+  created_date                    datetime(6)                                                                     NN
+  reject_reason                   text                                                                             N
+  resolved_date                   datetime(6)                                                                      N
+  status                          enum('CLOSED','IN_PROGRESS','PENDING','REJECTED','RESOLVED')                    NN
+  handled_by_admin_id             bigint                                                                           N    FK    -> users.id
+  submitted_by_id                 bigint                                                                          NN    FK    -> users.id
+
+--- Module: Moderation -------------------------------------------------------------------------
+
+TABLE: user_warnings
+Description: A moderation warning issued by an admin to a user.
+  Column                          Type                            Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------
+  id                              bigint                          NN    PK
+  created_at                      datetime(6)                    NN
+  reason                          text                            NN
+  admin_id                        bigint                          NN    FK    -> users.id
+  recipient_id                    bigint                          NN    FK    -> users.id
+
+TABLE: appeals
+Description: A user's dispute against a warning.
+  Column                          Type                                    Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------
+  id                              bigint                                  NN    PK
+  admin_response                  text                                     N
+  created_at                      datetime(6)                            NN
+  message                         text                                    NN
+  resolved_at                     datetime(6)                             N
+  status                          enum('ACCEPTED','PENDING','REJECTED')  NN
+  resolved_by                     bigint                                   N    FK    -> users.id
+  warning_id                      bigint                                  NN    FK,UK -> user_warnings.id   (UNIQUE => 1:1)
+
+--- Module: Communication ----------------------------------------------------------------------
+
+TABLE: group_chats
+Description: The system-wide group chat entity.
+  Column                          Type                            Null  Key   Constraint
+  ---------------------------------------------------------------------------------------------
+  id                              bigint                          NN    PK
+  created_date                    datetime(6)                    NN
+  group_name                      varchar(150)                   NN
+  image_url                       varchar(500)                    N
+  created_by_id                   bigint                          NN    FK    -> users.id
+
+TABLE: notifications
+Description: An in-app notification delivered to a user.
+  Column                          Type                                                                    Null  Key   Constraint
+  -----------------------------------------------------------------------------------------------------------------------------
+  id                              bigint                                                                  NN    PK
+  created_at                      datetime(6)                                                             NN
+  is_read                         bit(1)                                                                  NN
+  message_en                      text                                                                    NN
+  message_my                      text                                                                    NN
+  related_entity_id               bigint                                                                   N
+  related_entity_type             varchar(40)                                                              N
+  title_en                        varchar(255)                                                            NN
+  title_my                        varchar(255)                                                            NN
+  type                            enum(23 notification types -- see er-diagram-source.txt for full list)  NN
+  recipient_id                    bigint                                                                  NN    FK    -> users.id
+
+================================================================================================
+PART 2 -- RELATIONSHIPS (35 total, grouped by module)
+================================================================================================
+
+Format:  Child Table.FK_column  ->  Parent Table.PK_column   [cardinality]   business meaning
+
+--- Farm Operations -------------------------------------------------------------------------
+farms.farmer_id                 -> users.id                 [N:1, mandatory]  farm's owning farmer
+batches.farm_id                 -> farms.id                 [N:1, optional]   farm the batch runs on
+batches.farmer_id               -> users.id                 [N:1, mandatory]  batch's owning farmer
+daily_logs.batch_id             -> batches.id               [N:1, mandatory]  batch the log belongs to
+inventory_items.batch_id        -> batches.id               [N:1, mandatory]  batch the stock belongs to
+
+--- Licensing --------------------------------------------------------------------------------
+farms.license_id                -> licenses.id              [N:1, optional]   license backing the farm
+batches.license_id              -> licenses.id              [N:1, optional]   license backing the batch
+licenses.farmer_id              -> users.id                 [N:1, mandatory]  license holder (farmer)
+licenses.verified_by            -> users.id                 [N:1, optional]   reviewing admin
+
+--- Marketplace ------------------------------------------------------------------------------
+sales_posts.batch_id            -> batches.id               [N:1, optional]   batch being sold from
+sales_posts.creator_id          -> users.id                 [N:1, mandatory]  farmer who created the post
+sales_posts.reviewed_by_admin_id-> users.id                 [N:1, optional]   admin who reviewed the post
+
+buy_requests.creator_id         -> users.id                 [N:1, mandatory]  buyer who created the request
+buy_requests.fulfilled_with_offer_id -> buy_request_offers.id [N:1, optional] offer that fulfilled the demand
+buy_requests.reviewed_by_admin_id -> users.id               [N:1, optional]   admin who reviewed the request
+
+buy_request_offers.batch_id     -> batches.id               [N:1, optional]   batch the offer draws stock from
+buy_request_offers.buy_request_id -> buy_requests.id        [N:1, mandatory]  request the offer responds to
+buy_request_offers.farmer_id    -> users.id                 [N:1, mandatory]  farmer making the offer
+
+marketplace_orders.buy_request_offer_id -> buy_request_offers.id [N:1, optional] accepted offer behind the order
+marketplace_orders.buyer_id     -> users.id                 [N:1, mandatory]  buyer placing the order
+marketplace_orders.sales_post_id -> sales_posts.id          [N:1, optional]   listing being ordered from
+marketplace_orders.seller_id    -> users.id                 [N:1, mandatory]  farmer fulfilling the order
+
+offline_sales.batch_id          -> batches.id               [N:1, mandatory]  batch the farm-gate sale is from
+
+--- Payments ---------------------------------------------------------------------------------
+payment_transactions.batch_id   -> batches.id               [N:1, optional]   batch the payment is for
+payment_transactions.reviewed_by_admin_id -> users.id       [N:1, optional]   admin who reviewed the payment
+payment_transactions.user_id    -> users.id                 [N:1, mandatory]  user who submitted the payment
+
+--- Content ----------------------------------------------------------------------------------
+knowledge_posts.admin_id        -> users.id                 [N:1, mandatory]  authoring admin
+
+--- Support ----------------------------------------------------------------------------------
+feedback_tickets.handled_by_admin_id -> users.id            [N:1, optional]   admin handling the ticket
+feedback_tickets.submitted_by_id -> users.id                [N:1, mandatory]  user who submitted the ticket
+
+--- Moderation -------------------------------------------------------------------------------
+user_warnings.admin_id          -> users.id                 [N:1, mandatory]  admin who issued the warning
+user_warnings.recipient_id      -> users.id                 [N:1, mandatory]  user who received the warning
+appeals.resolved_by             -> users.id                 [N:1, optional]   admin who resolved the appeal
+appeals.warning_id              -> user_warnings.id         [1:1, mandatory]  warning being appealed (UNIQUE FK)
+
+--- Communication ----------------------------------------------------------------------------
+group_chats.created_by_id       -> users.id                 [N:1, mandatory]  admin who created the group chat
+notifications.recipient_id      -> users.id                 [N:1, mandatory]  user receiving the notification
+
+================================================================================================
+NOTES
+================================================================================================
+1. The "users" table is referenced by 15 different foreign keys across 12 tables. Each one
+   represents a DIFFERENT business role (farmer, buyer, seller, admin reviewer, ticket
+   submitter, etc.) even though they all point at the same physical parent column, users.id.
+   That is why the FK column names vary (farmer_id, buyer_id, seller_id, creator_id,
+   admin_id, verified_by, reviewed_by_admin_id, handled_by_admin_id, submitted_by_id,
+   resolved_by, recipient_id, created_by_id, user_id) instead of all being named identically --
+   giving them all the same name would make it impossible to tell the roles apart when a
+   single table (e.g. marketplace_orders) holds two separate references to the same parent
+   table (buyer_id AND seller_id, both -> users.id). Every one of these FK columns still
+   correctly targets users.id, satisfying the PK-name match requirement in full.
+2. appeals.warning_id is the only 1:1 relationship in the set (UNIQUE + NOT NULL constraint
+   on the FK column) -- every other relationship is many-to-one.
+3. Optional (nullable) FK columns are marked "optional" above; NOT NULL FK columns are
+   marked "mandatory".
+4. breeds.family_id and knowledge_posts.category_id are listed as columns of their table in
+   Part 1 (they are real columns in the live schema) but are excluded from Part 2's
+   relationship list because their parent tables (breed_families, article_categories) fall
+   outside this curated 20-table set.

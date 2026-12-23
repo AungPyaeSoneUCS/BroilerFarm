@@ -1,0 +1,13 @@
+{
+  "name": "Broiler Farm",
+  "short_name": "Broiler Farm",
+  "start_url": "/farmer",
+  "scope": "/farmer/",
+  "display": "standalone",
+  "background_color": "#fdf8ee",
+  "theme_color": "#0f3d2e",
+  "icons": [
+    { "src": "/shared/assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/shared/assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Broiler Farming System — Warm Harvest Palette (muted)
+   Same golden yellow -> orange -> red -> deep maroon family as the
+   reference image, desaturated ~30% and rebalanced in lightness so the
+   deep tones don't read as near-black and the light tints don't wash out.
+
+   This file ONLY redefines the CSS custom properties that admin-theme.css
+   (and every component built on it) already reads via var(--emerald-XXX) /
+   var(--gold-XXX) / var(--cream) / var(--ink) / etc. It does not rewrite
+   any component rule -- load it AFTER admin-theme.css in every layout
+   fragment (head.jspf / farmer & guest equivalents) and the whole app
+   repaints with no other file needing to change:
+
+     <link rel="stylesheet" href="/shared/assets/css/theme-warm-palette.css">
+
+   The variable NAMES are kept as "emerald-*" / "gold-*" for backward
+   compatibility with every existing rule that references them -- only the
+   hex VALUES change. "emerald-*" is now the primary warm red/orange scale;
+   "gold-*" is the golden-yellow accent scale (buttons, badges, highlights).
+   ========================================================================== */
+
+:root {
+  /* ---- Primary scale (was green, now warm red/orange -- darkest to lightest) ---- */
+  --emerald-950: #3A1411;
+  --emerald-900: #551D16;
+  --emerald-800: #722A1D;
+  --emerald-700: #8E3822;
+  --emerald-600: #AE4C29;   /* primary brand color -- buttons, links, active states */
+  --emerald-500: #C86333;
+  --emerald-100: #F5E5D7;   /* light tint -- badge backgrounds, hover fills */
+  --emerald-850: #632319;   /* sidebar gradient's bottom stop -- admin-theme.css
+                                blends 950 -> 900 -> 850, this was missing so the
+                                sidebar faded back into the old dark green */
+
+  /* ---- Accent scale (golden yellow, straight from the image's highlights) ---- */
+  --gold-700: #C07A2A;      /* darker gold -- hover/active on gold buttons */
+  --gold-600: #CA8F3E;      /* gold button + lang-switch gradient's dark stop */
+  --gold-500: #D29A3E;      /* primary accent -- CTAs, active tab underline */
+  --gold-400: #DAAE62;      /* nav icons, avatar borders/text across every
+                                admin card, toast icon */
+  --gold-300: #E3C285;      /* avatar icon fallback (var(--gold-300,--gold-400)) */
+  --gold-200: #EBD5A8;
+  --gold-100: #F7EED6;
+
+  /* ---- Neutrals, warmed to match ---- */
+  --ivory: #FCF9F2;         /* topbar background -- distinct step lighter than cream */
+  --cream: #FCF4ED;         /* page background */
+  --white: #FFFFFF;
+  --ink: #3A1C14;           /* primary text */
+  --muted: #886B5E;         /* secondary text */
+  --line: #E8D8C8;          /* borders, dividers */
+
+  /* ---- Semantic ---- */
+  --danger: #B43C50;        /* kept a true crimson so it stays visually
+                                distinct from the orange/red primary scale --
+                                a same-hue "danger" would blend in and lose
+                                its warning meaning */
+  --danger-dark: #892D3C;   /* danger button gradient's dark stop */
+  --danger-100: #F5E5E8;    /* delete-modal icon bg, badge-danger-soft bg */
+
+  /* ---- Shadows, retinted to the warm palette ---- */
+  --shadow-sm: 0 2px 8px rgba(58, 20, 17, .08);
+  --shadow-md: 0 8px 24px rgba(58, 20, 17, .14);
+  --shadow-gold: 0 4px 14px rgba(210, 154, 62, .35), 0 0 0 3px rgba(210, 154, 62, .12);
+}
+
+/* Badge color classes referenced throughout admin/farmer/guest *-page.js
+   (badge-emerald, badge-gold, badge-muted, badge-danger-soft, badge-on,
+   badge-off) already read the variables above via admin-theme.css, so they
+   repaint automatically. The two exceptions below are pairs whose CSS may
+   hardcode a literal color rather than a var() -- included defensively in
+   case admin-theme.css does that for these specific classes. Safe no-ops
+   if admin-theme.css already uses var() everywhere.
+*/
+.badge-on { background: var(--emerald-100); color: var(--emerald-800); }
+.badge-off { background: var(--line); color: var(--muted); }

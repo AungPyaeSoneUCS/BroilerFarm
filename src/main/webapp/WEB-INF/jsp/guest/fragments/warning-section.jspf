@@ -1,0 +1,40 @@
+<!-- Guest Page -->
+<%@ page pageEncoding="UTF-8" %>
+<%-- DESTINATION: src/main/webapp/WEB-INF/jsp/guest/fragments/warning-section.jspf
+
+  pageEncoding is load-bearing here, same reasoning as
+  farmer/fragments/warning-section.jspf's header comment: a static
+  <%@ include %> does not inherit the including page's encoding, and this
+  file carries Myanmar text.
+
+  Included from WEB-INF/jsp/guest/profile.jsp, below the account-details /
+  password row. Unlike the farmer side's copy of this fragment, guest/profile
+  has no tab strip -- this is a plain, always-visible card, not a
+  profile-tab-pane -- so there is no data-pane/display:none to coordinate with
+  a tab-switcher script.
+
+  id="warningsSection" is kept anyway (even with no tab-hash router on the
+  guest side today) so a future notification deep-link has a stable anchor to
+  target, same id the farmer page uses for the same purpose.
+
+  Wired by guest/assets/js/warning-section.js -- a guest-side copy of
+  farmer/assets/js/warning-section.js against the SAME role-agnostic
+  /api/v1/warnings/my and /api/v1/warnings/{id}/appeal endpoints (see
+  WarningController's own comment: any authenticated user, scoped to
+  principal.getId()). Kept as a separate file rather than shared across roles
+  because every other per-role page script in this app follows that same
+  guest/** vs farmer/** asset split.
+--%>
+
+<div class="card mt-3" id="warningsSection" style="padding:26px;">
+  <div class="section-heading">
+    <h2>သတိပေးချက်များနှင့် အယူခံများ</h2>
+  </div>
+  <p style="font-size:12.5px;color:var(--muted);margin:-4px 0 14px;">
+    အက်ဒမင်ထံမှ ရရှိထားသည့် သတိပေးချက်များနှင့် တင်သွင်းထားသည့် အယူခံများကို
+    ဤနေရာတွင် ကြည့်ရှုနိုင်ပါသည်။
+  </p>
+  <div id="warningsList">
+    <span style="font-size:12.5px;color:var(--muted);">တင်နေသည်...</span>
+  </div>
+</div>

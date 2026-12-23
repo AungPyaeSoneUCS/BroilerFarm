@@ -1,0 +1,68 @@
+<!-- Guest Page -->
+<%@ page pageEncoding="UTF-8" %>
+<aside class="sidebar" id="dashboardSidebar">
+  <div class="sidebar-brand">
+    <%-- Same uploaded brand mark as the admin sidebar (served from
+         /uploads/**, see admin/fragments/sidebar.jspf's header comment) --
+         .brand-icon (admin-theme.css, shared by every shell) clips it to
+         the same 34x34 rounded-square tile there. --%>
+    <div class="brand-icon">
+      <img src="<c:url value='/uploads/logo/logo4.png'/>" alt="BoilerFarm logo">
+    </div>
+    <div>
+      <div class="brand-name">BoilerFarm</div>
+      <div class="brand-tag">ကြက်ဝယ်သူ</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a class="nav-link ${currentPage == 'dashboard' ? 'active' : ''}" href="<c:url value='/guest'/>">
+      <i class="bi bi-speedometer2"></i>
+      <span>ပင်မစာမျက်နှာ</span>
+    </a>
+    <%-- Merged: Breeds + FAQs + Articles now live on one page (learn.jsp)
+         behind a tab strip -- see GuestViewController and learn-page.js. Same
+         pattern as farmer/fragments/sidebar.jspf's own "လေ့လာရန်" merge. --%>
+    <a class="nav-link ${(currentPage == 'learn' || currentPage == 'breeds' || currentPage == 'faqs' || currentPage == 'articles') ? 'active' : ''}" href="<c:url value='/guest/learn'/>">
+      <i class="bi bi-mortarboard-fill"></i>
+      <span>လေ့လာရန်</span>
+    </a>
+    <a class="nav-link ${currentPage == 'marketplace' ? 'active' : ''}" href="<c:url value='/guest/marketplace'/>">
+      <i class="bi bi-shop"></i>
+      <span>စျေးကွက်</span>
+    </a>
+    <%-- Merged: buy posts (with the offers/bids on them) + order history now
+         live on one page (order-history.jsp) behind a tab strip -- same
+         pattern as farmer/fragments/sidebar.jspf's
+         "မိမိ၏အရောင်းမှတ်တမ်းနှင့် အော်ဒါများ". --%>
+    <a class="nav-link ${currentPage == 'order-history' ? 'active' : ''}" href="<c:url value='/guest/order-history'/>" style="position:relative;">
+      <i class="bi bi-receipt-cutoff"></i>
+      <span>ပိုစ့်နှင့်အော်ဒါများ</span>
+      <%-- Bell-icon style, not a digit count -- this only ever means "you have
+           something new to read on this page", so a count would just be
+           noise. Lit by an unseen order response (order accepted/rejected),
+           a new offer on one of this buyer's posts, or an admin
+           approving/rejecting one of those posts -- see
+           guest/assets/js/sidebar-notifications.js. --%>
+      <span id="orderHistoryNavBadge" title="ဖတ်ရှုရန် ကျန်ရှိသည်"
+            style="display:none;position:absolute;top:5px;right:8px;background:#f59e0b;color:#fff;border-radius:50%;min-width:16px;height:16px;padding:0 4px;align-items:center;justify-content:center;font-size:9px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,0.3);">
+        <i class="bi bi-bell-fill"></i>
+      </span>
+    </a>
+    <a class="nav-link ${currentPage == 'feedback' ? 'active' : ''}" href="<c:url value='/guest/feedback'/>">
+      <i class="bi bi-chat-square-text-fill"></i>
+      <span>အကြံပြုချက်</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a class="nav-link ${currentPage == 'profile' ? 'active' : ''}" href="<c:url value='/guest/profile'/>">
+      <i class="bi bi-person-circle"></i>
+      <span>ပရိုဖိုင်</span>
+    </a>
+    <a class="nav-link nav-link-logout" href="<c:url value='/login'/>">
+      <i class="bi bi-box-arrow-right"></i>
+      <span>အကောင့်ထွက်ရန်</span>
+    </a>
+  </div>
+</aside>

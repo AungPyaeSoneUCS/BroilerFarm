@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!--
+  PUBLIC မေးလေ့ရှိသောမေးခွန်းများ. Reachable at /faq with no account.
+  #faqAccordion is the contract with shared/assets/js/faq-guide.js.
+-->
+<html lang="my" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{site/fragments/layout :: head('မေးလေ့ရှိသောမေးခွန်းများ | Broiler Farming System')}"></head>
+<body class="home-page site-page public-ui">
+
+<!-- Sidebar-only layout: .site-shell is the flex row, .site-sidebar is
+     sticky beside it, and everything else lives in the .site-main column. -->
+<div class="site-shell">
+
+  <aside th:replace="~{site/fragments/layout :: sidebar('faq')}"></aside>
+
+  <div class="site-main">
+
+<div th:replace="~{site/fragments/layout :: pageHeader(
+        'မေးလေ့ရှိသောမေးခွန်းများ',
+        '')}"></div>
+
+<main class="site-container site-content">
+  <div class="accordion site-faq" id="faqAccordion">
+    <p class="text-center" style="padding:30px;color:var(--muted);">တင်နေသည်...</p>
+  </div>
+</main>
+
+<!-- No sign-up prompt band here: the sidebar already shows Login and Register
+     permanently, so repeating the call to action below the content was pure
+     duplication. The `signupPrompt` fragment remains defined in
+     fragments/layout.html if it is ever wanted back; it has no callers now. -->
+
+  <!-- No footer on the public information pages: the sidebar carries the
+       navigation and the sign-up prompt above is the intended end of the page.
+       The `footer` fragment is still defined in fragments/layout.html if it is
+       ever wanted back -- it simply has no callers now. -->
+
+  </div><!-- /.site-main -->
+</div><!-- /.site-shell -->
+
+<div th:replace="~{site/fragments/layout :: guideScripts}"></div>
+<script th:src="@{/shared/assets/js/faq-guide.js}"></script>
+</body>
+</html>

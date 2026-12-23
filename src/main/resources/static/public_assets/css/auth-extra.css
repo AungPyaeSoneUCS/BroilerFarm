@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Broiler Farming System — Public Register/Login extras
+   Builds on the shared variables + .login-shell/.login-card/.form-group
+   styles from admin-theme.css and login.css.
+   ========================================================================== */
+
+.register-card{ max-width:440px; }
+.register-card .login-card-body{ max-height:88vh; overflow-y:auto; }
+
+.account-type-group{
+  display:flex;
+  gap:12px;
+}
+.account-type-option{
+  position:relative;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  padding:20px 14px;
+  border:1.5px solid var(--line);
+  border-radius:var(--radius-sm);
+  background:var(--cream);
+  color:var(--muted);
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  overflow:hidden;
+  transition:border-color .18s ease, box-shadow .18s ease, color .18s ease,
+             background .18s ease, transform .12s ease;
+}
+.account-type-option:hover{
+  border-color:var(--gold-500);
+  transform:translateY(-1px);
+}
+.account-type-option:active{
+  transform:translateY(0);
+}
+
+/* Icon badge */
+.account-type-option i{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  background:var(--white);
+  border:1.5px solid var(--line);
+  font-size:19px;
+  color:var(--muted);
+  transition:border-color .18s ease, color .18s ease, background .18s ease;
+}
+
+.account-type-option.active{
+  border-color:var(--gold-500);
+  background:var(--white);
+  color:var(--emerald-800);
+  box-shadow:0 4px 14px rgba(212,175,55,.22), 0 0 0 3px rgba(212,175,55,.16);
+}
+.account-type-option.active i{
+  border-color:var(--gold-500);
+  background:var(--gold-500);
+  color:var(--white);
+}
+
+/* Checkmark badge, top-right corner, only visible when selected */
+.account-type-option::after{
+  content:"\f26e"; /* bootstrap-icons check-circle-fill */
+  font-family:"bootstrap-icons";
+  position:absolute;
+  top:8px;
+  right:8px;
+  font-size:16px;
+  color:var(--emerald-500, #2e8b57);
+  opacity:0;
+  transform:scale(.6);
+  transition:opacity .15s ease, transform .15s ease;
+}
+.account-type-option.active::after{
+  opacity:1;
+  transform:scale(1);
+}
+
+.login-alert.success{
+  background:var(--emerald-100);
+  color:var(--emerald-800);
+  border-color:var(--emerald-500);
+}

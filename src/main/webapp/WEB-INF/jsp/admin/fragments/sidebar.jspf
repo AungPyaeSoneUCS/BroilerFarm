@@ -1,0 +1,139 @@
+<!-- admin Page -->
+<%@ page pageEncoding="UTF-8" %>
+<%--
+  DESTINATION: src/main/webapp/WEB-INF/jsp/admin/fragments/sidebar.jspf
+--%>
+<aside class="sidebar" id="adminSidebar">
+  <div class="sidebar-brand">
+    <%-- Uploaded brand mark -- served from the filesystem uploads dir at
+         /uploads/** (see WebConfig's resource handler for app.upload.dir),
+         same as any other uploaded image. .brand-icon clips it to the same
+         34x34 rounded-square tile the previous inline SVG glyph used, so
+         swapping the source file never breaks the sidebar layout. --%>
+    <div class="brand-icon">
+      <img src="<c:url value='/uploads/logo/logo4.png'/>" alt="BoilerFarm logo">
+    </div>
+    <div>
+      <div class="brand-name">BoilerFarm</div>
+      <div class="brand-tag">စီမံခန့်ခွဲသူ</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a class="nav-link ${currentPage == 'dashboard' ? 'active' : ''}" href="<c:url value='/admin/dashboard'/>">
+      <i class="bi bi-speedometer2"></i>
+      <span>ပင်မစာမျက်နှာ</span>
+    </a>
+    <a class="nav-link ${currentPage == 'users' ? 'active' : ''}" href="<c:url value='/admin/users'/>">
+      <i class="bi bi-people-fill"></i>
+      <span>အသုံးပြုသူများ</span>
+    </a>
+    <a class="nav-link ${currentPage == 'locations' ? 'active' : ''}" href="<c:url value='/admin/locations'/>">
+      <i class="bi bi-geo-alt-fill"></i>
+      <span>ကြက်ခြံ တည်နေရာများ</span>
+    </a>
+    <%-- Every nav item below that carries a live pending-review count uses
+         the SAME bell-icon-with-corner-badge markup: a bell wrapper
+         (hidden entirely while the count is zero) plus a small counter
+         pinned to its corner, Viber/Telegram-style -- mirrors
+         farmer/fragments/sidebar.jspf's #groupChatNavBell/#groupChatNavBadge
+         exactly, and is now shared by every one of these queues rather than
+         just group chat. All five are wired up the same way in
+         admin-common.js's createBellBadge(), polled every 3s (see
+         PENDING_BADGE_POLL_MS) so an admin never has to refresh the page to
+         see a new item land or a reviewed one clear. --%>
+    <%-- Sales posts + buy requests still PENDING, via the admin dashboard's
+         own combined-count field (totalPending). --%>
+    <a class="nav-link ${currentPage == 'posts' ? 'active' : ''}" href="<c:url value='/admin/posts'/>" style="position:relative;">
+      <i class="bi bi-megaphone-fill"></i>
+      <span>အသုံးပြုသူများ၏ ပို့စ်များ</span>
+      <span id="postsNavBell" title="ပြန်လည်သုံးသပ်ရန် ကျန်ရှိနေသော ပို့စ်များ"
+            style="display:none;position:absolute;top:4px;right:8px;line-height:1;">
+        <i class="bi bi-bell-fill" style="color:#f59e0b;font-size:13px;"></i>
+        <span id="postsNavBadge"
+              style="position:absolute;top:-6px;right:-8px;background:#ef4444;color:#fff;border-radius:999px;min-width:14px;height:14px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,0.3);"></span>
+      </span>
+    </a>
+    <%-- Unread group chat MESSAGES, via the same GET /api/v1/group-chats
+         (unreadCount) the farmer sidebar bell uses. Also refreshed
+         instantly on a live push -- see group-chat-notifications.js. --%>
+    <a class="nav-link ${currentPage == 'group-chats' ? 'active' : ''}" href="<c:url value='/admin/group-chats'/>" style="position:relative;">
+      <i class="bi bi-chat-dots-fill"></i>
+      <span>စကားဝိုင်း</span>
+      <span id="groupChatNavBell" title="မဖတ်ရသေးသော မက်ဆေ့ချ်များ"
+            style="display:none;position:absolute;top:4px;right:8px;line-height:1;">
+        <i class="bi bi-bell-fill" style="color:#f59e0b;font-size:13px;"></i>
+        <span id="groupChatNavBadge"
+              style="position:absolute;top:-6px;right:-8px;background:#ef4444;color:#fff;border-radius:999px;min-width:14px;height:14px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,0.3);"></span>
+      </span>
+    </a>
+    <%-- Feedback tickets still PENDING. --%>
+    <a class="nav-link ${currentPage == 'feedback' ? 'active' : ''}" href="<c:url value='/admin/feedback'/>" style="position:relative;">
+      <i class="bi bi-chat-square-text-fill"></i>
+      <span>အကြံပြုချက်များ</span>
+      <span id="feedbackNavBell" title="ပြန်လည်သုံးသပ်ရန် ကျန်ရှိနေသော အကြံပြုချက်များ"
+            style="display:none;position:absolute;top:4px;right:8px;line-height:1;">
+        <i class="bi bi-bell-fill" style="color:#f59e0b;font-size:13px;"></i>
+        <span id="feedbackNavBadge"
+              style="position:absolute;top:-6px;right:-8px;background:#ef4444;color:#fff;border-radius:999px;min-width:14px;height:14px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,0.3);"></span>
+      </span>
+    </a>
+
+    <%-- Payments still PENDING review. --%>
+    <a class="nav-link ${currentPage == 'payments' ? 'active' : ''}" href="<c:url value='/admin/payments'/>" style="position:relative;">
+      <i class="bi bi-cash-coin"></i>
+      <span>ငွေပေးချေမှုများ</span>
+      <span id="paymentsNavBell" title="ပြန်လည်သုံးသပ်ရန် ကျန်ရှိနေသော ငွေပေးချေမှုများ"
+            style="display:none;position:absolute;top:4px;right:8px;line-height:1;">
+        <i class="bi bi-bell-fill" style="color:#f59e0b;font-size:13px;"></i>
+        <span id="pendingPaymentsBadge"
+              style="position:absolute;top:-6px;right:-8px;background:#ef4444;color:#fff;border-radius:999px;min-width:14px;height:14px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,0.3);"></span>
+      </span>
+    </a>
+
+    <%-- မွေးမြူရေး လိုင်စင် စစ်ဆေးရန် -- verify/reject/revoke submitted
+         licences, plus the renewal and capacity-change review queues.
+
+         Driven by a COUNT of PENDING_VERIFICATION rows rather than by a
+         notification written at submission time. That means it is correct by
+         construction: it cannot double-count a resubmission, cannot go stale
+         if a notification insert fails, and drops back to zero the moment the
+         last licence is reviewed -- with no extra write anywhere on the
+         farmer's submission path.
+
+         Counts SUBMISSIONS only, not the renewal and capacity-change queues
+         -- see PendingLicenseCountResponse's javadoc. --%>
+    <a class="nav-link ${currentPage == 'licenses' ? 'active' : ''}" href="<c:url value='/admin/licenses'/>" style="position:relative;">
+      <i class="bi bi-patch-check-fill"></i>
+      <span>မွေးမြူရေး လိုင်စင် စစ်ဆေးရန်</span>
+      <span id="licensesNavBell" title="စစ်ဆေးရန် ကျန်ရှိနေသော လိုင်စင်များ"
+            style="display:none;position:absolute;top:4px;right:8px;line-height:1;">
+        <i class="bi bi-bell-fill" style="color:#f59e0b;font-size:13px;"></i>
+        <span id="pendingLicensesBadge"
+              style="position:absolute;top:-6px;right:-8px;background:#ef4444;color:#fff;border-radius:999px;min-width:14px;height:14px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,0.3);"></span>
+      </span>
+    </a>
+
+    <!-- Merges the old Breeds / FAQs / Articles links (admin/content-library.jsp
+         hosts all three as tabs on one page now). -->
+    <a class="nav-link ${currentPage == 'content-library' ? 'active' : ''}" href="<c:url value='/admin/content-library'/>">
+      <i class="bi bi-collection-fill"></i>
+      <span>အကြောင်းအရာ စီမံမှု</span>
+    </a>
+    <a class="nav-link ${currentPage == 'feed-medicine-config' ? 'active' : ''}" href="<c:url value='/admin/feed-medicine-config'/>">
+      <i class="bi bi-gear-fill"></i>
+      <span>အစာနှင့်ဆေးဝါး စီမံမှု</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a class="nav-link ${currentPage == 'profile' ? 'active' : ''}" href="<c:url value='/admin/profile'/>">
+      <i class="bi bi-person-circle"></i>
+      <span>ပရိုဖိုင်</span>
+    </a>
+    <a class="nav-link nav-link-logout" href="<c:url value='/admin/login'/>">
+      <i class="bi bi-box-arrow-right"></i>
+      <span>အကောင့် ထွက်ရန်</span>
+    </a>
+  </div>
+</aside>

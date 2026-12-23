@@ -1,0 +1,373 @@
+/* ==========================================================================
+   Broiler Farming System — Public site chrome (templates/site/*.html)
+
+   Loaded alongside home.css (which supplies .home-nav / .home-footer and the
+   Warm Brown / Amber tokens) and admin-theme.css (which supplies the card and
+   tab components the shared guide scripts emit). This file only adds what is
+   specific to the public guide pages: the inter-page nav links, the page
+   title block, a content container, and the sign-up prompt.
+
+   No green: accents come from the --home-amber-* / --home-brown-* tokens
+   defined in home.css.
+   ========================================================================== */
+
+.site-page {
+  /* One source for the panel width and the content offset -- they must match,
+     so they read the same property (see the SHELL note below). */
+  --site-sidebar-w: 264px;
+
+  background: var(--home-cream, #FCF4ED);
+  min-height: 100vh;
+}
+
+
+/* ==========================================================================
+   SHELL — sidebar + content, documentation style
+
+   FIXED sidebar + offset content -- the same pattern admin-theme.css uses for
+   the dashboards (.sidebar is position:fixed, .main takes margin-left:
+   var(--sidebar-w)). This replaced a position:sticky + height:100vh flex row,
+   which rendered as a short dark panel that scrolled away with the page
+   instead of staying put.
+
+   Sticky is the fragile choice here: it only travels within its containing
+   block, so any ancestor that establishes a scroll container, or a flex parent
+   whose height collapses to the sidebar's own, silently turns it back into a
+   normal-flow element. position:fixed has no such dependency -- it is anchored
+   to the viewport, full stop, which is why the dashboards have never had this
+   problem across 56 pages.
+
+   The width lives in one custom property so the panel and the content offset
+   cannot drift apart -- the failure the dashboards avoid with --sidebar-w.
+   ========================================================================== */
+
+.site-shell {
+  /* No longer a flex row: with the sidebar taken out of flow there is nothing
+     to lay out beside it. */
+  display: block;
+  width: 100%;
+}
+
+.site-main {
+  /* Clears the fixed panel. Must match --site-sidebar-w exactly. */
+  margin-left: var(--site-sidebar-w);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  /* Kept from the flex version: a wide child (the breed/article card grids, or
+     a long unbroken Burmese string) would otherwise force horizontal page
+     scrolling. */
+  min-width: 0;
+}
+
+
+/* ==========================================================================
+   SIDEBAR
+
+   NOTE the class name: .site-sidebar, not .sidebar. admin-theme.css (loaded on
+   these pages for its card/tab components) already owns .sidebar and friends
+   for the signed-in dashboards, so the names are kept apart deliberately --
+   see the fragment comment in site/fragments/layout.html.
+   ========================================================================== */
+
+.site-sidebar {
+  /* top/left/bottom rather than height:100vh -- pinning both edges makes the
+     panel exactly as tall as the viewport with no dependence on vh units,
+     which also avoids the mobile-browser-chrome vh bug. */
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 40;                 /* same layer the dashboard sidebar uses */
+
+  width: var(--site-sidebar-w);
+  /* A short viewport plus four Burmese labels can exceed the height; scroll
+     inside the panel rather than clipping the auth buttons off the bottom. */
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 22px 16px;
+
+  background: var(--home-brown-950, #2E1A12);
+  border-right: 1px solid rgba(255, 255, 255, .08);
+}
+
+/* ---- Brand ------------------------------------------------------------- */
+.site-sidebar-brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 4px 8px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-sidebar-brand:hover .site-sidebar-brand-text {
+  color: var(--home-amber-400, #DCA855);
+}
+
+.site-sidebar-brand-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--home-amber-500, #C8892F);
+  color: #2E1A12;
+  font-size: 17px;
+}
+
+.site-sidebar-brand-text {
+  font-family: "Playfair Display", Georgia, serif;
+  /* The full system name is long; it wraps to three lines here by design,
+     which a sidebar has the vertical room for and a top navbar did not. */
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #fff;
+  transition: color .18s ease;
+}
+
+/* ---- Navigation -------------------------------------------------------- */
+.site-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.site-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;                /* touch-target floor */
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1.5px solid transparent;
+
+  font-family: "Noto Sans Myanmar", "Inter", sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+  line-height: 1.7;                /* Burmese stacked marks clip below ~1.35 */
+  text-align: left;
+  text-decoration: none;
+  color: rgba(255, 255, 255, .82);
+
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.site-sidebar-link i {
+  flex: 0 0 auto;
+  font-size: 16px;
+  opacity: .85;
+}
+
+.site-sidebar-link:hover {
+  background: rgba(255, 255, 255, .1);
+  color: #fff;
+}
+
+/* Current page: amber left edge plus a lifted background. A left border is
+   used rather than the top nav's underline because the reading direction of a
+   vertical list makes the leading edge the natural marker. */
+.site-sidebar-link.active {
+  background: rgba(255, 255, 255, .13);
+  border-color: rgba(255, 255, 255, .16);
+  border-left: 3px solid var(--home-amber-500, #C8892F);
+  padding-left: 10px;              /* offsets the thicker border, text stays put */
+  color: #fff;
+  font-weight: 600;
+}
+
+.site-sidebar-link:focus-visible {
+  outline: 2px solid var(--home-amber-400, #DCA855);
+  outline-offset: 2px;
+}
+
+/* ---- Auth buttons, stacked at the foot --------------------------------- */
+.site-sidebar-auth {
+  margin-top: auto;                /* bottom of a tall panel, under the links on a short one */
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+
+.site-container {
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 48px);
+}
+
+/* The former .site-nav / .site-nav-links top-navbar rules lived here. They were
+   removed with the navbar itself -- the sidebar above is now the only
+   navigation on these pages. */
+
+/* ---- Page title block --------------------------------------------------- */
+.site-page-header {
+  padding: clamp(24px, 4vw, 44px) 0 clamp(14px, 2vw, 22px);
+  border-bottom: 1px solid var(--line, #E8D8C8);
+  background: var(--white, #fff);
+}
+
+.site-page-header h1 {
+  margin: 0;
+  font-family: "Noto Sans Myanmar", "Inter", sans-serif;
+  font-size: clamp(21px, 2.6vw, 31px);
+  font-weight: 700;
+  line-height: 1.5;          /* Burmese stacked marks clip below ~1.35 */
+  color: var(--home-brown-950, #2E1A12);
+}
+
+.site-page-header p {
+  margin: 6px 0 0;
+  max-width: 70ch;
+  font-family: "Noto Sans Myanmar", "Inter", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--muted, #886B5E);
+}
+
+/* ---- Content ------------------------------------------------------------ */
+.site-content {
+  flex: 1;                   /* keeps the footer at the bottom on short pages */
+  padding-top: clamp(18px, 2.5vw, 30px);
+  padding-bottom: clamp(28px, 4vw, 52px);
+}
+
+/* admin-theme.css sizes .toolbar for a dashboard column; on the wider public
+   page it needs room to breathe and to wrap on small screens. */
+.site-content .toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: clamp(14px, 2vw, 22px);
+}
+
+.site-faq .accordion-button {
+  font-family: "Noto Sans Myanmar", "Inter", sans-serif;
+  line-height: 1.7;
+}
+
+/* ---- Sign-up prompt ----------------------------------------------------- */
+.site-cta {
+  background: var(--home-amber-100, #F8EFDC);
+  border-top: 1px solid var(--line, #E8D8C8);
+  border-bottom: 1px solid var(--line, #E8D8C8);
+  padding: clamp(18px, 2.6vw, 28px) 0;
+}
+
+.site-cta .site-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.site-cta p {
+  margin: 0;
+  max-width: 62ch;
+  font-family: "Noto Sans Myanmar", "Inter", sans-serif;
+  font-size: 14.5px;
+  line-height: 1.85;
+  color: var(--home-brown-800, #4A2A1B);
+}
+
+/* The CTA button used to need a local inversion here to avoid white-on-light.
+   It now uses the shared .pbtn-primary tier from buttons.css, which is already
+   dark brown, so no override belongs in this file. */
+
+/* ==========================================================================
+   RESPONSIVE
+
+   A 264px fixed column plus the card grids stops working around 1024px, so
+   below that the shell unstacks: the sidebar becomes a full-width band at the
+   top of the page with its links in a horizontal, scrollable row.
+
+   That does mean the narrow layout ends up looking like a top bar again -- but
+   it is the same sidebar element reflowing, with no duplicate markup and no
+   JavaScript drawer to maintain. Say the word if you would rather have a
+   hamburger-toggled off-canvas panel on small screens instead.
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .site-shell {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  /* Release the desktop offset: the sidebar is back in normal flow below, so
+     leaving margin-left on would push every page 264px off-screen to the right. */
+  .site-main {
+    margin-left: 0;
+  }
+
+  .site-sidebar {
+    position: static;            /* back into flow as a full-width band */
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    gap: 14px;
+    padding: 14px clamp(16px, 4vw, 32px);
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, .12);
+  }
+
+  .site-sidebar-brand {
+    align-items: center;
+    padding: 0 0 12px;
+  }
+
+  .site-sidebar-brand-text {
+    font-size: 15px;
+  }
+
+  .site-sidebar-nav {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 8px;
+    /* Four Burmese labels will not fit a phone width; scroll the strip rather
+       than wrapping it into a tall block that pushes the content down. */
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .site-sidebar-link {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  /* The active marker moves from the leading edge to the bottom edge, matching
+     the now-horizontal reading direction. */
+  .site-sidebar-link.active {
+    border-left-width: 1.5px;
+    border-left-color: rgba(255, 255, 255, .16);
+    border-bottom: 3px solid var(--home-amber-500, #C8892F);
+    padding-left: 12px;
+  }
+
+  .site-sidebar-auth {
+    margin-top: 0;
+    flex-direction: row;
+    padding-top: 12px;
+  }
+
+  .site-sidebar-auth .pbtn { flex: 1; }
+
+  .site-main { min-height: 0; }
+}
+
+@media (max-width: 600px) {
+  .site-cta .site-container { justify-content: center; text-align: center; }
+}

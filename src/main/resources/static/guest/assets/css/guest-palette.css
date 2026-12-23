@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Broiler Farming System — Guest area colour alignment with the public site
+
+   WHY THIS FILE IS SMALL
+   ----------------------
+   Most of the home page's colour scheme is already what the guest pages
+   render, because theme-warm-palette.css defines the same family:
+
+     body background   var(--cream)  #FCF4ED   == home's --home-cream  #FCF4ED
+     content cards      var(--white)  #FFFFFF  == home's card fill
+     card borders       var(--line)   #E8D8C8  == the border token site.css uses
+     body text          var(--ink)    #3A1C14  ~= home's --home-ink #35211A
+
+   So "soft cream page, clean off-white cards, dark text, neat borders"
+   (requirements 2 and 3) needed no new rules -- restating them would have been
+   churn with no visual change.
+
+   The one genuine mismatch was the HEADER. admin-theme.css gives .topbar
+   background:var(--ivory) -- a near-white #FCF9F2 with dark text -- while the
+   public site's header is dark earth-brown with white text. Everything below
+   fixes that, which is requirement 1.
+
+   SCOPE / SAFETY
+   --------------
+   1. Every selector is prefixed .guest-ui, a class that exists only on guest
+      <body> tags. admin and farmer pages share .topbar and are untouched.
+   2. NO shared custom property (--ink, --ivory, --emerald-*, --gold-*) is
+      redefined here. That is deliberate: those tokens inherit from <body> into
+      the sidebar, and .sidebar's gradient reads --emerald-950/900/850, so
+      overriding them at body scope would restyle the sidebar as a side effect.
+      The tokens below are new names, read only by the rules in this file.
+   3. Consequently there is not a single .sidebar rule here, and the sidebar
+      renders exactly as it did before -- per the standing instruction to leave
+      that component alone. See the note at the end of this file about the
+      sidebar being navigation too.
+
+   Load LAST in guest/fragments/head.jspf so these rules win over
+   admin-theme.css without that shared file being edited.
+   ========================================================================== */
+
+.guest-ui {
+  /* Same values as home.css's --home-* tokens, under guest-only names so they
+     cannot leak into any component that was not meant to change. */
+  --guest-brown-950: #2E1A12;   /* header background — home's --home-brown-950 */
+  --guest-brown-800: #4A2A1B;
+  --guest-amber-500: #C8892F;   /* accent / focus — home's --home-amber-500 */
+  --guest-amber-400: #DCA855;
+  --guest-on-dark:        #FFFFFF;
+  --guest-on-dark-muted:  rgba(255, 255, 255, .70);
+}
+
+
+/* ==========================================================================
+   HEADER / TOPBAR — dark earth-brown, white type
+   ========================================================================== */
+
+.guest-ui .topbar {
+  background: var(--guest-brown-950);
+  /* The light theme's 1px var(--line) hairline is invisible against a dark
+     panel; a translucent white edge reads the same way at the same weight. */
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+  box-shadow: 0 2px 10px rgba(46, 26, 18, .18);
+}
+
+.guest-ui .topbar-title h1 {
+  /* Overrides var(--emerald-900), which is a dark brown and would be all but
+     unreadable now that the panel behind it is dark. */
+  color: var(--guest-on-dark);
+}
+
+.guest-ui .topbar-title p {
+  /* var(--muted) #886B5E fails contrast on this background. */
+  color: var(--guest-on-dark-muted);
+}
+
+/* Hamburger — only visible at the mobile breakpoint, but it lives in the
+   topbar so it inverts with it. */
+.guest-ui .menu-toggle {
+  color: var(--guest-on-dark);
+}
+
+.guest-ui .menu-toggle:hover {
+  color: var(--guest-amber-400);
+}
+
+
+/* ==========================================================================
+   PROFILE CHIP inside the header
+   ========================================================================== */
+
+.guest-ui .topbar .admin-profile .name {
+  color: var(--guest-on-dark);       /* was var(--ink) */
+}
+
+.guest-ui .topbar .admin-profile .role {
+  color: var(--guest-on-dark-muted); /* was var(--muted) */
+}
+
+/* The avatar's default fill is a brown gradient, which on a dark brown header
+   loses its edge and reads as a smudge. Amber gives it separation while
+   keeping the same gold ring the rest of the app uses. */
+.guest-ui .topbar .admin-profile .avatar {
+  background: linear-gradient(135deg, var(--guest-amber-500), var(--guest-brown-800));
+  color: var(--guest-on-dark);
+  border-color: var(--guest-amber-400);
+}
+
+/* Any icon-button the topbar picks up later (notification bell, language
+   switch) inherits the same inversion rather than needing its own rule. */
+.guest-ui .topbar .btn-ghost,
+.guest-ui .topbar .icon-btn {
+  color: var(--guest-on-dark);
+  border-color: rgba(255, 255, 255, .28);
+  background: transparent;
+}
+
+.guest-ui .topbar .btn-ghost:hover,
+.guest-ui .topbar .icon-btn:hover {
+  background: rgba(255, 255, 255, .14);
+  border-color: rgba(255, 255, 255, .5);
+  color: var(--guest-on-dark);
+}
+
+/* Keyboard focus has to stay visible against the dark panel -- the shared
+   focus ring is tuned for light backgrounds. */
+.guest-ui .topbar a:focus-visible,
+.guest-ui .topbar button:focus-visible {
+  outline: 2px solid var(--guest-amber-400);
+  outline-offset: 2px;
+}
+
+
+/* ==========================================================================
+   CONTENT — confirming, not changing
+
+   These two rules restate what admin-theme.css already produces (cream page,
+   white cards, dark text, var(--line) borders). They exist so the guest area's
+   colour contract is stated in one place rather than being an accident of the
+   shared theme, and so a future edit to admin-theme.css cannot quietly drift
+   the guest pages away from the public site. Values are unchanged, so applying
+   this file causes no visual difference below the header.
+   ========================================================================== */
+
+.guest-ui {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.guest-ui .content .card {
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+
+/* ==========================================================================
+   NOT DONE ON PURPOSE: the sidebar.
+
+   Requirement 1 says "headers or navigation bars", and the sidebar is
+   navigation -- so on a literal reading it belongs in this file. It is left out
+   because of the standing instruction to leave the Sidebar component completely
+   untouched.
+
+   It is also already close: .sidebar's gradient runs
+   var(--emerald-950) #3A1411 -> --emerald-900 #551D16 -> --emerald-850 #632319,
+   the same dark earth-brown family as the #2E1A12 header above, just a few
+   shades warmer and lighter.
+
+   To bring it to exactly the header's colour, add:
+
+     .guest-ui .sidebar { background: var(--guest-brown-950); }
+
+   One line, guest-scoped, no effect on admin or farmer. Say the word.
+   ========================================================================== */

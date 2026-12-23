@@ -1,0 +1,996 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Admin System Flow (Detailed)" id="adminSystemFlowDetailed">
+    <mxGraphModel dx="1471" dy="803" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="9530" pageHeight="1520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Start" vertex="1">
+          <mxGeometry height="40" width="140" x="1830" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="enterurl" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Website Address" vertex="1">
+          <mxGeometry height="40" width="180" x="1810" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="homepage" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View Admin Login Page" vertex="1">
+          <mxGeometry height="40" width="190" x="1805" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="login" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Login" vertex="1">
+          <mxGeometry height="40" width="160" x="1820" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="enterlogin" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Email &amp; Password" vertex="1">
+          <mxGeometry height="40" width="200" x="1800" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="valid" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Valid ?" vertex="1">
+          <mxGeometry height="70" width="160" x="1820" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="dashboard_entry" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View Admin Dashboard" vertex="1">
+          <mxGeometry height="40" width="200" x="1800" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_top" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View Dashboard" vertex="1">
+          <mxGeometry height="50" width="190" x="75" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_overview" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View System Overview" vertex="1">
+          <mxGeometry height="50" width="200" x="70" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c1_download" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Download Overview&#xa;Report (PDF)" vertex="1">
+          <mxGeometry height="50" width="200" x="70" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_top" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Manage Marketplace&#xa;Posts" vertex="1">
+          <mxGeometry height="50" width="220" x="840" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_sales" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Pending Sales Posts" vertex="1">
+          <mxGeometry height="50" width="260" x="630" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c2_buy" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Pending Buy Requests" vertex="1">
+          <mxGeometry height="50" width="260" x="1010" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c2s_detail" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View Detail" vertex="1">
+          <mxGeometry height="50" width="100" x="551" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c2s_approve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Approve" vertex="1">
+          <mxGeometry height="50" width="90" x="667" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c2s_reject" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Reject" vertex="1">
+          <mxGeometry height="50" width="90" x="773" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c2s_delete" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Delete" vertex="1">
+          <mxGeometry height="50" width="90" x="879" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c2s_reject_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Reject Reason" vertex="1">
+          <mxGeometry height="50" width="150" x="775" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c2b_detail" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View Detail" vertex="1">
+          <mxGeometry height="50" width="100" x="931" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c2b_approve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Approve" vertex="1">
+          <mxGeometry height="50" width="90" x="1047" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c2b_reject" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Reject" vertex="1">
+          <mxGeometry height="50" width="90" x="1153" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c2b_delete" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Delete" vertex="1">
+          <mxGeometry height="50" width="90" x="1259" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c2b_reject_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Reject Reason" vertex="1">
+          <mxGeometry height="50" width="150" x="1155" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_top" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Manage Users" vertex="1">
+          <mxGeometry height="50" width="220" x="1900" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_list" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View User List" vertex="1">
+          <mxGeometry height="50" width="190" x="1915" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_search" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Search" vertex="1">
+          <mxGeometry height="50" width="85" x="1738" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_profile" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View Profile" vertex="1">
+          <mxGeometry height="50" width="100" x="1839" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_ban" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Ban / Unban" vertex="1">
+          <mxGeometry height="50" width="105" x="1955" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_warn" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Issue Warning" vertex="1">
+          <mxGeometry height="50" width="105" x="2076" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_delete" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Delete" vertex="1">
+          <mxGeometry height="50" width="85" x="2197" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_search_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Search Data" vertex="1">
+          <mxGeometry height="50" width="130" x="1715.5" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_search_result" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Show Result" vertex="1">
+          <mxGeometry height="50" width="130" x="1715.5" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_ban_upd" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Update Account&#xa;Status" vertex="1">
+          <mxGeometry height="50" width="140" x="1937.5" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_warn_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Warning Reason" vertex="1">
+          <mxGeometry height="50" width="150" x="2053.5" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c3_warn_save" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Save Warning" vertex="1">
+          <mxGeometry height="50" width="150" x="2053.5" y="940" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_top" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Manage Licenses" vertex="1">
+          <mxGeometry height="50" width="220" x="2895" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_pending" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Pending Licenses" vertex="1">
+          <mxGeometry height="50" width="240" x="2560" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_renew" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Renewal Requests" vertex="1">
+          <mxGeometry height="50" width="220" x="2900" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c4_capacity" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Capacity Change&#xa;Requests" vertex="1">
+          <mxGeometry height="50" width="230" x="3220" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c4p_detail" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View Detail" vertex="1">
+          <mxGeometry height="50" width="100" x="2471" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c4p_verify" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Verify" vertex="1">
+          <mxGeometry height="50" width="90" x="2587" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c4p_reject" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Reject" vertex="1">
+          <mxGeometry height="50" width="90" x="2693" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c4p_revoke" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Revoke" vertex="1">
+          <mxGeometry height="50" width="90" x="2799" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c4p_reject_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Reject Reason" vertex="1">
+          <mxGeometry height="50" width="150" x="2695" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c4r_approve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Approve" vertex="1">
+          <mxGeometry height="50" width="100" x="2902" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c4r_reject" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Reject" vertex="1">
+          <mxGeometry height="50" width="100" x="3018" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c4c_approve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Approve" vertex="1">
+          <mxGeometry height="50" width="100" x="3227" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c4c_reject" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Reject" vertex="1">
+          <mxGeometry height="50" width="100" x="3343" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c5_top" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Manage Payments" vertex="1">
+          <mxGeometry height="50" width="220" x="3890" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="c5_txn" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Transactions" vertex="1">
+          <mxGeometry height="50" width="190" x="3600" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c5_channel" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Payment Channels" vertex="1">
+          <mxGeometry height="50" width="250" x="3870" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c5_settings" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Payment Settings" vertex="1">
+          <mxGeometry height="50" width="200" x="4200" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c5_txn_detail" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View Detail" vertex="1">
+          <mxGeometry height="50" width="150" x="3620" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c5ch_add" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Add" vertex="1">
+          <mxGeometry height="50" width="90" x="3844" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c5ch_update" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Update" vertex="1">
+          <mxGeometry height="50" width="90" x="3950" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c5ch_delete" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Delete" vertex="1">
+          <mxGeometry height="50" width="90" x="4056" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c5ch_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Channel Data" vertex="1">
+          <mxGeometry height="50" width="140" x="3830" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c5ch_upd_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Change Data" vertex="1">
+          <mxGeometry height="50" width="140" x="4020" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c5_settings_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Config Data" vertex="1">
+          <mxGeometry height="50" width="150" x="4225" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c5_settings_save" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Save Configuration" vertex="1">
+          <mxGeometry height="50" width="170" x="4215" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c6_top" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Manage Fees" vertex="1">
+          <mxGeometry height="50" width="220" x="4720" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="c6_post" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Post Fee Packages" vertex="1">
+          <mxGeometry height="50" width="250" x="4530" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c6_premium" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Premium Fee Tiers" vertex="1">
+          <mxGeometry height="50" width="250" x="4880" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c6pf_add" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Add" vertex="1">
+          <mxGeometry height="50" width="90" x="4504" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c6pf_update" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Update" vertex="1">
+          <mxGeometry height="50" width="90" x="4610" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c6pf_delete" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Delete" vertex="1">
+          <mxGeometry height="50" width="90" x="4716" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c6pf_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Package Data" vertex="1">
+          <mxGeometry height="50" width="150" x="4485" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c6pf_upd_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Change Data" vertex="1">
+          <mxGeometry height="50" width="150" x="4675" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c6pt_add" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Add" vertex="1">
+          <mxGeometry height="50" width="80" x="4808.5" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c6pt_update" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Update" vertex="1">
+          <mxGeometry height="50" width="85" x="4904.5" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c6pt_delete" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Delete" vertex="1">
+          <mxGeometry height="50" width="80" x="5005.5" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c6pt_import" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Bulk Import" vertex="1">
+          <mxGeometry height="50" width="100" x="5101.5" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c6pt_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Tier Data" vertex="1">
+          <mxGeometry height="50" width="130" x="4810" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c6pt_upd_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Change Data" vertex="1">
+          <mxGeometry height="50" width="130" x="4945" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c6pt_import_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Upload CSV File" vertex="1">
+          <mxGeometry height="50" width="130" x="5090" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c7_top" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Manage Content&#xa;Library" vertex="1">
+          <mxGeometry height="50" width="220" x="5590" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="c7_breeds" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Breeds" vertex="1">
+          <mxGeometry height="50" width="200" x="5300" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c7_faqs" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="FAQs" vertex="1">
+          <mxGeometry height="50" width="200" x="5600" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c7_articles" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Articles" vertex="1">
+          <mxGeometry height="50" width="200" x="5900" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c7b_add" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Add" vertex="1">
+          <mxGeometry height="50" width="80" x="5261.5" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c7b_update" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Update" vertex="1">
+          <mxGeometry height="50" width="85" x="5357.5" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c7b_delete" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Delete" vertex="1">
+          <mxGeometry height="50" width="80" x="5458.5" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c7b_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Data" vertex="1">
+          <mxGeometry height="50" width="120" x="5255" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c7b_upd_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Change Data" vertex="1">
+          <mxGeometry height="50" width="140" x="5415" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c7f_add" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Add" vertex="1">
+          <mxGeometry height="50" width="80" x="5561.5" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c7f_update" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Update" vertex="1">
+          <mxGeometry height="50" width="85" x="5657.5" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c7f_delete" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Delete" vertex="1">
+          <mxGeometry height="50" width="80" x="5758.5" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c7f_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Data" vertex="1">
+          <mxGeometry height="50" width="120" x="5555" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c7f_upd_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Change Data" vertex="1">
+          <mxGeometry height="50" width="140" x="5715" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c7a_add" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Add" vertex="1">
+          <mxGeometry height="50" width="80" x="5861.5" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c7a_update" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Update" vertex="1">
+          <mxGeometry height="50" width="85" x="5957.5" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c7a_delete" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Delete" vertex="1">
+          <mxGeometry height="50" width="80" x="6058.5" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c7a_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Data" vertex="1">
+          <mxGeometry height="50" width="120" x="5855" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c7a_upd_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Change Data" vertex="1">
+          <mxGeometry height="50" width="140" x="6015" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c8_top" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Feed &amp; Medicine&#xa;Config" vertex="1">
+          <mxGeometry height="50" width="220" x="6410" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="c8_feed" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Feed / Chick Prices" vertex="1">
+          <mxGeometry height="50" width="220" x="6250" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c8_med" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Medicine Price List" vertex="1">
+          <mxGeometry height="50" width="220" x="6570" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c8_feed_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter New Prices" vertex="1">
+          <mxGeometry height="50" width="150" x="6285" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c8_feed_save" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Save Prices" vertex="1">
+          <mxGeometry height="50" width="150" x="6285" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c8m_add" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Add" vertex="1">
+          <mxGeometry height="50" width="90" x="6529" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c8m_update" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Update" vertex="1">
+          <mxGeometry height="50" width="90" x="6635" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c8m_delete" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Delete" vertex="1">
+          <mxGeometry height="50" width="90" x="6741" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c8m_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Medicine Data" vertex="1">
+          <mxGeometry height="50" width="150" x="6510" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c8m_upd_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Change Data" vertex="1">
+          <mxGeometry height="50" width="150" x="6700" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c9_top" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Feedback &amp;&#xa;Appeals" vertex="1">
+          <mxGeometry height="50" width="220" x="7090" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="c9_fb" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Feedback Tickets" vertex="1">
+          <mxGeometry height="50" width="220" x="6930" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c9_appeal" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="User Appeals" vertex="1">
+          <mxGeometry height="50" width="220" x="7250" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c9_fb_detail" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View Detail" vertex="1">
+          <mxGeometry height="50" width="150" x="6965" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c9_fb_update" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Update Ticket Status" vertex="1">
+          <mxGeometry height="50" width="170" x="6955" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c9_ap_detail" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View Detail" vertex="1">
+          <mxGeometry height="50" width="150" x="7285" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c9_ap_resolve" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Resolve Appeal" vertex="1">
+          <mxGeometry height="50" width="160" x="7280" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c10_top" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Group Chat&#xa;Moderation" vertex="1">
+          <mxGeometry height="50" width="220" x="7780" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="c10_view" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View Group Chats" vertex="1">
+          <mxGeometry height="50" width="190" x="7795" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c10_msg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View Messages" vertex="1">
+          <mxGeometry height="50" width="150" x="7639" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c10_delmsg" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Delete Message" vertex="1">
+          <mxGeometry height="50" width="150" x="7805" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c10_photo" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Update Group&#xa;Profile Photo" vertex="1">
+          <mxGeometry height="50" width="170" x="7971" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c10_photo_upload" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Upload Photo" vertex="1">
+          <mxGeometry height="50" width="140" x="7986" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c11_top" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Location Analytics" vertex="1">
+          <mxGeometry height="50" width="220" x="8470" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="c11_users" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View by Users" vertex="1">
+          <mxGeometry height="50" width="140" x="8261" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c11_batches" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View by Batches" vertex="1">
+          <mxGeometry height="50" width="150" x="8417" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c11_market" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View by&#xa;Marketplace" vertex="1">
+          <mxGeometry height="50" width="150" x="8583" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c11_revenue" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View by Revenue" vertex="1">
+          <mxGeometry height="50" width="150" x="8749" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c12_top" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View Settings" vertex="1">
+          <mxGeometry height="50" width="220" x="9070" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="c12_profile" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="View Profile" vertex="1">
+          <mxGeometry height="50" width="170" x="9095" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c12_update" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Update Profile" vertex="1">
+          <mxGeometry height="50" width="130" x="9037" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c12_pw" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Change Password" vertex="1">
+          <mxGeometry height="50" width="140" x="9183" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c12_update_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter New&#xa;Profile Data" vertex="1">
+          <mxGeometry height="50" width="140" x="9032" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c12_pw_enter" parent="1" style="shape=parallelogram;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="Enter Current &amp;&#xa;New Password" vertex="1">
+          <mxGeometry height="50" width="150" x="9178" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="c12_pw_valid" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Valid ?" vertex="1">
+          <mxGeometry height="70" width="130" x="9188" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="c12_pw_save" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Save New Password" vertex="1">
+          <mxGeometry height="50" width="160" x="9173" y="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;fillColor=#d5e8d4;strokeColor=#82b366;" value="Database" vertex="1">
+          <mxGeometry height="120" width="320" x="4575" y="1140" as="geometry" />
+        </mxCell>
+        <mxCell id="loop" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="4715" y="1300" as="geometry" />
+        </mxCell>
+        <mxCell id="logout" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="Logout" vertex="1">
+          <mxGeometry height="40" width="140" x="4665" y="1370" as="geometry" />
+        </mxCell>
+        <mxCell id="end" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="End" vertex="1">
+          <mxGeometry height="40" width="130" x="4670" y="1440" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="enterurl">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="enterurl" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="homepage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="homepage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="login">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="enterlogin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="enterlogin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="valid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;entryX=1;entryY=0.5;" target="login" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2060" y="395" />
+              <mxPoint x="2060" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="dashboard_entry" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dash-c1_top" edge="1" parent="1" source="dashboard_entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c1_top">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c1-1" edge="1" parent="1" source="c1_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c1_overview">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c1-2" edge="1" parent="1" source="c1_overview" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c1_download">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c1_overview" edge="1" parent="1" source="c1_overview" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c1_download" edge="1" parent="1" source="c1_download" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dash-c2_top" edge="1" parent="1" source="dashboard_entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c2_top">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c2-1a" edge="1" parent="1" source="c2_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c2_sales">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c2-1b" edge="1" parent="1" source="c2_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c2_buy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c2s-1a" edge="1" parent="1" source="c2_sales" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c2s_detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c2s-1b" edge="1" parent="1" source="c2_sales" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c2s_approve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c2s-1c" edge="1" parent="1" source="c2_sales" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c2s_reject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c2s-1d" edge="1" parent="1" source="c2_sales" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c2s_delete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c2s_detail" edge="1" parent="1" source="c2s_detail" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c2s_approve" edge="1" parent="1" source="c2s_approve" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c2s-2" edge="1" parent="1" source="c2s_reject" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c2s_reject_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c2s_reject_enter" edge="1" parent="1" source="c2s_reject_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c2s_delete" edge="1" parent="1" source="c2s_delete" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c2bx-1a" edge="1" parent="1" source="c2_buy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c2b_detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c2bx-1b" edge="1" parent="1" source="c2_buy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c2b_approve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c2bx-1c" edge="1" parent="1" source="c2_buy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c2b_reject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c2bx-1d" edge="1" parent="1" source="c2_buy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c2b_delete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c2b_detail" edge="1" parent="1" source="c2b_detail" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c2b_approve" edge="1" parent="1" source="c2b_approve" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c2bx-2" edge="1" parent="1" source="c2b_reject" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c2b_reject_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c2b_reject_enter" edge="1" parent="1" source="c2b_reject_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c2b_delete" edge="1" parent="1" source="c2b_delete" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dash-c3_top" edge="1" parent="1" source="dashboard_entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c3_top">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c3-1" edge="1" parent="1" source="c3_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c3_list">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c3-2-c3_search" edge="1" parent="1" source="c3_list" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c3_search">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c3-2-c3_profile" edge="1" parent="1" source="c3_list" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c3_profile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c3-2-c3_ban" edge="1" parent="1" source="c3_list" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c3_ban">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c3-2-c3_warn" edge="1" parent="1" source="c3_list" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c3_warn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c3-2-c3_delete" edge="1" parent="1" source="c3_list" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c3_delete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c3-3a" edge="1" parent="1" source="c3_search" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c3_search_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c3-3b" edge="1" parent="1" source="c3_search_enter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c3_search_result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c3_search_result" edge="1" parent="1" source="c3_search_result" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c3_profile" edge="1" parent="1" source="c3_profile" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c3-4" edge="1" parent="1" source="c3_ban" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c3_ban_upd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c3_ban_upd" edge="1" parent="1" source="c3_ban_upd" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c3-5" edge="1" parent="1" source="c3_warn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c3_warn_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c3-6" edge="1" parent="1" source="c3_warn_enter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c3_warn_save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c3_warn_save" edge="1" parent="1" source="c3_warn_save" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c3_delete" edge="1" parent="1" source="c3_delete" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dash-c4_top" edge="1" parent="1" source="dashboard_entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c4_top">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c4-1a" edge="1" parent="1" source="c4_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c4_pending">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c4-1b" edge="1" parent="1" source="c4_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c4_renew">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c4-1c" edge="1" parent="1" source="c4_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c4_capacity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c4p-1a" edge="1" parent="1" source="c4_pending" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c4p_detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c4p-1b" edge="1" parent="1" source="c4_pending" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c4p_verify">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c4p-1c" edge="1" parent="1" source="c4_pending" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c4p_reject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c4p-1d" edge="1" parent="1" source="c4_pending" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c4p_revoke">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c4p_detail" edge="1" parent="1" source="c4p_detail" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c4p_verify" edge="1" parent="1" source="c4p_verify" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c4p-2" edge="1" parent="1" source="c4p_reject" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c4p_reject_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c4p_reject_enter" edge="1" parent="1" source="c4p_reject_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c4p_revoke" edge="1" parent="1" source="c4p_revoke" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c4r-1a" edge="1" parent="1" source="c4_renew" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c4r_approve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c4r-1b" edge="1" parent="1" source="c4_renew" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c4r_reject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c4r_approve" edge="1" parent="1" source="c4r_approve" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c4r_reject" edge="1" parent="1" source="c4r_reject" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c4c-1a" edge="1" parent="1" source="c4_capacity" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c4c_approve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c4c-1b" edge="1" parent="1" source="c4_capacity" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c4c_reject">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c4c_approve" edge="1" parent="1" source="c4c_approve" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c4c_reject" edge="1" parent="1" source="c4c_reject" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dash-c5_top" edge="1" parent="1" source="dashboard_entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c5_top">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c5-1a" edge="1" parent="1" source="c5_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c5_txn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c5-1b" edge="1" parent="1" source="c5_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c5_channel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c5-1c" edge="1" parent="1" source="c5_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c5_settings">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c5t-1" edge="1" parent="1" source="c5_txn" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c5_txn_detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c5_txn_detail" edge="1" parent="1" source="c5_txn_detail" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c5ch-1a" edge="1" parent="1" source="c5_channel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c5ch_add">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c5ch-1b" edge="1" parent="1" source="c5_channel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c5ch_update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c5ch-1c" edge="1" parent="1" source="c5_channel" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c5ch_delete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c5ch-2" edge="1" parent="1" source="c5ch_add" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c5ch_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c5ch_enter" edge="1" parent="1" source="c5ch_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c5ch-3" edge="1" parent="1" source="c5ch_update" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c5ch_upd_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c5ch_upd_enter" edge="1" parent="1" source="c5ch_upd_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c5ch_delete" edge="1" parent="1" source="c5ch_delete" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c5s-1" edge="1" parent="1" source="c5_settings" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c5_settings_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c5s-2" edge="1" parent="1" source="c5_settings_enter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c5_settings_save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c5_settings_save" edge="1" parent="1" source="c5_settings_save" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dash-c6_top" edge="1" parent="1" source="dashboard_entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c6_top">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c6-1a" edge="1" parent="1" source="c6_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c6_post">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c6-1b" edge="1" parent="1" source="c6_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c6_premium">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c6pf-1a" edge="1" parent="1" source="c6_post" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c6pf_add">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c6pf-1b" edge="1" parent="1" source="c6_post" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c6pf_update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c6pf-1c" edge="1" parent="1" source="c6_post" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c6pf_delete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c6pf-2" edge="1" parent="1" source="c6pf_add" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c6pf_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c6pf_enter" edge="1" parent="1" source="c6pf_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c6pf-3" edge="1" parent="1" source="c6pf_update" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c6pf_upd_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c6pf_upd_enter" edge="1" parent="1" source="c6pf_upd_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c6pf_delete" edge="1" parent="1" source="c6pf_delete" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c6pt-1a" edge="1" parent="1" source="c6_premium" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c6pt_add">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c6pt-1b" edge="1" parent="1" source="c6_premium" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c6pt_update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c6pt-1c" edge="1" parent="1" source="c6_premium" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c6pt_delete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c6pt-1d" edge="1" parent="1" source="c6_premium" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c6pt_import">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c6pt-2" edge="1" parent="1" source="c6pt_add" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c6pt_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c6pt_enter" edge="1" parent="1" source="c6pt_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c6pt-3" edge="1" parent="1" source="c6pt_update" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c6pt_upd_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c6pt_upd_enter" edge="1" parent="1" source="c6pt_upd_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c6pt_delete" edge="1" parent="1" source="c6pt_delete" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c6pt-4" edge="1" parent="1" source="c6pt_import" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c6pt_import_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c6pt_import_enter" edge="1" parent="1" source="c6pt_import_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dash-c7_top" edge="1" parent="1" source="dashboard_entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7_top">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7-1a" edge="1" parent="1" source="c7_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7_breeds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7-1b" edge="1" parent="1" source="c7_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7_faqs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7-1c" edge="1" parent="1" source="c7_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7_articles">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7b-1a" edge="1" parent="1" source="c7_breeds" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7b_add">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7b-1b" edge="1" parent="1" source="c7_breeds" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7b_update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7b-1c" edge="1" parent="1" source="c7_breeds" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7b_delete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7b-2" edge="1" parent="1" source="c7b_add" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7b_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c7b_enter" edge="1" parent="1" source="c7b_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7b-3" edge="1" parent="1" source="c7b_update" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7b_upd_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c7b_upd_enter" edge="1" parent="1" source="c7b_upd_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c7b_delete" edge="1" parent="1" source="c7b_delete" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7f-1a" edge="1" parent="1" source="c7_faqs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7f_add">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7f-1b" edge="1" parent="1" source="c7_faqs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7f_update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7f-1c" edge="1" parent="1" source="c7_faqs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7f_delete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7f-2" edge="1" parent="1" source="c7f_add" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7f_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c7f_enter" edge="1" parent="1" source="c7f_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7f-3" edge="1" parent="1" source="c7f_update" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7f_upd_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c7f_upd_enter" edge="1" parent="1" source="c7f_upd_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c7f_delete" edge="1" parent="1" source="c7f_delete" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7a-1a" edge="1" parent="1" source="c7_articles" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7a_add">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7a-1b" edge="1" parent="1" source="c7_articles" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7a_update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7a-1c" edge="1" parent="1" source="c7_articles" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7a_delete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7a-2" edge="1" parent="1" source="c7a_add" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7a_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c7a_enter" edge="1" parent="1" source="c7a_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c7a-3" edge="1" parent="1" source="c7a_update" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c7a_upd_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c7a_upd_enter" edge="1" parent="1" source="c7a_upd_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c7a_delete" edge="1" parent="1" source="c7a_delete" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dash-c8_top" edge="1" parent="1" source="dashboard_entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c8_top">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c8-1a" edge="1" parent="1" source="c8_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c8_feed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c8-1b" edge="1" parent="1" source="c8_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c8_med">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c8f-1" edge="1" parent="1" source="c8_feed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c8_feed_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c8f-2" edge="1" parent="1" source="c8_feed_enter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c8_feed_save">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c8_feed_save" edge="1" parent="1" source="c8_feed_save" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c8m-1a" edge="1" parent="1" source="c8_med" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c8m_add">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c8m-1b" edge="1" parent="1" source="c8_med" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c8m_update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c8m-1c" edge="1" parent="1" source="c8_med" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c8m_delete">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c8m-2" edge="1" parent="1" source="c8m_add" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c8m_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c8m_enter" edge="1" parent="1" source="c8m_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c8m-3" edge="1" parent="1" source="c8m_update" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c8m_upd_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c8m_upd_enter" edge="1" parent="1" source="c8m_upd_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c8m_delete" edge="1" parent="1" source="c8m_delete" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dash-c9_top" edge="1" parent="1" source="dashboard_entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c9_top">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c9-1a" edge="1" parent="1" source="c9_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c9_fb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c9-1b" edge="1" parent="1" source="c9_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c9_appeal">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c9f-1" edge="1" parent="1" source="c9_fb" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c9_fb_detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c9f-2" edge="1" parent="1" source="c9_fb_detail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c9_fb_update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c9_fb_update" edge="1" parent="1" source="c9_fb_update" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c9a-1" edge="1" parent="1" source="c9_appeal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c9_ap_detail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c9a-2" edge="1" parent="1" source="c9_ap_detail" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c9_ap_resolve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c9_ap_resolve" edge="1" parent="1" source="c9_ap_resolve" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dash-c10_top" edge="1" parent="1" source="dashboard_entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c10_top">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c10-1" edge="1" parent="1" source="c10_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c10_view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c10-2a" edge="1" parent="1" source="c10_view" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c10_msg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c10-2b" edge="1" parent="1" source="c10_view" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c10_delmsg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c10-2c" edge="1" parent="1" source="c10_view" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c10_photo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c10_msg" edge="1" parent="1" source="c10_msg" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c10_delmsg" edge="1" parent="1" source="c10_delmsg" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c10-3" edge="1" parent="1" source="c10_photo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c10_photo_upload">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c10_photo_upload" edge="1" parent="1" source="c10_photo_upload" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dash-c11_top" edge="1" parent="1" source="dashboard_entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c11_top">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c11-c11_users" edge="1" parent="1" source="c11_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c11_users">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c11_users" edge="1" parent="1" source="c11_users" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c11-c11_batches" edge="1" parent="1" source="c11_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c11_batches">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c11_batches" edge="1" parent="1" source="c11_batches" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c11-c11_market" edge="1" parent="1" source="c11_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c11_market">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c11_market" edge="1" parent="1" source="c11_market" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c11-c11_revenue" edge="1" parent="1" source="c11_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c11_revenue">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c11_revenue" edge="1" parent="1" source="c11_revenue" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dash-c12_top" edge="1" parent="1" source="dashboard_entry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c12_top">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c12-1" edge="1" parent="1" source="c12_top" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c12_profile">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c12-2a" edge="1" parent="1" source="c12_profile" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c12_update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c12-2b" edge="1" parent="1" source="c12_profile" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c12_pw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c12-3" edge="1" parent="1" source="c12_update" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c12_update_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c12_update_enter" edge="1" parent="1" source="c12_update_enter" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c12-4" edge="1" parent="1" source="c12_pw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c12_pw_enter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c12-5" edge="1" parent="1" source="c12_pw_enter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c12_pw_valid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c12-loop" edge="1" parent="1" source="c12_pw_valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;exitX=1;exitY=0.3;entryX=1;entryY=0.9;" target="c12_pw_enter" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-c12-6" edge="1" parent="1" source="c12_pw_valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="c12_pw_save" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-c12_pw_save" edge="1" parent="1" source="c12_pw_save" style="curved=1;html=1;" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-db-loop" edge="1" parent="1" source="db" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="loop">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-loop-logout" edge="1" parent="1" source="loop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="logout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-logout-end" edge="1" parent="1" source="logout" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

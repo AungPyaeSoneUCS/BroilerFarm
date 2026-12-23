@@ -1,0 +1,417 @@
+/* ==========================================================================
+   Broiler Farming System — Unified PUBLIC button & link system
+
+   One button family for every public page: the landing page, the three
+   reference guides (templates/site/*.html) and login/register
+   (WEB-INF/jsp/public/*.jsp).
+
+   ------------------------------------------------------------------------
+   SIDEBAR IS UNTOUCHED — and here is the mechanism, not just the intention.
+   ------------------------------------------------------------------------
+   The sidebar (.sidebar / .sidebar-nav / .sidebar-brand / .sidebar-footer,
+   defined in admin/assets/css/admin-theme.css) belongs to the signed-in
+   dashboards. Three independent things keep it safe:
+
+     1. This file is linked ONLY from the public pages' head fragments. No
+        dashboard JSP loads it, so these rules are never even parsed there.
+     2. Every selector below is nested under .public-ui, a class that exists
+        only on public <body> tags. Even if this file were loaded on a
+        dashboard page, nothing would match.
+     3. Belt and braces: the base rule explicitly excludes anything inside a
+        .sidebar, so a future layout that put a sidebar on a public page
+        still could not be restyled by accident.
+
+   admin-theme.css itself is NOT edited. The public guide pages load it for
+   the card/tab components the shared guide scripts emit, and the overrides
+   here sit on top of it inside .public-ui scope only -- so the dashboards
+   keep their existing buttons byte-for-byte.
+
+   ------------------------------------------------------------------------
+   TIERS
+   ------------------------------------------------------------------------
+     .pbtn-primary    filled, dark brown      — the main action on a view
+     .pbtn-secondary  white / light fill      — alternative action
+     .pbtn-ghost      transparent + border    — for use over the hero photo
+     .pbtn-quiet      low-emphasis chip       — navigation & footer links
+     .pbtn-block      full width              — form submits
+
+   Sizes: .pbtn-sm, default, .pbtn-lg.
+
+   Existing public classes (.home-btn, .home-feature-card, .home-footer-links a,
+   and admin-theme's .btn inside public scope) are
+   adopted into the same base rule rather than being rewritten in markup, so
+   pages inherit the unified look even where the HTML was left alone.
+   ========================================================================== */
+
+/* ==========================================================================
+   BASE — every public button and actionable link
+   ========================================================================== */
+
+/* The :not(:where(.sidebar *)) guard is the header's point 3: a sidebar
+   descendant simply fails to match, which is the only correct way to exclude
+   it.
+
+   The :where() wrapper is load-bearing, not decoration. A bare
+   :not(.sidebar *) takes the specificity of its argument (0,1,0), pushing this
+   base rule to 0,3,0 -- above every tier rule below at 0,2,0 -- so the base
+   padding and min-height would override .pbtn-quiet, the feature-card sizing
+   and .pbtn-primary's fill. :where() always contributes 0, which keeps this
+   rule at 0,2,0 so the tiers (later in the file, equal specificity) win on
+   source order as intended. */
+.public-ui .pbtn:not(:where(.sidebar *)),
+.public-ui .home-btn:not(:where(.sidebar *)),
+.public-ui .home-feature-card:not(:where(.sidebar *)),
+.public-ui .btn:not(:where(.sidebar *)),
+.public-ui .home-footer-links a:not(:where(.sidebar *)),
+.public-ui .login-footnote a:not(:where(.sidebar *)) {
+  --pbtn-radius: 8px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  /* 44px min height is the touch-target floor; padding drives anything taller. */
+  min-height: 44px;
+  padding: 10px 20px;
+
+  border: 1.5px solid transparent;
+  border-radius: var(--pbtn-radius);
+
+  /* Burmese needs the generous leading -- stacked vowel marks clip below
+     ~1.35, which is why this is 1.7 and not the usual 1.2 for buttons. */
+  font-family: "Noto Sans Myanmar", "Inter", system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.7;
+  letter-spacing: 0;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+  user-select: none;
+  -webkit-appearance: none;
+  appearance: none;
+
+  transition: background-color .18s ease, border-color .18s ease,
+              color .18s ease, box-shadow .18s ease, transform .12s ease;
+}
+
+/* Uniform press feedback and focus ring across every tier. */
+.public-ui .pbtn:active,
+.public-ui .home-btn:active,
+.public-ui .btn:active,
+.public-ui .home-feature-card:active {
+  transform: translateY(1px);
+}
+
+.public-ui .pbtn:focus-visible,
+.public-ui .home-btn:focus-visible,
+.public-ui .btn:focus-visible,
+.public-ui .home-feature-card:focus-visible,
+.public-ui .home-footer-links a:focus-visible,
+.public-ui .login-footnote a:focus-visible {
+  outline: 2px solid var(--home-amber-500, #C8892F);
+  outline-offset: 3px;
+}
+
+.public-ui .pbtn[disabled],
+.public-ui .btn[disabled],
+.public-ui .pbtn.is-loading {
+  opacity: .6;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   TIERS
+   ========================================================================== */
+
+/* --- Primary: the one action a view is steering toward -------------------- */
+.public-ui .pbtn-primary,
+.public-ui .btn-gold {            /* admin-theme's submit class, public scope only */
+  background: var(--home-brown-950, #2E1A12);
+  border-color: var(--home-brown-950, #2E1A12);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(46, 26, 18, .18);
+}
+
+.public-ui .pbtn-primary:hover,
+.public-ui .btn-gold:hover {
+  background: var(--home-brown-700, #7A4A2B);
+  border-color: var(--home-brown-700, #7A4A2B);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(46, 26, 18, .26);
+}
+
+/* --- Secondary: white card-like fill -------------------------------------- */
+.public-ui .pbtn-secondary,
+.public-ui .home-btn-solid,
+.public-ui .home-feature-card {
+  background: #fff;
+  border-color: #fff;
+  color: var(--home-ink, #35211A);
+}
+
+.public-ui .pbtn-secondary:hover,
+.public-ui .home-btn-solid:hover,
+.public-ui .home-feature-card:hover {
+  background: var(--home-amber-100, #F8EFDC);
+  border-color: var(--home-amber-500, #C8892F);
+  color: var(--home-brown-800, #4A2A1B);
+  box-shadow: 0 6px 18px rgba(46, 26, 18, .22);
+}
+
+/* --- Ghost: sits on the hero photo, so it needs a light border ------------ */
+.public-ui .pbtn-ghost,
+.public-ui .home-btn-ghost,
+.public-ui .btn-ghost,
+.public-ui .btn-outline {
+  background: rgba(255, 255, 255, .08);
+  border-color: rgba(255, 255, 255, .9);
+  color: #fff;
+  backdrop-filter: blur(2px);
+}
+
+.public-ui .pbtn-ghost:hover,
+.public-ui .home-btn-ghost:hover {
+  background: rgba(255, 255, 255, .18);
+  border-color: #fff;
+  color: #fff;
+}
+
+/* Inside a modal or on a light panel, the ghost tier flips to dark-on-light
+   -- white-on-white would be invisible. Covers the close/PDF buttons the
+   shared guide scripts and modals render. */
+.public-ui .modal .btn-ghost,
+.public-ui .modal .btn-outline,
+.public-ui .site-content .btn-ghost,
+.public-ui .site-content .btn-outline,
+.public-ui .pbtn-ghost-on-light {
+  background: transparent;
+  border-color: var(--line, #E8D8C8);
+  color: var(--home-brown-800, #4A2A1B);
+  backdrop-filter: none;
+}
+
+.public-ui .modal .btn-ghost:hover,
+.public-ui .modal .btn-outline:hover,
+.public-ui .site-content .btn-ghost:hover,
+.public-ui .site-content .btn-outline:hover,
+.public-ui .pbtn-ghost-on-light:hover {
+  background: var(--home-amber-100, #F8EFDC);
+  border-color: var(--home-amber-500, #C8892F);
+  color: var(--home-brown-950, #2E1A12);
+}
+
+/* --- Quiet: navigation and footer links ----------------------------------- */
+/* Same family -- same font, radius, focus ring, transition -- at low
+   emphasis. Turning a footer into a row of filled buttons would give four
+   secondary links the same visual weight as "Register", which is the one
+   thing a landing page must not do; this keeps them unmistakably part of the
+   system without competing. */
+.public-ui .pbtn-quiet,
+.public-ui .home-footer-links a,
+.public-ui .login-footnote a {
+  min-height: 34px;
+  padding: 5px 12px;
+  font-size: 14.5px;
+  font-weight: 500;
+  background: transparent;
+  border-color: transparent;
+  color: inherit;
+}
+
+.public-ui .pbtn-quiet:hover,
+.public-ui .home-footer-links a:hover {
+  background: rgba(255, 255, 255, .12);
+  border-color: rgba(255, 255, 255, .35);
+  color: #fff;
+  text-decoration: none;      /* the chip is the affordance now */
+}
+
+/* On a light background the same tier inverts. */
+.public-ui .login-footnote a:hover,
+.public-ui .site-content .pbtn-quiet:hover {
+  background: var(--home-amber-100, #F8EFDC);
+  border-color: var(--home-amber-500, #C8892F);
+  color: var(--home-brown-950, #2E1A12);
+}
+
+/* The landing page's three feature cards are the largest tier: full grid
+   cells, not inline buttons. buttons.css loads after home.css and its
+   .public-ui prefix outranks the plain .home-feature-card rule there, so the
+   base padding/font above would visibly shrink them -- their proportions are
+   restated here rather than left to cascade order. */
+.public-ui .home-feature-card {
+  min-height: 84px;
+  padding: 18px 24px;
+  font-size: clamp(16px, 1.6vw, 22px);
+  white-space: normal;
+}
+
+/* --- Sizes --------------------------------------------------------------- */
+.public-ui .pbtn-sm {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+
+.public-ui .pbtn-lg {
+  min-height: 52px;
+  padding: 13px 30px;
+  font-size: 16.5px;
+}
+
+.public-ui .pbtn-block,
+.public-ui .login-btn {
+  display: flex;
+  width: 100%;
+}
+
+/* ==========================================================================
+   COMPONENT ADOPTION
+   Public-page components whose markup comes from shared code we must not edit
+   (the guide scripts, admin-theme.css). Restyled here, in public scope only.
+   ========================================================================== */
+
+/* Filter tabs on /breeds and /articles -- emitted by
+   shared/assets/js/guide-common.js renderTabs(), which the dashboards also
+   use, so the markup cannot change. */
+.public-ui .filter-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 7px 15px;
+  border: 1.5px solid var(--line, #E8D8C8);
+  border-radius: var(--pbtn-radius, 8px);
+  background: #fff;
+  color: var(--home-brown-800, #4A2A1B);
+  font-family: "Noto Sans Myanmar", "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.7;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease,
+              color .18s ease, box-shadow .18s ease;
+}
+
+.public-ui .filter-tabs button:hover {
+  border-color: var(--home-amber-500, #C8892F);
+  background: var(--home-amber-100, #F8EFDC);
+}
+
+.public-ui .filter-tabs button.active {
+  background: var(--home-brown-950, #2E1A12);
+  border-color: var(--home-brown-950, #2E1A12);
+  color: #fff;
+}
+
+.public-ui .filter-tabs button:focus-visible {
+  outline: 2px solid var(--home-amber-500, #C8892F);
+  outline-offset: 3px;
+}
+
+/* The count pill inside a tab has to invert on the active (dark) tab. */
+.public-ui .filter-tabs button .tab-count {
+  background: var(--home-amber-100, #F8EFDC);
+  color: var(--home-brown-800, #4A2A1B);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 12.5px;
+}
+
+.public-ui .filter-tabs button.active .tab-count {
+  background: rgba(255, 255, 255, .22);
+  color: #fff;
+}
+
+/* Card action buttons rendered inside the guide grids. */
+.public-ui .breed-grid .btn,
+.public-ui .article-grid .btn {
+  min-height: 38px;
+  padding: 7px 15px;
+  font-size: 14px;
+}
+
+/* FAQ accordion headers read as buttons in the same family. */
+.public-ui .site-faq .accordion-button {
+  border-radius: var(--pbtn-radius, 8px);
+  font-family: "Noto Sans Myanmar", "Inter", sans-serif;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--home-brown-950, #2E1A12);
+}
+
+.public-ui .site-faq .accordion-button:not(.collapsed) {
+  background: var(--home-amber-100, #F8EFDC);
+  color: var(--home-brown-950, #2E1A12);
+  box-shadow: none;
+}
+
+.public-ui .site-faq .accordion-button:focus {
+  border-color: var(--home-amber-500, #C8892F);
+  box-shadow: 0 0 0 3px rgba(200, 137, 47, .18);
+}
+
+/* Register page's account-type chooser: cards, not buttons, so it keeps its
+   own design from auth-extra.css. Only the shared focus ring is unified,
+   which is why it is not in the base selector list above. */
+.public-ui .account-type-option:focus-visible {
+  outline: 2px solid var(--home-amber-500, #C8892F);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  /* Long Burmese labels cannot stay on one line at phone widths; nowrap here
+     causes horizontal page scroll, so it is released and the button grows. */
+  .public-ui .pbtn,
+  .public-ui .home-btn,
+  .public-ui .btn {
+    white-space: normal;
+  }
+
+  /* Auth actions go full width -- the standard mobile pattern, and it removes
+     the cramped side-by-side pair in the header. */
+  .public-ui .home-nav-actions {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .public-ui .home-nav-actions .home-btn,
+  .public-ui .home-nav-actions .pbtn {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .public-ui .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+/* Keep the colour feedback, drop the movement. */
+@media (prefers-reduced-motion: reduce) {
+  .public-ui .pbtn,
+  .public-ui .home-btn,
+  .public-ui .btn,
+  .public-ui .home-feature-card,
+  .public-ui .filter-tabs button {
+    transition-duration: .01ms;
+  }
+
+  .public-ui .pbtn:active,
+  .public-ui .home-btn:active,
+  .public-ui .btn:active,
+  .public-ui .home-feature-card:active {
+    transform: none;
+  }
+}

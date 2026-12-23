@@ -1,0 +1,154 @@
+<!-- Guest Page -->
+<%@ page pageEncoding="UTF-8" %>
+<%--
+  Included from WEB-INF/jsp/guest/order-history.jsp, OUTSIDE the "ပိုစ့်များ"
+  tab pane.
+
+  Split out of fragments/buy-posts-section.jspf so it isn't nested inside that
+  tab's display:none pane -- a CSS display:none on an ancestor hides the whole
+  subtree no matter what Bootstrap sets on the modal itself, and this modal
+  needs to be reachable while the buyer is on the "အော်ဒါများ" tab too (the
+  page keeps loading Posts-tab data in the background). Kept at the page level
+  like order-history.jsp's own #slipModal/#orderDetailModal so it can open
+  regardless of which tab is active.
+--%>
+<!-- ကမ်းလှမ်းချက် လက်ခံပြီးနောက် ပေါ်လာမည့် ငွေလွှဲဖောင် (moved here from
+     guest/my-buy-posts.jsp, then fragments/buy-posts-section.jspf) -->
+<div class="modal fade" id="offerCheckoutModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content">
+      <div class="modal-body p-4">
+        <h3 class="h5 mb-1 modal-title">ကမ်းလှမ်းချက်ကို လက်ခံပြီး ငွေလွှဲရန်</h3>
+        <p class="text-muted mb-3" id="checkoutOfferTitle" style="font-size:13px;"></p>
+
+        <%-- Same field order as the standard order form (#orderModal in
+             marketplace.jsp): quantity, cost, payment method, slip,
+             transaction no., buyer contact. The only structural difference is
+             that quantity is read-only here -- the server prices the order off
+             the farmer's offer, so an editable box would let the buyer type a
+             number the order would then ignore. --%>
+        <form id="offerCheckoutForm">
+          <input type="hidden" id="checkoutOfferId">
+
+          <div class="mb-3">
+            <label class="form-label" for="checkoutQuantityInput">အရေအတွက် (ကောင်)</label>
+            <input type="text" inputmode="numeric" data-my-digits-input class="form-control" id="checkoutQuantityInput" readonly>
+            <small class="text-muted" id="checkoutQuantityHint"></small>
+          </div>
+
+          <!-- ရောင်းသူ ထည့်သွင်းထားသော အချက်အလက်များ (ပြင်၍မရပါ) -->
+          <div class="mb-3 p-3" style="background:var(--surface-2,#f8f9fa);border-radius:10px;">
+            <div class="d-flex justify-content-between" style="font-size:13px;padding:3px 0;">
+              <span class="text-muted">ရောင်းသူ</span><strong id="checkoutSellerName"></strong>
+            </div>
+            <div class="d-flex justify-content-between" style="font-size:13px;padding:3px 0;">
+              <span class="text-muted">ဖုန်းနံပါတ်</span><strong id="checkoutSellerPhone"></strong>
+            </div>
+            <div class="d-flex justify-content-between" style="font-size:13px;padding:3px 0;">
+              <span class="text-muted">ကြက်ခြံ လိပ်စာ</span><strong id="checkoutFarmAddress" class="text-end"></strong>
+            </div>
+            <hr class="my-2">
+            <div class="d-flex justify-content-between" style="font-size:13px;padding:3px 0;">
+              <span class="text-muted">ပျမ်းမျှပိဿာ</span><strong id="checkoutWeight"></strong>
+            </div>
+            <div class="d-flex justify-content-between" style="font-size:13px;padding:3px 0;">
+              <span class="text-muted">တစ်ပိဿာဈေး</span><strong id="checkoutUnitPrice"></strong>
+            </div>
+            <hr class="my-2">
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="text-muted" style="font-size:13px;">စုစုပေါင်းကုန်ကျစရိတ်</span>
+              <strong id="checkoutTotal" style="font-size:19px;"></strong>
+            </div>
+          </div>
+
+          <%-- Shown INSTEAD of #checkoutFields when the offer's (fixed,
+               server-computed) total exceeds
+               MarketplaceOrderServiceImpl.MAX_ORDER_TOTAL
+               (buy-posts-section.js's MAX_ORDER_TOTAL mirrors it). ၅၀ သိန်း =
+               5,000,000 ကျပ်. --%>
+          <div id="checkoutMaxAmountNotice" class="mb-3 p-3" style="display:none;background:#fee2e2;border:1px solid #f5a3a3;border-radius:8px;">
+            <div style="font-weight:600;">
+              <i class="bi bi-exclamation-triangle-fill"></i>
+              အော်ဒါ တစ်ခုလျှင် အများဆုံး ၅၀ သိန်း (၅,၀၀၀,၀၀၀ ကျပ်) သာ ခွင့်ပြုပါသည်။ ဤကမ်းလှမ်းချက်ကို
+              လက်ခံ၍ မရပါ၊ ကြက်ခြံ ပိုင်ရှင်ထံသို့ တိုက်ရိုက်ဆက်သွယ် ဝယ်ယူနိုင်ပါတယ်။
+            </div>
+          </div>
+
+          <div id="checkoutFields">
+            <div class="mb-3">
+              <label class="form-label" for="checkoutPaymentMethodSelect">ငွေလွှဲနည်းလမ်း</label>
+              <select class="form-select" id="checkoutPaymentMethodSelect">
+                <option value="">ရွေးချယ်ပါ</option>
+              </select>
+              <div id="checkoutPaymentDetail" class="mt-2 p-2"
+                   style="display:none;background:#fff8e1;border:1px dashed var(--gold-500,#f59e0b);border-radius:8px;">
+                <div style="font-size:12px;color:var(--muted);">လွှဲရမည့် ဖုန်းနံပါတ်</div>
+                <div class="d-flex align-items-center gap-2">
+                  <strong id="checkoutPaymentNumber" style="font-size:16px;letter-spacing:.5px;"></strong>
+                  <button type="button" class="btn btn-sm btn-ghost py-0 px-2" id="checkoutPaymentCopyBtn" title="ကူးယူရန်">
+                    <i class="bi bi-clipboard"></i>
+                  </button>
+                </div>
+                <div id="checkoutPaymentAccountName" style="font-size:12px;color:var(--muted);"></div>
+              </div>
+            </div>
+
+            <%-- KPay caps a single transfer at 10 lakh MMK, so an order above
+                 that has to be paid (and submitted) in several transfers.
+                 buy-posts-section.js's renderSlipRows() builds exactly the
+                 number of rows the offer's fixed total requires -- entirely
+                 client-built, no static rows here. --%>
+            <div class="mb-3">
+              <label class="form-label mb-0">ငွေလွှဲ ပြေစာများ (Payment Slips)</label>
+              <small class="text-muted d-block mb-2" id="checkoutSlipCountHint"></small>
+              <div style="overflow-x:auto;">
+                <table class="table table-sm align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th style="width:32px;">#</th>
+                      <th style="min-width:140px;">ပမာဏ (ကျပ်)</th>
+                      <th style="min-width:190px;">ငွေလွှဲနံပါတ် (နောက်ဆုံး ဂဏန်း ၆ လုံး)</th>
+                      <th style="min-width:160px;">ပြေစာပုံ</th>
+                    </tr>
+                  </thead>
+                  <tbody id="checkoutSlipRows"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <%-- Delivery contact, same block as the standard order form. The
+                 server has always accepted these three on /from-offer
+                 (CreateOfferOrderRequest); before this they were simply never
+                 sent, so an offer order could not be delivered anywhere other
+                 than the buyer's profile address. --%>
+            <hr>
+            <p class="text-muted mb-2" style="font-size:12px;">
+              ဆက်သွယ်ရန် အချက်အလက် (ပရိုဖိုင်မှ အလိုအလျောက် ဖြည့်ထားပါသည်)
+            </p>
+            <div class="mb-3">
+              <label class="form-label" for="checkoutBuyerNameInput">အမည်</label>
+              <input type="text" class="form-control" id="checkoutBuyerNameInput">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="checkoutBuyerPhoneInput">ဖုန်းနံပါတ်</label>
+              <%-- data-my-digits-input: shown as ၀၉..., read back as ASCII by
+                     PhoneValidation.check() in buy-posts-section.js. --%>
+              <input type="tel" inputmode="numeric" data-my-digits-input
+                     class="form-control" id="checkoutBuyerPhoneInput">
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="checkoutBuyerLocationInput">တည်နေရာ</label>
+              <input type="text" class="form-control" id="checkoutBuyerLocationInput">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal"><span>မလုပ်တော့ပါ</span></button>
+        <button type="button" class="btn btn-primary" id="submitOfferOrderBtn">
+          <i class="bi bi-send"></i> <span>အော်ဒါတင်မည်</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,188 @@
+<!-- farmer Page -->
+<%@ page pageEncoding="UTF-8" %>
+<%-- DESTINATION: src/main/webapp/WEB-INF/jsp/farmer/fragments/posts-section.jspf
+
+  THE pageEncoding DIRECTIVE ABOVE IS LOAD-BEARING -- see license-section.jspf's
+  header for why a static <%@ include %> needs its own copy of this directive.
+
+  ---------------------------------------------------------------------------
+
+  Included from WEB-INF/jsp/farmer/profile.jsp as one of the four
+  #profileTabs panes ("ပိုစ့်များ"). This is still the ONLY place a farmer
+  creates, views, or closes their own sales posts -- farmer/marketplace.jsp's
+  Sales tab is browse-only (see marketplace-page.js's header comment).
+
+  #myPostsGrid renders each post as the SAME .post-card markup the public
+  Marketplace feed uses (post-avatar / post-user / post-content / post-meta
+  chips -- see marketplace-page.js's renderSalesPosts()), so a farmer sees
+  their own listing exactly as a buyer would, with a status badge (Pending /
+  Approved / Rejected) standing in for the feed's "Sales Post" type badge and
+  a rejection panel surfaced inline when relevant. A Poultry Farmer only ever
+  creates SALES posts here -- buy requests are a Guest/Buyer-only post type
+  (see marketplace-page.js's own comment) -- so there is no "အဝယ်ပိုစ့်များ"
+  sub-tab to split this into; one grid is the whole picture.
+
+  Wired by farmer/assets/js/posts-section.js:
+    #addSalesPostBtn   opens #salesPostModal (create -- always lands PENDING;
+                        only visible on the public feed once an Admin
+                        approves it, same as before this moved here)
+    #myPostsGrid        one card per GET /api/v1/sales-posts/me result,
+                        .post-detail-btn / .post-close-btn per card
+    #myPostDetailModal  read-only detail view for one card
+  Close (POST /api/v1/sales-posts/{id}/close) is the only way a farmer can
+  take a live post down themselves -- it is not offered anywhere else, so a
+  farmer who sold out at the farm gate always comes back here to hide the
+  online listing.
+--%>
+
+<div class="card mt-3 profile-tab-pane" id="myPostsSection" data-pane="posts" style="padding:26px;display:none;">
+  <div class="section-heading d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <h2 class="mb-0">ပို့စ်များ</h2>
+    <button type="button" id="addSalesPostBtn" class="btn btn-gold btn-sm">
+      <i class="bi bi-plus-lg"></i>
+      <span>ရောင်းရန် ပို့စ်အသစ်</span>
+    </button>
+  </div>
+  <p style="font-size:12.5px;color:var(--muted);margin:-4px 0 14px;">
+    တင်သွင်းလိုက်သော ပို့စ်သည် အက်ဒမင် အတည်ပြုပြီးမှသာ စျေးကွက်စာမျက်နှာတွင် အများမြင်ရပါမည်။
+  </p>
+
+  <%-- Rendered by farmer/assets/js/posts-section.js's renderMyPostsGrid() --%>
+  <div class="row g-3" id="myPostsGrid">
+    <div class="col-12 card text-center" style="padding:30px;color:var(--muted);">
+      <span>တင်နေသည်...</span>
+    </div>
+  </div>
+</div>
+
+<!-- New Sales Post modal (moved here from farmer/marketplace.jsp -- Title
+     removed, a short title is auto-derived from the description on submit,
+     see autoTitleFromDescription() in posts-section.js) -->
+<div class="modal fade" id="salesPostModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body p-4">
+        <h3 class="h5 mb-3 modal-title">ရောင်းရန်ပို့စ်အသစ်</h3>
+        <form id="salesPostForm">
+          <%-- Restricted to the regions the farmer actually holds a license
+               for (GET /api/v1/licenses/me) -- not the fixed Myanmar-wide
+               list shown on the marketplace feed's search filter. Picking
+               one narrows the batch dropdown below to farms registered in
+               that region; see openSalesModal()/filterBatchesByLocation()
+               in posts-section.js. --%>
+          <div class="mb-3">
+            <label class="form-label" for="salesPostLocationInput">တည်နေရာ (Location)</label>
+            <select class="form-control" id="salesPostLocationInput">
+              <option value="">-- ဒေသ ရွေးချယ်ပါ --</option>
+            </select>
+            <small class="text-muted" id="salesPostLocationHint"></small>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="salesPostPhoneInput">ဆက်သွယ်ရန် ဖုန်းနံပါတ်</label>
+            <%-- Read-only mirror of the profile phone. data-my-digits-input so it
+                 matches every other number on screen; .value stays ASCII for the
+                 PhoneValidation.validate() call in posts-section.js. --%>
+            <input type="tel" data-my-digits-input class="form-control" id="salesPostPhoneInput" readonly>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">ငွေလွှဲနည်းလမ်းများ (Payment Methods)</label>
+            <div id="salesPostPaymentMethods" class="form-control" style="min-height:44px;height:auto;background:var(--surface-2,#f8f9fa);"></div>
+          </div>
+          <%-- Options are the batches whose farm sits in the region picked
+               above (client-side filter over sellableBatches, kept in step
+               with #salesPostLocationInput's change event) -- quantity is
+               separately bounded by the batch stock, unchanged. Disabled
+               until a location is chosen, so the two selects can't disagree
+               about which region a chosen batch belongs to. --%>
+          <div class="mb-3">
+            <label class="form-label" for="salesPostBatchInput">ကြက်ခြံ / Batch</label>
+            <select class="form-control" id="salesPostBatchInput" disabled>
+              <option value="">အရင်ဆုံး ဒေသ ရွေးချယ်ပါ</option>
+            </select>
+            <small class="text-muted" id="salesPostBatchHint"></small>
+          </div>
+          <%-- Auto-filled from the chosen batch's farm (district/township/
+               ward-village/street address joined into one line) as soon as
+               #salesPostBatchInput changes -- see fillFarmAddressFromBatch()
+               in posts-section.js. Left editable rather than readonly: a
+               farm with an incomplete address on file should not force the
+               farmer to leave this blank. --%>
+          <div class="mb-3">
+            <label class="form-label" for="salesPostFarmAddressInput">ကြက်ခြံ၏ နေရပ်လိပ်စာ အတိအကျ</label>
+            <input type="text" class="form-control" id="salesPostFarmAddressInput" placeholder="ဥပမာ - အမှတ်(၁၂၃)၊ ...">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="salesPostDescriptionInput">အသေးစိတ်အချက်အလက်</label>
+            <textarea class="form-control" id="salesPostDescriptionInput" rows="3"></textarea>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="salesPostQuantityInput">အရေအတွက် (ကောင်)</label>
+            <%-- Wholesale/bulk platform: SalesPostServiceImpl.MIN_POST_QUANTITY
+                 is the authoritative floor; this is just the visible hint. --%>
+            <input type="text" inputmode="numeric" data-my-digits-input class="form-control" id="salesPostQuantityInput" placeholder="ဥပမာ - ၁၀၀">
+            <small class="text-muted">အနည်းဆုံး ၁၀၀ ကောင်မှ စတင် ပို့စ်တင်နိုင်ပါသည်။</small>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-7">
+              <label class="form-label" for="salesPostWeightInput">ပျမ်းမျှ အလေးချိန်</label>
+              <input type="text" inputmode="decimal" data-my-digits-input class="form-control" id="salesPostWeightInput" placeholder="ဥပမာ - ၂">
+            </div>
+            <div class="col-5">
+              <label class="form-label" for="salesPostWeightUnitInput">ယူနစ်</label>
+              <select class="form-control" id="salesPostWeightUnitInput">
+                <option value="VISS">ပိဿာ</option>
+                <option value="KG">ကီလို</option>
+              </select>
+            </div>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-7">
+              <label class="form-label" for="salesPostPriceInput">ဈေးနှုန်း</label>
+              <input type="text" inputmode="decimal" data-my-digits-input class="form-control" id="salesPostPriceInput" placeholder="ဥပမာ - ၁၂၀၀၀">
+            </div>
+            <div class="col-5">
+              <label class="form-label" for="salesPostPriceUnitInput">ယူနစ်</label>
+              <select class="form-control" id="salesPostPriceUnitInput">
+                <option value="PER_VISS">တစ်ပိဿာ</option>
+                <option value="PER_BIRD">တစ်ကောင်</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="salesPostPhotoInput">ပုံတင်ရန် (ခြံနှင့် ကြက်များ)</label>
+            <input type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" class="form-control" id="salesPostPhotoInput">
+            <div class="form-text">JPG/PNG ဓာတ်ပုံဖိုင်သာ လက်ခံပါသည်။</div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal"><span>မလုပ်တော့ပါ</span></button>
+        <button type="button" class="btn btn-gold" id="saveSalesPostBtn"><i class="bi bi-check-lg"></i> <span>တင်မည်</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- My post detail modal -- read-only, always a sales post the farmer owns.
+     No author/avatar (it is always "you"); adds the status + rejection
+     reason a farmer needs to see, which the browse feed's shared detail
+     modal has no field for. -->
+<div class="modal fade" id="myPostDetailModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body p-4">
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+          <h3 class="h6 mb-0" id="myPostDetailTitle" style="flex:1;"></h3>
+          <span class="badge" id="myPostDetailStatus"></span>
+        </div>
+        <p class="text-muted mb-2" id="myPostDetailRejectionReason" style="font-size:12.5px;display:none;"></p>
+        <img id="myPostDetailPhoto" src="" alt="" style="display:none;width:100%;max-height:280px;object-fit:cover;border-radius:8px;margin-bottom:12px;">
+        <p id="myPostDetailDescription" style="white-space:pre-wrap;"></p>
+        <div class="d-flex flex-wrap gap-2 mt-3" id="myPostDetailChips"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal"><span>ပိတ်မည်</span></button>
+      </div>
+    </div>
+  </div>
+</div>

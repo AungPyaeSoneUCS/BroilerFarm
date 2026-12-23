@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  PUBLIC ဗဟုသုတဆောင်းပါးများ guide. Reachable at /articles with no account.
+  Element ids are a contract with shared/assets/js/article-guide.js, copied
+  from guest/articles.jsp -- keep the two in step.
+-->
+<html lang="my" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{site/fragments/layout :: head('ဗဟုသုတဆောင်းပါးများ | Broiler Farming System')}"></head>
+<body class="home-page site-page public-ui">
+
+<!-- Sidebar-only layout: .site-shell is the flex row, .site-sidebar is
+     sticky beside it, and everything else lives in the .site-main column. -->
+<div class="site-shell">
+
+  <aside th:replace="~{site/fragments/layout :: sidebar('articles')}"></aside>
+
+  <div class="site-main">
+
+<div th:replace="~{site/fragments/layout :: pageHeader(
+        'ဗဟုသုတဆောင်းပါးများ',
+        '')}"></div>
+
+<main class="site-container site-content">
+  <div class="toolbar">
+    <!-- Tabs are rendered by article-guide.js from GET
+         /api/v1/article-categories -- the same endpoint the admin manages. -->
+    <div class="filter-tabs" id="articleCategoryTabs"></div>
+    <span class="results-count" id="articleResultsCount"></span>
+  </div>
+
+  <section class="article-grid" id="articleGrid">
+    <p class="text-center" style="grid-column:1/-1;padding:30px;color:var(--muted);">တင်နေသည်...</p>
+  </section>
+</main>
+
+<!-- No sign-up prompt band here: the sidebar already shows Login and Register
+     permanently, so repeating the call to action below the content was pure
+     duplication. The `signupPrompt` fragment remains defined in
+     fragments/layout.html if it is ever wanted back; it has no callers now. -->
+
+
+  <!-- No footer on the public information pages: the sidebar carries the
+       navigation and the sign-up prompt above is the intended end of the page.
+       The `footer` fragment is still defined in fragments/layout.html if it is
+       ever wanted back -- it simply has no callers now. -->
+
+  </div><!-- /.site-main -->
+</div><!-- /.site-shell -->
+
+<!-- Modal kept at body level, outside .site-shell: a Bootstrap modal is
+     position:fixed, and leaving it inside the sticky-sidebar flex row invites
+     containing-block surprises for no benefit. -->
+<!-- ဆောင်းပါး အသေးစိတ်ကြည့်ရန် မော်ဒယ် -->
+<div class="modal fade" id="articleViewModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content modal-accent-gold">
+      <div class="modal-body p-4">
+        <img id="articleViewImage" src="" alt="" style="display:none;width:100%;max-height:220px;object-fit:cover;border-radius:10px;margin-bottom:14px;">
+        <h3 class="h5 mb-1" id="articleViewTitle"></h3>
+        <p class="mb-3" style="font-size:12.5px;color:var(--muted);" id="articleViewMeta"></p>
+        <p style="white-space:pre-line;color:#3d473f;" id="articleViewContent"></p>
+      </div>
+      <div class="modal-footer">
+        <a id="articleViewDocumentLink" href="#" target="_blank" rel="noopener" class="btn btn-outline me-auto" style="display:none;">
+          <i class="bi bi-file-earmark-pdf-fill"></i>
+          <span>PDF ဒေါင်းလုဒ်</span>
+        </a>
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">
+          <span>ပိတ်မည်</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div th:replace="~{site/fragments/layout :: guideScripts}"></div>
+<script th:src="@{/shared/assets/js/article-guide.js}"></script>
+</body>
+</html>

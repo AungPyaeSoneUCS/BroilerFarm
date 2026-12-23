@@ -1,0 +1,82 @@
+<!-- admin Page -->
+<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<c:set var="pageTitle" value="တည်နေရာများ | Broiler Admin" />
+<c:set var="currentPage" value="locations" />
+<c:set var="topbarTitleMy" value="တည်နေရာများ" />
+<c:set var="topbarSubMy" value="ဒေသအလိုက် တောင်သူများနှင့် ကြက်ကြီးမွေးမြူရေး ကွက်များ" />
+<!DOCTYPE html>
+<html lang="my" data-lang="my">
+<head>
+<%@ include file="fragments/head.jspf" %>
+</head>
+<body>
+<div class="admin-shell">
+  <%@ include file="fragments/sidebar.jspf" %>
+
+  <div class="main">
+    <%@ include file="fragments/topbar.jspf" %>
+
+    <main class="content">
+      <div class="page-header">
+        <div>
+          <h1>တည်နေရာအလိုက် တောင်သူများ</h1>
+          <p>ဒေသတစ်ခုကို နှိပ်၍ ထိုဒေသရှိ တောင်သူများနှင့် ကွက်အရေအတွက် အသေးစိတ်ကို ကြည့်ပါ</p>
+        </div>
+        <span class="results-count" id="locationResultsCount"></span>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="card" style="padding:6px 4px;overflow-x:auto;">
+            <table class="table table-hover align-middle mb-0 table-responsive-stack" id="locationsTable">
+              <thead>
+                <tr>
+                  <th>ဒေသ</th>
+                  <th class="text-end">တောင်သူအရေအတွက်</th>
+                  <th class="text-end">စုစုပေါင်းကွက်များ</th>
+                </tr>
+              </thead>
+              <tbody id="locationsTableBody">
+                <tr><td colspan="3" class="text-center" style="padding:30px;color:var(--muted);">တင်နေသည်...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card" style="padding:22px;height:100%;" id="locationDetailCard">
+            <div id="locationDetailEmpty" class="empty-state" style="padding:40px 16px;">
+              <i class="bi bi-geo-alt"></i>
+              <h3>ဒေသတစ်ခု ရွေးချယ်ပါ</h3>
+              <p>ဘယ်ဘက်ရှိ ဇယားမှ ဒေသတစ်ခုကို နှိပ်၍ တောင်သူစာရင်းကို ကြည့်ပါ</p>
+            </div>
+
+            <div id="locationDetailContent" style="display:none;">
+              <div class="section-heading">
+                <h2 id="locationDetailTitle">-</h2>
+              </div>
+              <div class="table-responsive">
+                <table class="table align-middle mb-0 table-responsive-stack">
+                  <thead>
+                    <tr>
+                      <th>တောင်သူ</th>
+                      <th>ဖုန်းနံပါတ်</th>
+                      <th class="text-end">ကွက်အရေအတွက်</th>
+                    </tr>
+                  </thead>
+                  <tbody id="locationOwnersTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<%@ include file="fragments/scripts.jspf" %>
+<script src="<c:url value='/admin/assets/js/locations-page.js'/>"></script>
+</body>
+</html>

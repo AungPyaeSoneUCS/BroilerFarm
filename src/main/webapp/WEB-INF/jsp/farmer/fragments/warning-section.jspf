@@ -1,0 +1,37 @@
+<!-- farmer Page -->
+<%@ page pageEncoding="UTF-8" %>
+<%-- DESTINATION: src/main/webapp/WEB-INF/jsp/farmer/fragments/warning-section.jspf
+
+  pageEncoding is load-bearing here, same reasoning as license-section.jspf's
+  header comment: a static <%@ include %> does not inherit the including
+  page's encoding, and this file carries Myanmar text.
+
+  Included from WEB-INF/jsp/farmer/profile.jsp as one of the four
+  #profileTabs panes ("သတိပေးချက်များ"):
+      <%@ include file="fragments/warning-section.jspf" %>
+
+  id="warningsSection" is a deliberate, permanent anchor -- notification-bell.js
+  links ADMIN_WARNING_ISSUED / USER_APPEAL_RESOLVED notifications to
+  /farmer/profile#warningsSection. The element still has to exist in the
+  markup on every load (not injected conditionally by JS) and still has to
+  render an empty state rather than stay hidden when a farmer has no
+  warnings -- both unchanged from before this became a tab pane. What DID
+  change: a plain hash-scroll no longer lands on a visible section by
+  itself, because this pane starts `display:none` like the other three. See
+  profile-page.js's initial-tab resolution, which maps this hash to
+  data-pane="warnings" and switches to it BEFORE the browser's own
+  hash-scroll would otherwise land on a hidden, zero-height element.
+--%>
+
+<div class="card mt-3 profile-tab-pane" id="warningsSection" data-pane="warnings" style="padding:26px;display:none;">
+  <div class="section-heading">
+    <h2>သတိပေးချက်များနှင့် အယူခံများ</h2>
+  </div>
+  <p style="font-size:12.5px;color:var(--muted);margin:-4px 0 14px;">
+    အက်ဒမင်ထံမှ ရရှိထားသည့် သတိပေးချက်များနှင့် တင်သွင်းထားသည့် အယူခံများကို
+    ဤနေရာတွင် ကြည့်ရှုနိုင်ပါသည်။
+  </p>
+  <div id="warningsList">
+    <span style="font-size:12.5px;color:var(--muted);">တင်နေသည်...</span>
+  </div>
+</div>

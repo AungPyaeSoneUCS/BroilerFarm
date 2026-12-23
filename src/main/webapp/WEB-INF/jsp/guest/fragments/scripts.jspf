@@ -1,0 +1,43 @@
+<!-- Guest Page -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="<c:url value='/shared/assets/js/api.js'/>"></script>
+<script src="<c:url value='/shared/assets/js/phone-validation.js'/>"></script>
+<%-- Strict .jpg/.jpeg/.png validation for every image upload (post photo,
+     payment slip, avatar). No dependency on anything else here, so it can
+     load early. --%>
+<script src="<c:url value='/shared/assets/js/image-file-validation.js'/>"></script>
+<%-- Shared avatar renderer (window.Avatar). Must load before any page script
+     that draws a profile photo, since they call it during their first render.
+     guest-common.js is loaded earlier here than in the other two roles, so
+     this sits above it rather than lower down with the other shared files. --%>
+<script src="<c:url value='/shared/assets/js/avatar.js'/>"></script>
+<script src="<c:url value='/guest/assets/js/guest-common.js'/>"></script>
+<%-- Burmese numerals load before the sidebar badge so its count renders in
+     Myanmar digits like every other number in the app. Pages that already
+     include this script individually are unaffected -- a second <script> for
+     the same URL is served from cache and just re-assigns window.BurmeseNumerals. --%>
+<script src="<c:url value='/shared/assets/js/burmese-numerals.js'/>"></script>
+<%-- Shared pagination control. Lives under /admin/assets/ for historical
+     reasons and exposes window.AdminPagination, but nothing in it is
+     admin-specific; the .pagination-bar/.pager-btn styles it emits come from
+     admin-theme.css, which every guest page already loads. --%>
+<script src="<c:url value='/admin/assets/js/admin-pagination.js'/>"></script>
+<%-- Global Myanmar numeral DISPLAY sweep. Must come after
+     burmese-numerals.js (it uses BurmeseNumerals for the digit maps) and
+     before the page scripts, so the MutationObserver is already watching
+     when they render their first rows. Text nodes only -- form control
+     values are left as ASCII on purpose; see the file header. --%>
+<script src="<c:url value='/shared/assets/js/myanmar-numeral-display.js'/>"></script>
+<script src="<c:url value='/shared/assets/js/post-date.js'/>"></script>
+<%-- Live connection for the order-history sidebar badge (order accepted/
+     rejected while the buyer is elsewhere on the site). Same libraries the
+     farmer side loads for its topbar notification bell -- see
+     guest/assets/js/sidebar-notifications.js's header comment. --%>
+<script src="https://cdn.jsdelivr.net/npm/sockjs-client@1.6.1/dist/sockjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@stomp/stompjs@7.0.0/bundles/stomp.umd.min.js"></script>
+<script src="<c:url value='/guest/assets/js/sidebar-notifications.js'/>"></script>
+<%-- Warning-first moderation: shows a banner + appeal modal when this account
+     has an unread admin warning. Shared with farmer/fragments/scripts.jspf --
+     see the file header in warning-banner.js. Needs window.DashboardUI
+     (guest-common.js, above) and Bootstrap's modal JS (top of this file). --%>
+<script src="<c:url value='/shared/assets/js/warning-banner.js'/>"></script>

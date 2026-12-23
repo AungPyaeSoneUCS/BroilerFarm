@@ -1,0 +1,523 @@
+/* ==========================================================================
+   Broiler Farming System — Public Home Page (/)
+
+   Reads the shared design system from tokens.css, which this page now loads.
+   It used to define a private Warm Brown / Amber palette here; that was the
+   reason the landing page and the dashboard could drift apart, so the --home-*
+   names below are aliases onto the shared tokens instead of values.
+
+   The hero is a solid brand gradient -- there is no background photograph.
+
+   Every selector is namespaced under .home-* so nothing here can leak into
+   the login/register or dashboard shells.
+   ========================================================================== */
+
+.home-page {
+  /* ---- Palette: ALIASES onto tokens.css, not private values --------------
+     These used to be a fourth independent palette, which is why the landing
+     page and the dashboard could drift apart. They are now aliases, so the two
+     resolve to one set of values and "matches the dashboard theme" is
+     structural rather than a coincidence of matching hexes.
+
+     The --home-* names are kept so the ~30 reads further down this file need
+     no edits -- same incremental strategy as tokens.css's own alias layer.
+     Migrate them to the --brand-*/--surface-* names at leisure. */
+  --home-brown-950: var(--brand-950);
+  --home-brown-800: var(--brand-800);
+  --home-brown-700: var(--brand-700);
+  --home-ink:       var(--ink);
+  --home-amber-500: var(--accent-fill);
+  --home-amber-400: var(--accent-300);
+  --home-amber-100: var(--accent-100);
+  --home-cream:     var(--surface-page);
+
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.home-page :is(h1, p) { margin: 0; }
+
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+
+.home-hero {
+  position: relative;
+  isolation: isolate;              /* keeps the media layer's z-index local */
+  display: flex;
+  flex-direction: column;
+
+  /* Locked to the viewport, not just floored at it: every section below (nav,
+     headline/gallery, feature row) is sized off vh clamps so the whole stack
+     already fits inside 100vh -- height, not min-height, turns "should fit"
+     into "cannot scroll" on desktop. Tablet/phone override back to a growing
+     min-height further down, since stacked content there is expected to
+     scroll instead of getting clipped. */
+  height: 100vh;
+  min-height: 560px;               /* floor so very short windows don't crush content */
+
+  /* Scoped border-box, deliberately not a global reset: this page loads only
+     home.css -- no Bootstrap, hence no box-sizing reset -- so with the default
+     content-box the padding below would be added ON TOP of the 100vh above and
+     put a scrollbar on a page that should fit exactly. */
+  box-sizing: border-box;
+  padding-bottom: clamp(10px, 1.6vh, 20px);
+
+  overflow: hidden;
+}
+
+/* --- Background: solid brand gradient, no photograph --------------------
+   The hero photo is gone. It is replaced by a gradient between the exact two
+   surfaces the dashboard's own chrome uses -- --brand-950 is
+   --surface-inverse, i.e. the sidebar and topbar fill -- so the landing page
+   reads as the same product rather than a marketing page bolted on front.
+
+   A gradient rather than one flat colour because a full-viewport single fill
+   at this darkness looks like a rendering failure; 950 -> 900 -> 850 is the
+   same three-stop ramp the sidebar used, which keeps the two visually related
+   while staying subtle (a 20-unit lightness spread, not a colour shift). */
+.home-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    160deg,
+    var(--brand-950) 0%,
+    var(--brand-900) 55%,
+    var(--brand-850) 100%
+  );
+}
+
+/* The ::after that used to darken the top 180px is gone with the photo. Its
+   only job was protecting the nav text from whatever the photograph happened to
+   be doing up there; over a controlled gradient it just muddied the header. */
+
+
+/* ==========================================================================
+   NAVIGATION BAR
+   ========================================================================== */
+
+.home-nav {
+  position: relative;
+  z-index: 2;
+  border-bottom: 1px solid rgba(255, 255, 255, .18);
+}
+
+.home-nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(8px, 1.6vh, 16px) clamp(20px, 4vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* The official system name, and the page's primary identifier. Sized up
+   substantially now that the hero is a controlled surface: over a photograph it
+   had to stay small and carry a text-shadow to stay legible, neither of which is
+   needed against --brand-950 (white on it is 17.1:1).
+
+   Still NOT white-space:nowrap -- at this length that pushes the auth buttons
+   off-screen and makes the whole page scroll sideways below desktop width. It
+   wraps to two lines by design; max-width in ch controls where. */
+.home-brand {
+  font-family: var(--font-serif);
+  font-size: clamp(17px, 1.7vw, 23px);
+  line-height: 1.25;
+  max-width: 26ch;
+  font-weight: 700;
+  letter-spacing: .005em;
+  color: var(--ink-on-dark);
+  text-decoration: none;
+}
+
+.home-brand:hover { color: var(--home-amber-100); }
+
+.home-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* --- Nav buttons -------------------------------------------------------- */
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 132px;
+  padding: 10px 22px;
+  border-radius: 4px;
+  font-family: "Noto Sans Myanmar", "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.7;              /* Burmese glyphs need the extra leading */
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease,
+              border-color .18s ease, transform .12s ease,
+              box-shadow .18s ease;
+}
+
+.home-btn:active { transform: translateY(1px); }
+
+.home-btn:focus-visible {
+  outline: 2px solid var(--home-amber-400);
+  outline-offset: 3px;
+}
+
+/* Outlined — "အကောင့်ဝင်ရန်" */
+.home-btn-ghost {
+  background: rgba(255, 255, 255, .06);
+  border: 1.5px solid rgba(255, 255, 255, .9);
+  color: var(--ink-on-dark);
+  /* backdrop-filter dropped: it blurred the photograph behind the button, and
+     there is nothing behind it now but a flat gradient. */
+}
+
+.home-btn-ghost:hover {
+  background: rgba(255, 255, 255, .16);
+  border-color: #fff;
+  color: #fff;
+}
+
+/* Filled — "အကောင့်ဖွင့်ရန်" */
+.home-btn-solid {
+  background: #fff;
+  border: 1.5px solid #fff;
+  color: var(--home-ink);
+}
+
+.home-btn-solid:hover {
+  background: var(--home-amber-100);
+  border-color: var(--home-amber-100);
+  color: var(--home-brown-800);
+  box-shadow: 0 6px 18px rgba(46, 26, 18, .28);
+}
+
+
+/* ==========================================================================
+   HEADLINE
+   ========================================================================== */
+
+.home-hero-body {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;                 /* pushes the cards down to the hero's base */
+  min-height: 0;                  /* let this shrink inside the fixed-height hero instead of forcing it to overflow */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  /* Vertical padding is vh-based (not vw): this is the biggest single chunk of
+     the hero's height budget, so it has to shrink on short windows the same
+     way it grows on tall ones for the page to keep fitting in 100vh. */
+  padding: clamp(12px, 3vh, 32px) clamp(20px, 4vw, 48px);
+}
+
+/* --- Gallery: three overlapping real-photo frames, right column -----------
+   Three framed shots -- flock close-up, farm house, farmer at work -- laid
+   out as an overlapping collage. The frame borders (amber/cream, radius,
+   shadow) are what ties real photography back into the brand rather than
+   a flat, generic photo grid.
+
+   The square aspect-ratio box is the shared coordinate space every frame is
+   positioned against with percentages, so the whole collage scales as one
+   unit at any viewport width instead of each frame needing its own
+   breakpoint math. */
+.home-hero-gallery {
+  position: relative;
+  justify-self: center;
+  /* Sized off vh, not just capped in px: the collage is the single tallest
+     element in the hero, so on a short window it has to shrink with the
+     viewport's height (not just its width) or it alone forces a scrollbar. */
+  width: min(100%, clamp(200px, 34vh, 380px));
+  aspect-ratio: 1 / 1.06;
+}
+
+/* Dashed ring, purely decorative, echoes a camera/lens motif behind the
+   frames without competing with them -- same trick as .home-features' ring
+   further down, kept subtle at low opacity against the dark hero. */
+.home-hero-gallery-ring {
+  position: absolute;
+  bottom: 2%;
+  right: 4%;
+  width: 34%;
+  height: 34%;
+  border: 2px dashed var(--home-amber-400);
+  border-radius: 50%;
+  opacity: .4;
+  z-index: 0;
+}
+
+.home-hero-gallery-frame {
+  position: absolute;
+  margin: 0;
+  overflow: hidden;
+  background: var(--home-brown-800);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, .35);
+}
+
+.home-hero-gallery-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Main shot: large rounded square, upper-left, sets the collage's anchor. */
+.home-hero-gallery-frame--main {
+  top: 0;
+  left: 0;
+  width: 64%;
+  height: 64%;
+  border-radius: 28px;
+  border: 4px solid var(--home-amber-100);
+  z-index: 1;
+}
+
+/* Farm-house shot: smaller rounded square, upper-right, offset down so it
+   overlaps the main frame's corner rather than sitting flush beside it. */
+.home-hero-gallery-frame--secondary {
+  top: 10%;
+  right: 0;
+  width: 46%;
+  height: 46%;
+  border-radius: 22px;
+  border: 4px solid var(--home-amber-500);
+  z-index: 2;
+}
+
+/* Farmer-at-work shot: circular, anchored bottom-left, deliberately
+   overlapping both squares above -- the layered-frame look the brief asked
+   for, built from CSS positioning rather than a flattened composite image. */
+.home-hero-gallery-frame--accent {
+  bottom: 0;
+  left: 6%;
+  width: 54%;
+  height: 54%;
+  border-radius: 50%;
+  border: 5px solid var(--home-cream);
+  z-index: 3;
+}
+
+.home-hero-title {
+  display: flex;
+  flex-direction: column;
+  gap: .12em;
+  max-width: 20ch;
+  font-family: "Noto Sans Myanmar", "Inter", sans-serif;
+
+  /* Responsive font size, capped lower than before (was 52px max): the
+     headline no longer needs to be the tallest thing in the hero -- the
+     gallery already is -- so a smaller cap leaves more of the vh budget for
+     that image collage instead of fighting it for space. */
+  font-size: clamp(22px, 3.4vw, 38px);
+
+  font-weight: 700;
+  line-height: 1.35;              /* Burmese stacked marks clip below ~1.35 */
+  color: var(--ink-on-dark);   /* 17.1:1 on --brand-950 */
+  /* No text-shadow. It was commented out while the photo was still there and
+     is now genuinely unnecessary: the surface behind this text is a known
+     gradient, not an image, so the type carries itself. */
+}
+
+
+/* ==========================================================================
+   FEATURE CARDS
+   ========================================================================== */
+
+.home-features {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 1.2vw, 18px);
+  max-width: 1200px;
+  width: 100%;
+  /* Top margin is vh-based, like the hero-body padding above -- this row sits
+     at the bottom of a height:100vh hero, so its own spacing has to shrink on
+     short windows too instead of being a fixed amount the vh budget has to
+     absorb. */
+  margin: clamp(10px, 2vh, 24px) auto 0;
+  padding: 0 clamp(20px, 4vw, 48px);
+}
+
+.home-feature-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(40px, 6vh, 60px);
+  padding: 10px 14px;
+  /* Solid --surface-card, not the old rgba(255,255,255,.82) + blur. The
+     translucency existed to let the photograph through; with no photo it just
+     lowered contrast for nothing -- text now sits on true white at 13.6:1
+     instead of on an unpredictable blend. Border and radius come from the
+     shared tokens so these match the dashboard's cards exactly. */
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-card);
+
+  font-family: "Noto Sans Myanmar", "Inter", sans-serif;
+  font-size: clamp(13px, 1.1vw, 16px);
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  color: var(--home-ink);
+
+  transition: background-color .2s ease, transform .18s ease,
+              box-shadow .2s ease, color .2s ease,
+              border-color .2s ease;
+}
+
+.home-feature-card:hover {
+  background: #fff;
+  border-color: var(--home-amber-500);
+  color: var(--home-brown-700);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-overlay);
+}
+
+.home-feature-card:active { transform: translateY(-1px); }
+
+.home-feature-card:focus-visible {
+  outline: 2px solid var(--home-amber-500);
+  outline-offset: 3px;
+}
+
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.home-footer {
+  background: var(--home-brown-950);
+  color: rgba(255, 255, 255, .84);
+  font-size: 14.5px;
+  line-height: 1.85;
+}
+
+.home-footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 34px) clamp(20px, 4vw, 48px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px 40px;
+}
+
+.home-footer-col { min-width: 0; }
+
+.home-footer-left  { text-align: left; }
+.home-footer-right { text-align: right; }
+
+.home-footer-strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.home-footer-muted {
+  color: rgba(255, 255, 255, .62);
+  font-size: 13.5px;
+}
+
+.home-footer a {
+  color: rgba(255, 255, 255, .84);
+  text-decoration: none;
+  transition: color .18s ease;
+}
+
+.home-footer a:hover {
+  color: var(--home-amber-400);
+  text-decoration: underline;
+}
+
+.home-footer-links { margin-top: 6px; }
+
+.home-footer-links a { padding: 0 2px; }
+
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+/* Tablet — cards drop to a single column so the Burmese labels stop wrapping
+   mid-word, which is what actually breaks first as the row narrows. */
+@media (max-width: 860px) {
+  /* Below this width the hero body stacks (text, then gallery, then a full
+     column of cards) and that stack is reliably taller than 100vh, so the
+     desktop fix above (height:100vh + overflow:hidden, sized to fit exactly)
+     would just clip content instead of preventing scroll. Revert to a
+     growing min-height with normal overflow so the page scrolls here, same
+     as before this pass. */
+  .home-hero {
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .home-features { grid-template-columns: 1fr; }
+
+  .home-feature-card { min-height: 68px; }
+
+  .home-hero-title { max-width: none; }
+
+  /* Stack: text first, illustration below at a capped width so it reads as
+     a supporting flourish rather than competing with the headline for
+     the first screenful. */
+  .home-hero-body { grid-template-columns: 1fr; }
+
+  .home-hero-gallery { max-width: 320px; margin: 0 auto; }
+}
+
+/* Phone */
+@media (max-width: 600px) {
+  .home-nav-inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
+
+  .home-brand { text-align: center; }
+
+  .home-nav-actions { justify-content: center; }
+
+  .home-btn {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .home-hero-body { padding-block: 56px; }
+
+  .home-hero-gallery { max-width: 220px; }
+
+  .home-footer-inner {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .home-footer-right { text-align: left; }
+}
+
+/* Respect reduced-motion preferences: keep the colour feedback, drop the lift. */
+@media (prefers-reduced-motion: reduce) {
+  .home-page * {
+    transition-duration: .01ms !important;
+  }
+  .home-feature-card:hover,
+  .home-btn:active { transform: none; }
+}

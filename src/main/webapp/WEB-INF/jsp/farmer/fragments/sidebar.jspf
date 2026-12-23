@@ -1,0 +1,124 @@
+<!-- farmer Page -->
+<%@ page pageEncoding="UTF-8" %>
+<aside class="sidebar" id="dashboardSidebar">
+  <div class="sidebar-brand">
+    <%-- Same uploaded brand mark as the admin sidebar (served from
+         /uploads/**, see admin/fragments/sidebar.jspf's header comment) --
+         .brand-icon (admin-theme.css, shared by every shell) clips it to
+         the same 34x34 rounded-square tile there. --%>
+    <div class="brand-icon">
+      <img src="<c:url value='/uploads/logo/logo4.png'/>" alt="BoilerFarm logo">
+    </div>
+    <div>
+      <div class="brand-name">BoilerFarm</div>
+      <div class="brand-tag">မွေးမြူသူ</div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a class="nav-link ${currentPage == 'dashboard' ? 'active' : ''}" href="<c:url value='/farmer'/>">
+      <i class="bi bi-speedometer2"></i>
+      <span>ပင်မစာမျက်နှာ</span>
+    </a>
+    <%-- Was four separate pages (မိမိ၏ကြက်ခြံများ / ငွေပေးချေမှု / ကြက်ခြံ
+         ကုန်ကျစရိတ်ခန့်မှန်းရန် / အမြတ်ငွေတွက်ချက်ရန်), merged behind one tab
+         strip -- see farmer/farm-management.jsp's header comment. The old
+         routes (/my-batches, /premium, /estimate, /inventory) still redirect
+         here, hence still matching their currentPage values below too --
+         same pattern as the "learn" merge further down this file.
+
+         #paymentNavBell: a plain bell glyph (not a count), same style as
+         #medicineScheduleNavBell/#salesOrdersNavBell below -- lit while
+         there is an unread PAYMENT_APPROVED/PAYMENT_REJECTED notification,
+         i.e. an admin has responded to a payment submission the farmer
+         hasn't seen yet. Cleared once the farmer opens this page (any tab --
+         see premium-page.js's markRelatedNotificationsRead, same pattern
+         warning-section.js already uses for the profile page's warnings
+         tab) or visits the payment tab itself. Polled + live-pushed by
+         farmer/assets/js/sidebar-notifications.js, same as every other
+         bell here. --%>
+    <a class="nav-link ${(currentPage == 'farm-management' || currentPage == 'my-batches' || currentPage == 'premium' || currentPage == 'estimate' || currentPage == 'inventory') ? 'active' : ''}" href="<c:url value='/farmer/farm-management'/>" style="position:relative;">
+      <i class="bi bi-clipboard2-pulse"></i>
+      <span>ကြက်ခြံစီမံခန့်ခွဲမှု</span>
+      <span id="paymentNavBell" title="ငွေပေးချေမှု အသိပေးချက် အသစ်ရှိသည်"
+            style="display:none;position:absolute;top:5px;right:8px;background:#f59e0b;color:#fff;border-radius:50%;min-width:16px;height:16px;padding:0 4px;align-items:center;justify-content:center;font-size:9px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,0.3);">
+        <i class="bi bi-bell-fill"></i>
+      </span>
+    </a>
+
+    <%-- Merged: Breeds + FAQs + Articles now live on one page (learn.jsp)
+         behind a tab strip -- see FarmerViewController and learn-page.js.
+         Same currentPage-matches-any-old-route reasoning as above. --%>
+    <a class="nav-link ${(currentPage == 'learn' || currentPage == 'breeds' || currentPage == 'faqs' || currentPage == 'articles') ? 'active' : ''}" href="<c:url value='/farmer/learn'/>">
+      <i class="bi bi-mortarboard-fill"></i>
+      <span>လေ့လာရန်</span>
+    </a>
+    <a class="nav-link ${currentPage == 'medicine-schedule' ? 'active' : ''}" href="<c:url value='/farmer/medicine'/>" style="position:relative;">
+      <i class="bi bi-capsule"></i>
+      <span>ဆေးတိုက်ချိန် အသိပေးချက်</span>
+      <span id="medicineScheduleNavBell" title="ယနေ့အတွက် ဆေးဝါး/မှတ်တမ်း ဆောင်ရွက်ရန်ရှိသည်"
+            style="display:none;position:absolute;top:5px;right:8px;background:#f59e0b;color:#fff;border-radius:50%;min-width:16px;height:16px;padding:0 4px;align-items:center;justify-content:center;font-size:9px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,0.3);">
+        <i class="bi bi-bell-fill"></i>
+      </span>
+    </a>
+    <a class="nav-link ${currentPage == 'marketplace' ? 'active' : ''}" href="<c:url value='/farmer/marketplace'/>">
+      <i class="bi bi-shop"></i>
+      <span>စျေးကွက်</span>
+    </a>
+    <a class="nav-link ${currentPage == 'my-sales-orders' ? 'active' : ''}" href="<c:url value='/farmer/my-sales-orders'/>" style="position:relative;">
+      <i class="bi bi-receipt-cutoff"></i>
+      <span>အော်ဒါများနှင့် ကမ်းလှမ်းချက်များ</span>
+      <span id="salesOrdersNavBell" title="အော်ဒါအသစ် ရောက်ရှိနေသည်"
+            style="display:none;position:absolute;top:5px;right:8px;background:#f59e0b;color:#fff;border-radius:50%;min-width:16px;height:16px;padding:0 4px;align-items:center;justify-content:center;font-size:9px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,0.3);">
+        <i class="bi bi-bell-fill"></i>
+      </span>
+    </a>
+    <a class="nav-link ${currentPage == 'group-chat' ? 'active' : ''}" href="<c:url value='/farmer/group-chat'/>" style="position:relative;">
+      <i class="bi bi-people-fill"></i>
+      <span>စကားဝိုင်း</span>
+      <%-- Bell icon (not a plain digit circle) with a Viber/Telegram-style
+           unread-count badge attached to its own corner, unlike the plain
+           glyph bells elsewhere on this sidebar -- this one carries an
+           actual message count. See farmer/assets/js/sidebar-notifications.js. --%>
+      <span id="groupChatNavBell" title="မဖတ်ရသေးသော မက်ဆေ့ချ်များ"
+            style="display:none;position:absolute;top:4px;right:8px;line-height:1;">
+        <i class="bi bi-bell-fill" style="color:#f59e0b;font-size:13px;"></i>
+        <span id="groupChatNavBadge"
+              style="position:absolute;top:-6px;right:-8px;background:#ef4444;color:#fff;border-radius:999px;min-width:14px;height:14px;padding:0 4px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,0.3);"></span>
+      </span>
+    </a>
+    <a class="nav-link ${currentPage == 'feedback' ? 'active' : ''}" href="<c:url value='/farmer/feedback'/>" style="position:relative;">
+      <i class="bi bi-chat-square-text-fill"></i>
+      <span>အကြံပြုချက်</span>
+      <span id="feedbackNavBell" title="အကြံပြုချက် အဖြေအသစ်ရှိသည်"
+            style="display:none;position:absolute;top:5px;right:8px;background:#f59e0b;color:#fff;border-radius:50%;min-width:16px;height:16px;padding:0 4px;align-items:center;justify-content:center;font-size:9px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,0.3);">
+        <i class="bi bi-bell-fill"></i>
+      </span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <%-- #profileNavBell: same plain bell glyph as the others above -- lit
+         while there is an unread notification about a warning/appeal
+         outcome, a licence expiring soon, or a sales post's moderation
+         outcome (SALES_POST_APPROVED/REJECTED), i.e. one of the three
+         profile.jsp tabs (သတိပေးချက်များ / လိုင်စင်များ / ပိုစ့်များ) has
+         something new the farmer hasn't seen. Cleared per-tab once the
+         farmer opens profile -- see warning-section.js, license-section.js
+         and posts-section.js's markRelatedNotificationsRead(). Polled by
+         farmer/assets/js/sidebar-notifications.js, same as every other
+         bell here. --%>
+    <a class="nav-link ${currentPage == 'profile' ? 'active' : ''}" href="<c:url value='/farmer/profile'/>" style="position:relative;">
+      <i class="bi bi-person-circle"></i>
+      <span>ပရိုဖိုင်</span>
+      <span id="profileNavBell" title="ပရိုဖိုင်တွင် အသိပေးချက်/လိုင်စင်/ပိုစ့် အသစ်ရှိသည်"
+            style="display:none;position:absolute;top:5px;right:8px;background:#f59e0b;color:#fff;border-radius:50%;min-width:16px;height:16px;padding:0 4px;align-items:center;justify-content:center;font-size:9px;line-height:1;box-shadow:0 1px 3px rgba(0,0,0,0.3);">
+        <i class="bi bi-bell-fill"></i>
+      </span>
+    </a>
+    <a class="nav-link nav-link-logout" href="<c:url value='/login'/>">
+      <i class="bi bi-box-arrow-right"></i>
+      <span>အကောင့်ထွက်ရန်</span>
+    </a>
+  </div>
+</aside>

@@ -1,0 +1,92 @@
+/* admin page */
+/* Medicine Dosage tab (feed-medicine-config.jsp) -- styling for the
+   add/edit dose-config modal's grouped sections and the table's badges. */
+
+.dose-config-modal .dose-section {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border, #e7e0cf);
+}
+.dose-config-modal .dose-section.dose-section-last {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.dose-config-modal .dose-section:first-of-type {
+  padding-top: 0;
+}
+.dose-section-heading {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--emerald-900);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dose-amount-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dose-amount-field .form-control {
+  flex: 1;
+}
+.dose-amount-unit-badge {
+  flex: 0 0 auto;
+  min-width: 44px;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--cream, #f5f0e4);
+  color: var(--emerald-900);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.dose-readonly-field {
+  background: var(--cream, #f5f0e4);
+  color: var(--muted);
+}
+
+.dose-note-field {
+  position: relative;
+}
+.dose-note-field-icon {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  color: var(--muted);
+}
+.dose-note-field textarea {
+  padding-left: 30px;
+}
+
+.day-range-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--cream, #f5f0e4);
+  color: var(--emerald-900);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dose-config-note {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+tr.legacy-flat-row {
+  background: rgba(154, 47, 47, 0.05);
+}

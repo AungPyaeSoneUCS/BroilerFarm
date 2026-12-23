@@ -1,0 +1,482 @@
+<!-- farmer Page -->
+<%@ page pageEncoding="UTF-8" %>
+<%-- DESTINATION: src/main/webapp/WEB-INF/jsp/farmer/fragments/license-section.jspf
+
+  THE pageEncoding DIRECTIVE ABOVE IS LOAD-BEARING. Do not remove it.
+
+  A static <%@ include %> does NOT inherit the including page's encoding: the
+  container resolves each file independently (BOM, then jsp-property-group,
+  then that file's own pageEncoding, then the JSP default of ISO-8859-1). With
+  no directive here, Tomcat read this file's UTF-8 bytes as Latin-1 and every
+  Myanmar string rendered as "áEEá..." mojibake, while the same page's
+  sidebar and topbar were fine -- because sidebar.jspf and topbar.jspf each
+  carry this exact line. head.jspf and scripts.jspf do not, and do not need to:
+  they are pure ASCII.
+
+  Declaring UTF-8 here is legal alongside profile.jsp's own UTF-8 declaration.
+  The JSP spec permits a repeated page-directive attribute within one
+  translation unit as long as every occurrence carries the SAME value -- so if
+  profile.jsp's pageEncoding ever changes, this must change with it.
+
+  ALSO: keep saving this file as UTF-8. In Eclipse/STS check
+  Properties -> Resource -> Text file encoding on the file itself; a workspace
+  default of Cp1252 will silently mangle the Myanmar on the next save, and the
+  breakage will look identical to the bug this directive fixed.
+
+  ---------------------------------------------------------------------------
+
+  Included from WEB-INF/jsp/farmer/profile.jsp as one of the four
+  #profileTabs panes ("လိုင်စင်များ"):
+      <%@ include file="fragments/license-section.jspf" %>
+
+  #licenseCard is the pane itself (profile-tab-pane, data-pane="licenses") and
+  starts display:none like the other non-default panes. Its six modals below
+  are deliberately left OUTSIDE #licenseCard as plain siblings -- a Bootstrap
+  modal is position:fixed on itself, but a display:none ANCESTOR still
+  suppresses it entirely, so a modal nested inside a hidden tab pane could
+  never show even while open. Keeping them as siblings of the pane (still
+  inside <main>, per the existing "no transform on an ancestor" reasoning
+  below) means .show() works regardless of which tab is currently active.
+
+  #licenseCard is also a notification-bell.js deep-link target
+  (/farmer/profile#licenseCard, for LICENSE_EXPIRING_SOON) -- see
+  profile-page.js's initial-tab resolution for why a hash link to a pane that
+  starts hidden needs the tab switched before the browser's hash-scroll would
+  otherwise land on a hidden, zero-height element.
+
+  ROW ACTIONS, all state-driven (see actionButtons() in license-section.js):
+    PENDING_VERIFICATION -> ပြင်ဆင် (typo fix), မှတ်တမ်း
+    ACTIVE               -> သက်တမ်းတိုး, ကန့်သတ်ချက်, မှတ်တမ်း
+    EXPIRED              -> သက်တမ်းတိုး, မှတ်တမ်း
+    REJECTED             -> ပြန်လည်တင်သွင်း (resubmit), မှတ်တမ်း
+    REVOKED              -> မှတ်တမ်း only
+
+  There is no generic Edit and no Delete. Past verification the licence row is
+  append-only: expiry moves through an approved renewal, capacity through an
+  approved capacity change, and each writes a license_history row. Delete does
+  not exist at any status because farms -> batches -> sales hang off the row and
+  are the audit trail for birds that physically existed.
+--%>
+
+<div class="card mt-3 profile-tab-pane" id="licenseCard" data-pane="licenses" style="padding:26px;display:none;">
+
+  <div class="section-heading d-flex justify-content-between align-items-center">
+    <h2 class="i18n" data-my="မွေးမြူရေး လိုင်စင်" data-en="Farming Licence">မွေးမြူရေး လိုင်စင်</h2>
+    <button type="button" id="addLicenseBtn" class="btn btn-primary btn-sm">
+      <i class="bi bi-plus-lg"></i>
+      <span class="i18n" data-my="လိုင်စင် ထည့်ရန်" data-en="Add licence">လိုင်စင် ထည့်ရန်</span>
+    </button>
+  </div>
+
+  <p style="font-size:12.5px;color:var(--muted);margin:-4px 0 14px;">
+    တင်သွင်းပြီးသည့် လိုင်စင်ကို အက်ဒမင်မှ စစ်ဆေးအတည်ပြုပါမည်။ အတည်ပြုပြီးပါက
+    သက်တမ်းနှင့် ကန့်သတ်ချက်ကို လျှောက်လွှာဖြင့်သာ ပြောင်းလဲနိုင်ပါသည်။
+  </p>
+
+  <div class="table-responsive">
+    <table class="table align-middle" id="licenseTable">
+      <thead>
+        <tr>
+          <th>လိုင်စင်နံပါတ်</th>
+          <th>ဒေသ / လိပ်စာ</th>
+          <th class="text-end">ကန့်သတ်ချက်</th>
+          <th>သက်တမ်းကုန်ဆုံးရက်</th>
+          <th>အခြေအနေ</th>
+          <th class="text-end">လုပ်ဆောင်ချက်</th>
+        </tr>
+      </thead>
+      <%-- Rendered by farmer/assets/js/license-section.js --%>
+      <tbody id="licenseTableBody">
+        <tr><td colspan="6" class="text-center" style="color:var(--muted);">တင်နေသည်...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<%-- ==========================================================================
+     Add licence -- multipart/form-data.
+
+     A real <form> with enctype, because the JS reads the file input off it.
+     onsubmit is neutralised so a stray Enter cannot submit it natively:
+     everything goes through fetch() so the JWT header is attached and the page
+     never reloads.
+     ========================================================================== --%>
+<div class="modal fade" id="addLicenseModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">လိုင်စင် အသစ် တင်သွင်းရန်</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ပိတ်ရန်"></button>
+      </div>
+
+      <form id="addLicenseForm" enctype="multipart/form-data" onsubmit="return false;">
+        <div class="modal-body">
+
+          <div class="mb-3">
+            <label class="form-label" for="licenseNoInput">လိုင်စင်နံပါတ် <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="licenseNoInput" name="licenseNo"
+                   maxlength="80" autocomplete="off">
+            <div class="form-text">
+              စာရွက်ပေါ်တွင် ရိုက်နှိပ်ထားသည့်အတိုင်း အတိအကျ ထည့်ပါ။
+              <strong>တစ်ကြိမ် သိမ်းပြီးပါက ပြောင်း၍ မရပါ။</strong>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-5">
+              <label class="form-label" for="licenseRegionSelect">တိုင်းဒေသကြီး / ပြည်နယ် <span class="text-danger">*</span></label>
+              <%-- Options injected by window.MyanmarLocations.populateSelect
+                   (shared/assets/js/myanmar-locations.js) so the region list
+                   lives in one place across every location picker. --%>
+              <select class="form-select" id="licenseRegionSelect" name="region"></select>
+            </div>
+            <div class="col-md-7">
+              <label class="form-label" for="licenseAddressInput">အသေးစိတ် လိပ်စာ</label>
+              <textarea class="form-control" id="licenseAddressInput" name="address"
+                        rows="2" maxlength="255"
+                        placeholder="ကျေးရွာ / ရပ်ကွက်၊ မြို့နယ်၊ လမ်း"></textarea>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="form-label" for="licenseIssueDateInput">ထုတ်ပေးသည့်ရက် <span class="text-danger">*</span></label>
+              <input type="date" class="form-control" id="licenseIssueDateInput" name="issueDate">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="licenseExpiryDateInput">သက်တမ်းကုန်ဆုံးရက် <span class="text-danger">*</span></label>
+              <input type="date" class="form-control" id="licenseExpiryDateInput" name="expiryDate">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="licenseCapacityInput">ခွင့်ပြု ကြက်အရေအတွက် <span class="text-danger">*</span></label>
+              <%-- type="text", not "number": a native number input silently
+                   discards non-ASCII digits, so live Myanmar-digit display
+                   (data-my-digits-input, shared/assets/js/myanmar-numeral-
+                   display.js) could never show anything here. min/step are
+                   dropped since they do nothing on a text input -- the
+                   positive-integer rule is enforced in saveLicense() instead,
+                   same reasoning as batches-section.jspf's chicken-count
+                   field. --%>
+              <input type="text" class="form-control" id="licenseCapacityInput" name="capacity"
+                     inputmode="numeric" data-my-digits-input maxlength="7" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label" for="documentFile">လိုင်စင် ဓာတ်ပုံ (JPG/PNG)</label>
+            <%-- FileStorageService.store() accepts image/jpeg and image/png
+                 only, so accept= matches: the picker must not offer files the
+                 server is going to reject. shared/assets/js/image-file-validation.js
+                 re-checks this client-side before submit (license-section.js). --%>
+            <input type="file" class="form-control" id="documentFile" name="document" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+            <div class="form-text">JPG/PNG ဓာတ်ပုံဖိုင်သာ လက်ခံပါသည်။ ဓာတ်ပုံ မပါဘဲ တင်သွင်းပါက အက်ဒမင်မှ အတည်ပြုရန် ခက်ခဲနိုင်ပါသည်။</div>
+          </div>
+
+          <div id="addLicenseError" class="alert alert-danger py-2 px-3 mb-0" style="display:none;font-size:13px;"></div>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-bs-dismiss="modal">မလုပ်တော့ပါ</button>
+        <button type="button" class="btn btn-primary" id="saveLicenseBtn">တင်သွင်းမည်</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<%-- ==========================================================================
+     Pending edit -- PENDING_VERIFICATION only.
+
+     A SEPARATE modal from Add, not one form in two modes: the two lock
+     different fields (licenseNo is editable on create, frozen here) and hit
+     different endpoints, and a shared form behind an "editingId" flag is
+     exactly how an update silently becomes a create.
+     ========================================================================== --%>
+<div class="modal fade" id="editDraftModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">လိုင်စင် အချက်အလက် ပြင်ဆင်ရန်</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ပိတ်ရန်"></button>
+      </div>
+
+      <form id="editDraftForm" enctype="multipart/form-data" onsubmit="return false;">
+        <div class="modal-body">
+
+          <div class="alert alert-info py-2 px-3" style="font-size:12.5px;">
+            အက်ဒမင် မစစ်ဆေးမီ အမှားပြင်ရန်သာ ဖြစ်ပါသည်။ အတည်ပြုပြီးပါက
+            ဤနေရာမှ ပြင်၍ ရတော့မည် မဟုတ်ပါ။
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="editLicenseNoInput">လိုင်စင်နံပါတ်</label>
+            <%-- Locked: it is the unique key and the identity of the document.
+                 Sent nowhere either -- UpdateLicenseDraftRequest has no
+                 licenseNo field, so editing the DOM changes nothing. --%>
+            <input type="text" class="form-control" id="editLicenseNoInput" readonly disabled>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-5">
+              <label class="form-label" for="editRegionSelect">တိုင်းဒေသကြီး / ပြည်နယ် <span class="text-danger">*</span></label>
+              <select class="form-select" id="editRegionSelect" name="region"></select>
+            </div>
+            <div class="col-md-7">
+              <label class="form-label" for="editAddressInput">အသေးစိတ် လိပ်စာ</label>
+              <textarea class="form-control" id="editAddressInput" name="address" rows="2" maxlength="255"></textarea>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="form-label" for="editIssueDateInput">ထုတ်ပေးသည့်ရက် <span class="text-danger">*</span></label>
+              <input type="date" class="form-control" id="editIssueDateInput" name="issueDate">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="editExpiryDateInput">သက်တမ်းကုန်ဆုံးရက် <span class="text-danger">*</span></label>
+              <input type="date" class="form-control" id="editExpiryDateInput" name="expiryDate">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="editCapacityInput">ခွင့်ပြု ကြက်အရေအတွက် <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="editCapacityInput" name="capacity"
+                     inputmode="numeric" data-my-digits-input maxlength="7" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label" for="editDocumentFile">လိုင်စင် ဓာတ်ပုံ အသစ် (JPG/PNG)</label>
+            <input type="file" class="form-control" id="editDocumentFile" name="document" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+            <div class="form-text" id="editCurrentDocHint"></div>
+          </div>
+
+          <div id="editDraftError" class="alert alert-danger py-2 px-3 mb-0" style="display:none;font-size:13px;"></div>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-bs-dismiss="modal">မလုပ်တော့ပါ</button>
+        <button type="button" class="btn btn-primary" id="saveDraftBtn">သိမ်းမည်</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<%-- ==========================================================================
+     Resubmit -- REJECTED only.
+
+     The rejection reason is repeated at the top of this form, not just in the
+     table. A farmer who cannot see what the admin objected to will re-upload
+     the same document and get rejected a second time.
+
+     licenseNo stays locked here for the same reason as in the pending edit:
+     the row is REUSED, not duplicated, so the unique key on license_no still
+     holds and the rejection stays visible in the licence's own history.
+     ========================================================================== --%>
+<div class="modal fade" id="resubmitModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">လိုင်စင် ပြန်လည် တင်သွင်းရန်</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ပိတ်ရန်"></button>
+      </div>
+
+      <form id="resubmitForm" enctype="multipart/form-data" onsubmit="return false;">
+        <div class="modal-body">
+
+          <div class="alert alert-danger py-2 px-3" style="font-size:12.5px;">
+            <strong><i class="bi bi-x-octagon-fill"></i> ငြင်းပယ်ရသည့် အကြောင်းရင်း</strong>
+            <div id="resubmitReasonText" style="margin-top:4px;">-</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="resubmitLicenseNoInput">လိုင်စင်နံပါတ်</label>
+            <input type="text" class="form-control" id="resubmitLicenseNoInput" readonly disabled>
+            <div class="form-text">
+              လိုင်စင်နံပါတ် အမှားဖြစ်ပါက ဤနေရာမှ ပြင်၍ မရပါ — အက်ဒမင်ထံ ဆက်သွယ်ပါ။
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-5">
+              <label class="form-label" for="resubmitRegionSelect">တိုင်းဒေသကြီး / ပြည်နယ် <span class="text-danger">*</span></label>
+              <select class="form-select" id="resubmitRegionSelect" name="region"></select>
+            </div>
+            <div class="col-md-7">
+              <label class="form-label" for="resubmitAddressInput">အသေးစိတ် လိပ်စာ</label>
+              <textarea class="form-control" id="resubmitAddressInput" name="address" rows="2" maxlength="255"></textarea>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-4">
+              <label class="form-label" for="resubmitIssueDateInput">ထုတ်ပေးသည့်ရက် <span class="text-danger">*</span></label>
+              <input type="date" class="form-control" id="resubmitIssueDateInput" name="issueDate">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="resubmitExpiryDateInput">သက်တမ်းကုန်ဆုံးရက် <span class="text-danger">*</span></label>
+              <input type="date" class="form-control" id="resubmitExpiryDateInput" name="expiryDate">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="resubmitCapacityInput">ခွင့်ပြု ကြက်အရေအတွက် <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="resubmitCapacityInput" name="capacity"
+                     inputmode="numeric" data-my-digits-input maxlength="7" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label" for="resubmitDocumentFile">လိုင်စင် ဓာတ်ပုံ (JPG/PNG) <span class="text-danger">*</span></label>
+            <%-- Mandatory here, unlike on create. The commonest reason for a
+                 rejection is an unreadable or wrong document, and resubmitting
+                 the identical file wastes another review cycle. --%>
+            <input type="file" class="form-control" id="resubmitDocumentFile" name="document" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+            <div class="form-text">ပြန်လည်တင်သွင်းရာတွင် ဓာတ်ပုံ အသစ် ထည့်ရန် လိုအပ်ပါသည်။</div>
+          </div>
+
+          <div id="resubmitError" class="alert alert-danger py-2 px-3 mb-0" style="display:none;font-size:13px;"></div>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-bs-dismiss="modal">မလုပ်တော့ပါ</button>
+        <button type="button" class="btn btn-primary" id="submitResubmitBtn">ပြန်လည် တင်သွင်းမည်</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<%-- ==========================================================================
+     Renewal request.
+
+     licenseNo / region / issueDate render as locked plain TEXT, not as disabled
+     inputs. A greyed-out input still reads as a field someone might re-enable;
+     plain text states the rule without inviting the argument. Only
+     requestedExpiry and a new document leave this form -- and note there is no
+     capacity field anywhere on it, mirroring CreateLicenseRenewalRequest, which
+     has no capacity field for exactly that reason.
+     ========================================================================== --%>
+<div class="modal fade" id="renewLicenseModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">သက်တမ်းတိုး လျှောက်ထားရန်</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ပိတ်ရန်"></button>
+      </div>
+
+      <form id="renewLicenseForm" enctype="multipart/form-data" onsubmit="return false;">
+        <div class="modal-body">
+
+          <div class="mb-3" style="background:var(--surface-2,#f6f7f9);border-radius:8px;padding:12px 14px;font-size:13px;">
+            <div class="d-flex justify-content-between"><span style="color:var(--muted);">လိုင်စင်နံပါတ်</span>
+              <strong id="renewLicenseNoLabel">-</strong></div>
+            <div class="d-flex justify-content-between"><span style="color:var(--muted);">ဒေသ</span>
+              <strong id="renewRegionLabel">-</strong></div>
+            <div class="d-flex justify-content-between"><span style="color:var(--muted);">ထုတ်ပေးသည့်ရက်</span>
+              <strong id="renewIssueDateLabel">-</strong></div>
+            <div class="d-flex justify-content-between"><span style="color:var(--muted);">လက်ရှိ သက်တမ်းကုန်ဆုံးရက်</span>
+              <strong id="renewCurrentExpiryLabel">-</strong></div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:6px;">
+              <i class="bi bi-lock-fill"></i> အထက်ပါ အချက်အလက်များကို ပြောင်းလဲ၍ မရပါ။
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="renewExpiryInput">တောင်းဆိုသည့် သက်တမ်းကုန်ဆုံးရက် <span class="text-danger">*</span></label>
+            <input type="date" class="form-control" id="renewExpiryInput" name="requestedExpiry">
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label" for="renewDocumentFile">သက်တမ်းတိုးထားသည့် ဓာတ်ပုံ (JPG/PNG) <span class="text-danger">*</span></label>
+            <input type="file" class="form-control" id="renewDocumentFile" name="document" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+            <div class="form-text">ဓာတ်ပုံ အသစ် မပါဘဲ အက်ဒမင်မှ အတည်ပြု၍ မရပါ။</div>
+          </div>
+
+          <div class="alert alert-warning py-2 px-3 mb-0" style="font-size:12.5px;">
+            သက်တမ်းတိုးခြင်းဖြင့် ကန့်သတ်ချက် မတိုးပါ။ ကြက်အရေအတွက် တိုးလိုပါက သီးခြား လျှောက်လွှာ တင်ရပါမည်။
+          </div>
+
+          <div id="renewLicenseError" class="alert alert-danger py-2 px-3 mt-2 mb-0" style="display:none;font-size:13px;"></div>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-bs-dismiss="modal">မလုပ်တော့ပါ</button>
+        <button type="button" class="btn btn-primary" id="submitRenewalBtn">လျှောက်လွှာ တင်မည်</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<%-- ===================== Capacity change request ===================== --%>
+<div class="modal fade" id="capacityChangeModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">ကန့်သတ်ချက် ပြင်ဆင်ရန် လျှောက်ထားခြင်း</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ပိတ်ရန်"></button>
+      </div>
+      <div class="modal-body">
+
+        <div class="mb-3" style="background:var(--surface-2,#f6f7f9);border-radius:8px;padding:12px 14px;font-size:13px;">
+          <div class="d-flex justify-content-between"><span style="color:var(--muted);">လိုင်စင်နံပါတ်</span>
+            <strong id="capacityLicenseNoLabel">-</strong></div>
+          <div class="d-flex justify-content-between"><span style="color:var(--muted);">လက်ရှိ ကန့်သတ်ချက်</span>
+            <strong id="capacityCurrentLabel">-</strong></div>
+          <div class="d-flex justify-content-between"><span style="color:var(--muted);">ကြက်ခြံများတွင် သုံးပြီး</span>
+            <strong id="capacityAllocatedLabel">-</strong></div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="capacityRequestedInput">တောင်းဆိုသည့် ကန့်သတ်ချက် <span class="text-danger">*</span></label>
+          <input type="number" class="form-control" id="capacityRequestedInput" min="1" step="1" inputmode="numeric">
+          <div class="form-text">သုံးပြီးသား အရေအတွက်ထက် နည်း၍ မရပါ။</div>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label" for="capacityReasonInput">အကြောင်းပြချက် <span class="text-danger">*</span></label>
+          <textarea class="form-control" id="capacityReasonInput" rows="2" maxlength="500"></textarea>
+        </div>
+
+        <div id="capacityChangeError" class="alert alert-danger py-2 px-3 mb-0" style="display:none;font-size:13px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-bs-dismiss="modal">မလုပ်တော့ပါ</button>
+        <button type="button" class="btn btn-primary" id="submitCapacityChangeBtn">လျှောက်လွှာ တင်မည်</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<%-- ===================== History ===================== --%>
+<div class="modal fade" id="licenseHistoryModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">လိုင်စင် မှတ်တမ်း</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="ပိတ်ရန်"></button>
+      </div>
+      <div class="modal-body">
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead>
+              <tr>
+                <th>ဗားရှင်း</th>
+                <th>လုပ်ဆောင်ချက်</th>
+                <th class="text-end">ကန့်သတ်ချက်</th>
+                <th>သက်တမ်းကုန်ဆုံးရက်</th>
+                <th>မှတ်ချက်</th>
+                <th>ဆောင်ရွက်သူ</th>
+              </tr>
+            </thead>
+            <tbody id="licenseHistoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

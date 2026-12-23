@@ -1,0 +1,106 @@
+<!-- farmer Page -->
+<%@ page pageEncoding="UTF-8" %>
+<%--
+  DESTINATION: src/main/webapp/WEB-INF/jsp/farmer/fragments/premium-payment-modal.jspf
+
+  Included from WEB-INF/jsp/farmer/farm-management.jsp, OUTSIDE every
+  #farmManagementTabs pane -- a CSS display:none on an ancestor hides the
+  whole subtree no matter what Bootstrap sets on the modal itself (same rule
+  batches-section.jspf's own three modals already document), and this one is
+  opened from the "မိမိ၏ကြက်ခြံများ" (batches) tab's farm cards while living
+  right next to the "ငွေပေးချေမှု" (payment) tab's history table it also
+  refreshes on submit.
+
+  This is the Premium (Batch Registration) payment FORM, moved here out of
+  fragments/payment-section.jspf so a farmer pays from a specific farm
+  card's "ငွေပေးချေရန်" button as a popup instead of navigating to a whole
+  separate tab. That tab is now history-only -- see that fragment's own
+  header comment.
+
+  Every field below keeps the EXACT id it had on the old inline form, so
+  farmer/assets/js/premium-page.js's existing populate/submit logic runs
+  completely unchanged; only how the form is SHOWN changed (openForBatch()
+  now calls premiumPaymentModal.show() instead of the farm card doing a full
+  page navigation to ?tab=payment&batchId=...).
+--%>
+<div class="modal fade" id="premiumPaymentModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-body p-4">
+        <h3 class="h5 mb-3" id="premiumFormHeading">Premium ငွေပေးချေမှု</h3>
+
+        <%-- Shown only when the batch being (re)paid for has a REJECTED
+             payment on file -- see premium-page.js's applyPreselectedBatch().
+             Requirement: a rejected request can be edited and resubmitted, so
+             the farmer is shown WHY the last one was rejected before filling
+             out this one, rather than guessing. --%>
+        <div id="premiumRejectionNotice" class="mb-3 p-2" style="display:none;background:#fee2e2;border-radius:8px;font-size:12.5px;color:#991b1b;">
+          <i class="bi bi-exclamation-triangle-fill"></i>
+          ယခင် တောင်းဆိုမှု ငြင်းပယ်ခံရသည့် အကြောင်းရင်း — <span id="premiumRejectionReason"></span>
+        </div>
+
+        <form id="premiumForm">
+          <div class="row g-3">
+            <div class="col-md-12">
+              <label class="form-label" id="premiumBatchLabel">ကြက်ခြံ ရွေးပါ</label>
+              <select class="form-select" id="premiumBatchSelect"></select>
+            </div>
+
+            <div class="col-md-12">
+              <div id="premiumAmountDisplay"
+                   style="padding:12px 14px;border:1.5px solid var(--gold-500);border-radius:var(--radius-sm);background:var(--cream);font-size:14px;font-weight:700;color:var(--emerald-800);">
+                <i class="bi bi-cash-coin"></i> ကြေးနှုန်း တင်နေသည်...
+              </div>
+            </div>
+
+            <div class="col-md-12" id="premiumFormFields">
+              <label class="form-label">ငွေပေးချေမှုနည်းလမ်း</label>
+              <div id="premiumChannelOptions" class="payment-channel-options">
+                <span style="font-size:12.5px;color:var(--muted);">တင်နေသည်...</span>
+              </div>
+              <div id="premiumChannelPhoneDisplay" class="payment-channel-phone" style="display:none;"></div>
+
+              <%-- ငွေလွှဲနံပါတ် နောက်ဆုံး ၆ လုံး.
+                   type="text" inputmode="numeric" rather than type="number":
+                   a native number input silently discards Myanmar digits, so a
+                   farmer on a Myanmar keyboard could not type ၇၃၄၅၁၂ at all
+                   (see the header of shared/assets/js/burmese-numerals.js).
+                   maxlength is 6 for the same reason the server checks \d{6}. --%>
+              <label class="form-label mt-3" for="premiumTransactionLast6Input">
+                ငွေလွှဲနံပါတ် (နောက်ဆုံး ဂဏန်း ၆ လုံး)
+              </label>
+              <input type="text"
+                     class="form-control"
+                     id="premiumTransactionLast6Input"
+                     inputmode="numeric"
+                     data-my-digits-input
+                     maxlength="6"
+                     autocomplete="off"
+                     placeholder="၇၃၄၅၁၂">
+              <div class="form-text" id="premiumTransactionLast6Help">
+                ငွေလွှဲပြေစာပေါ်ရှိ ငွေလွှဲနံပါတ်၏ နောက်ဆုံး ဂဏန်း ၆ လုံးကို ထည့်သွင်းပါ။
+              </div>
+
+              <label class="form-label mt-3">ငွေပေးချေမှု ဓာတ်ပုံ</label>
+              <input type="file" class="form-control" id="premiumScreenshotInput" accept=".jpg,.jpeg,.png,image/jpeg,image/png" required>
+              <div class="form-text">JPG/PNG ဓာတ်ပုံဖိုင်သာ လက်ခံပါသည်။</div>
+            </div>
+          </div>
+          <div id="premiumNoBatchNotice" class="empty-state" style="display:none;">
+            <i class="bi bi-inbox"></i>
+            <p>ငွေပေးချေမှု တောင်းဆိုရန် အရင်ဆုံး ကြက်ခြံ တစ်ခု ဖန်တီးပါ။</p>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-bs-dismiss="modal">
+          <span>မလုပ်တော့ပါ</span>
+        </button>
+        <button type="button" class="btn btn-gold" id="submitPremiumBtn">
+          <i class="bi bi-send-fill"></i>
+          <span>Premium တောင်းဆိုမည်</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

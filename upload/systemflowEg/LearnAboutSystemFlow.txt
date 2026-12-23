@@ -1,0 +1,35 @@
+These are some sample system flows drawn by others before I draw my own system flow. The main focus is to study how front-end pages transition and how data is entered, rather than focusing on the back-end. Please study by looking at these. The last image is included to help understand what to use and when, depending on the situation. Therefore, please look at the sent sample images and explain in detail what is used in which situations and how they are used.
+
+1. Usage of Flowchart Symbols according to Situations
+Based on the symbols in the last image (Cheat Sheet), these systems primarily use them for the following purposes:
+
+    Terminator (Oval - Start / End / Logout): Used for starting the system (Start), ending it (End), and logging out (Logout).
+
+    Process (Rectangle): Used for actions and viewing individual pages, such as View Home Page, View Profile, and Add Product.
+
+    Decision (Diamond): Used for condition checking. Example: Checking 'Valid?', 'Registered?', or 'Has ISO Certificate?' to branch out into Yes/No paths.
+
+    Input / Output (Parallelogram): Used for receiving data from the user (e.g., Enter Email and Password, Enter customer info, Accept product info). It is also used when the system outputs or saves data.
+
+    Database (Cylinder): Used for storing data within the system and connecting with the database to run queries (Data Read/Write operations).
+
+   2. Frontend Page Navigation Flow
+    In the system flows shown in the images (such as Customer, Exporter, Admin, and Photographer systems), page transitions occur as follows:
+
+    Website Landing & Authentication Flow:
+    Upon entering the website address/URL, users arrive at the Home Page or Dashboard. From there, existing users log in, while new users must Register (Sign up). During login, users enter their Email/Username and Password, and the system checks if they are 'Valid?'. If incorrect, it redirects back to the Login Form; if correct, it directs the user to their respective User Dashboard / Role Page.
+
+    Role-based Dashboards (Admin, Exporter, Customer):
+    The pages visible to users vary based on their role (whether they are an Admin, Exporter, or Customer). Once on the dashboard, users can freely navigate through menus to various sub-pages such as View Products, View Order History, Add Product, and Profile.
+
+   3. Data Input and Operations (CRUD)
+    The images show in detail how the front-end handles data and sends it to the database:
+
+    Data Input (Form Filling):
+    When a user wants to input new data (e.g., uploading a new product, updating personal information), they enter data through input boxes. The system then validates the entered data (e.g., Valid ISO certificate?, Valid payment info?).
+
+    Database Integration:
+    Once the data is validated, actions like 'Save info' or 'Place order & save transaction' directly read/write data into the database at the bottom.
+
+    CRUD Operations (Management):
+    As seen in the Admin and Exporter diagrams, almost every page includes functions such as Add, Update, Delete, and Publish/Unpublish. For example, to edit a product, the user clicks 'Update product info', enters new data, and updates the database. To delete, they use 'Delete' or 'Unpublish' to change the status in the database.

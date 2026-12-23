@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Broiler Farming System — Responsive Safety Net
+   admin-theme.css was never uploaded in our conversation, so I can't
+   verify what grid/breakpoint system it already uses -- your tables'
+   consistent use of the `data-label` attribute strongly suggests a
+   card-collapse technique already exists there for small screens. This
+   file is a defensive companion, not a replacement: it fixes the specific
+   failure modes that cause horizontal scroll regardless of what the base
+   stylesheet does (long unbroken location-select content, fixed-width
+   modals wider than the viewport, forms that don't wrap). Load it AFTER
+   admin-theme.css and theme-warm-palette.css.
+
+   If you still see horizontal scroll on mobile after this, it means
+   admin-theme.css has a fixed-width element this file doesn't know about
+   -- send it over and I'll add a targeted fix.
+   ========================================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Prevents any single long word/URL (e.g. an unbroken location name or a
+   long email) from forcing the whole row/table wider than the viewport. */
+input, select, textarea, button, .badge, .post-chip, td, th {
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+/* Location <select> dropdowns (myanmar-locations.js) and every other
+   form control: never wider than their container, full-width by default
+   on narrow screens so labels/controls stack cleanly instead of
+   squeezing sideways. */
+.form-select, .input-wrap, .input-wrap select, .input-wrap input, .input-wrap textarea {
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Modal dialogs (sell-post, buy-request, reject-reason, etc.) -- Bootstrap
+   already handles most of this, but a fixed modal-dialog max-width can
+   still overflow a very narrow phone; clamp it explicitly. */
+@media (max-width: 480px) {
+  .modal-dialog {
+    max-width: calc(100vw - 24px);
+    margin: 12px auto;
+  }
+  .modal-body {
+    padding: 16px;
+  }
+}
+
+/* Forms with side-by-side fields (account-type-group, form rows built
+   from flex/grid) collapse to a single column below tablet width. */
+@media (max-width: 640px) {
+  .account-type-group {
+    flex-direction: column;
+  }
+  .post-meta {
+    flex-wrap: wrap;
+  }
+  .post-card-footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .post-card-footer > div {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+}
+
+/* Any table not already using the data-label/card-collapse pattern falls
+   back to horizontal scroll CONTAINED to the table itself, never the page
+   -- wrap tables that don't already have a scroll wrapper. */
+.table-responsive-safe {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Long badge/chip rows (status + account-type + banned, all on one line)
+   wrap instead of pushing the row wider than its card. */
+.post-user, .d-flex.align-items-center.gap-2 {
+  flex-wrap: wrap;
+}
