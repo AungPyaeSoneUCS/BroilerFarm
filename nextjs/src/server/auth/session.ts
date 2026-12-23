@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+﻿import { cookies } from "next/headers";
 import type { NextRequest } from "next/server";
 import { prisma } from "@/server/db/prisma";
 import { ALL_COOKIE_NAMES, verifyAuthToken, type AuthClaims } from "./jwt";
@@ -61,18 +61,18 @@ export async function getCurrentUser(req: NextRequest): Promise<CurrentUser | nu
 export async function requireUser(req: NextRequest): Promise<CurrentUser> {
   const user = await getCurrentUser(req);
   if (!user) throw new AuthenticationRequiredException();
-  if (user.isBanned) throw new AccountBannedException("This account has been banned.");
+  if (user.isBanned) throw new AccountBannedException("ဤအကောင့်ကို ပိတ်ပင်ထားပါသည်။");
   return user;
 }
 
 export async function requireRole(req: NextRequest, roles: CurrentUser["role"][]): Promise<CurrentUser> {
   const user = await requireUser(req);
-  if (!roles.includes(user.role)) throw new UnauthorizedActionException("You do not have permission to perform this action.");
+  if (!roles.includes(user.role)) throw new UnauthorizedActionException("ဤလုပ်ဆောင်ချက်ကို ဆောင်ရွက်ရန် ခွင့်ပြုချက် မရှိပါ။");
   return user;
 }
 
 export async function requireAccountType(req: NextRequest, types: CurrentUser["accountType"][]): Promise<CurrentUser> {
   const user = await requireUser(req);
-  if (!types.includes(user.accountType)) throw new UnauthorizedActionException("You do not have permission to perform this action.");
+  if (!types.includes(user.accountType)) throw new UnauthorizedActionException("ဤလုပ်ဆောင်ချက်ကို ဆောင်ရွက်ရန် ခွင့်ပြုချက် မရှိပါ။");
   return user;
 }

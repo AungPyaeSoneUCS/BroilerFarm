@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root { --bg: #f7f7f2; --fg: #1b2a1f; --brand: #2f7d4f; --brand-dark: #1f5a37; }
 body { background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, sans-serif; }
@@ -9,3 +9,7 @@ body { background: var(--bg); color: var(--fg); font-family: ui-sans-serif, syst
 .btn-outline { @apply border border-emerald-800/20 bg-white text-emerald-900 hover:bg-emerald-50; }
 .input { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none ring-emerald-600/20 focus:ring-4; }
 .label { @apply mb-1 block text-sm font-medium text-slate-700; }
+
+:lang(my) {
+  word-break: keep-all;
+}

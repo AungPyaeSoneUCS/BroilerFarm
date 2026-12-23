@@ -1,4 +1,4 @@
-import bcrypt from "bcryptjs";
+﻿import bcrypt from "bcryptjs";
 import { prisma } from "@/server/db/prisma";
 import {
   cookieNameFor,
@@ -63,17 +63,17 @@ export async function registerUser(input: RegisterInput): Promise<AuthResponse> 
   const username = input.username.trim();
   const email = normalizeEmail(input.email);
 
-  if (!EMAIL_PATTERN.test(email)) throw new InvalidCredentialsException("Please enter a valid email address.");
+  if (!EMAIL_PATTERN.test(email)) throw new InvalidCredentialsException("မှန်ကန်သော အီးမေးလ်လိပ်စာ ထည့်ပါ။");
 
   if (await prisma.user.findUnique({ where: { username }, select: { id: true } })) {
-    throw new DuplicateResourceException(`Username '${username}' is already taken.`);
+    throw new DuplicateResourceException(`အသုံးပြုသူအမည် '${username}' ကို အသုံးပြုပြီးသားဖြစ်သည်။`);
   }
   // MySQL users.email unique index is case-sensitive; check case-insensitively like AuthServiceImpl.
   const existingEmail = await prisma.user.findFirst({
     where: { email: { equals: email } },
     select: { id: true },
   });
-  if (existingEmail) throw new DuplicateResourceException(`Email '${email}' is already registered.`);
+  if (existingEmail) throw new DuplicateResourceException(`အီးမေးလ် '${email}' ကို မှတ်ပုံတင်ပြီးသားဖြစ်သည်။`);
 
   const user = await prisma.user.create({
     data: {
@@ -83,7 +83,7 @@ export async function registerUser(input: RegisterInput): Promise<AuthResponse> 
       email,
       password: await bcrypt.hash(input.password, 10),
       location: input.location ?? null,
-      preferredLanguage: input.preferredLanguage?.trim() || "en",
+      preferredLanguage: input.preferredLanguage?.trim() || "my",
       accountType: input.accountType,
       role: "FREE",
     },
@@ -96,9 +96,9 @@ export async function loginUser(input: LoginInput): Promise<AuthResponse> {
   const user = await prisma.user.findFirst({
     where: { OR: [{ username: lookup }, { email: lookup.toLowerCase() }] },
   });
-  if (!user) throw new InvalidCredentialsException("Invalid username/email or password.");
-  if (user.isBanned) throw new AccountBannedException("This account has been banned.");
+  if (!user) throw new InvalidCredentialsException("အသုံးပြုသူအမည်/အီးမေးလ် သို့မဟုတ် စကားဝှက် မှားယွင်းနေပါသည်။");
+  if (user.isBanned) throw new AccountBannedException("ဤအကောင့်ကို ပိတ်ပင်ထားပါသည်။");
   const matches = await bcrypt.compare(input.password, user.password);
-  if (!matches) throw new InvalidCredentialsException("Invalid username/email or password.");
+  if (!matches) throw new InvalidCredentialsException("အသုံးပြုသူအမည်/အီးမေးလ် သို့မဟုတ် စကားဝှက် မှားယွင်းနေပါသည်။");
   return issue(user);
 }

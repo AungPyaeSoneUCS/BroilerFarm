@@ -1,4 +1,4 @@
-import { z } from "zod";
+﻿import { z } from "zod";
 import { phoneSchema } from "./phone";
 import { passwordSchema } from "./password";
 
@@ -16,19 +16,19 @@ export const env = {
 
 // Mirror of RegisterRequest / LoginRequest DTOs (auth parity).
 export const registerSchema = z.object({
-  fullName: z.string().min(1, "fullName is required.").max(150, "fullName must be at most 150 characters."),
-  username: z.string().min(1, "username is required.").max(50, "username must be at most 50 characters."),
+  fullName: z.string().min(1, "အမည်အပြည့်အစုံ ဖြည့်စွက်ပါ။").max(150, "အမည်အပြည့်အစုံသည် စာလုံး ၁၅၀ ထက် မပိုရပါ။"),
+  username: z.string().min(1, "အသုံးပြုသူအမည် ဖြည့်စွက်ပါ။").max(50, "အသုံးပြုသူအမည်သည် စာလုံး ၅၀ ထက် မပိုရပါ။"),
   phoneNumber: phoneSchema,
-  email: z.string().email("Please enter a valid email address.").max(150, "email must be at most 150 characters."),
+  email: z.string().email("မှန်ကန်သော အီးမေးလ်လိပ်စာ ထည့်ပါ။").max(150, "အီးမေးလ်သည် စာလုံး ၁၅၀ ထက် မပိုရပါ။"),
   password: passwordSchema,
   location: z.string().max(255).optional().nullable(),
-  preferredLanguage: z.string().max(10).optional().default("en"),
+  preferredLanguage: z.string().max(10).optional().default("my"),
   accountType: z.enum(["GUEST", "FARMER"]).default("FARMER"),
 });
 
 export const loginSchema = z.object({
-  usernameOrEmail: z.string().min(1, "usernameOrEmail is required."),
-  password: z.string().min(1, "password is required."),
+  usernameOrEmail: z.string().min(1, "အသုံးပြုသူအမည် သို့မဟုတ် အီးမေးလ် ဖြည့်စွက်ပါ။"),
+  password: z.string().min(1, "စကားဝှက် ဖြည့်စွက်ပါ။"),
 });
 
 export type RegisterInput = z.infer<typeof registerSchema>;
