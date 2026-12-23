@@ -1,132 +1,90 @@
-﻿# How To Run (Broiler Farming System)
+﻿# How To Run
 
-This guide explains how to run the current **Spring Boot** project locally on Windows.
+## v1.1 — Next.js (Recommended / Active)
 
-## 1) Prerequisites
+The v1.1 remake is in the `nextjs/` folder.
 
-Make sure these are installed:
+### Prerequisites
+- Node.js 20+
+- npm
+- MySQL 8+ (`boiler_db`, can reuse existing DB)
 
-- **Java 21** (JDK 21)
-- **MySQL 8+**
-- **Git** (optional, for cloning)
-- Maven is optional because the project includes the wrapper (`mvnw.cmd`)
-
-Check versions:
-
+### 1. Install
 ```powershell
-java -version
-.\mvnw.cmd -v
-mysql --version
+cd nextjs
+npm install
+Copy-Item .env.example .env
 ```
 
-## 2) Get the project
-
-```powershell
-git clone https://github.com/AungPyaeSoneUCS/BroilerFarm.git
-cd BroilerFarm
+Edit `nextjs/.env`:
+```env
+DATABASE_URL="mysql://root:root@localhost:3305/boiler_db"
+JWT_SECRET="replace-with-a-strong-secret-at-least-32-bytes"
+JWT_EXPIRES_IN="7d"
+APP_URL="http://localhost:8083"
 ```
 
-If you already have the project folder, just open it in terminal.
-
-## 3) Configure MySQL
-
-Default app config (from `src/main/resources/application.properties`):
-
-- URL: `jdbc:mysql://localhost:3305/boiler_db?useSSL=false&allowPublicKeyRetrieval=true`
-- Username: `root`
-- Password: `root`
-- Port: `3305`
-
-### Create database
-
-```sql
-CREATE DATABASE boiler_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+### 2. Generate Prisma client
+```powershell
+npx prisma generate
 ```
 
-If your MySQL uses a different port/user/password, update `src/main/resources/application.properties` or use environment-based overrides where applicable.
-
-## 4) Set recommended environment variables (PowerShell)
-
+### 3. Run dev server
 ```powershell
-$env:JWT_SECRET="replace-with-a-strong-secret-at-least-32-bytes"
+npm run dev
+```
+Open: `http://localhost:8083`
+
+### 4. Production build
+```powershell
+npm run build
+npm run start
+```
+
+### Main v1.1 URLs
+- `/` — responsive landing page
+- `/login` — login
+- `/register` — register (Farmer/Guest)
+- `/farmer/dashboard` — farmer dashboard
+- `/guest/dashboard` — guest dashboard
+- `/admin/dashboard` — admin dashboard
+
+### v1.1 API (implemented foundation)
+- `POST /api/v1/auth/register`
+- `POST /api/v1/auth/login`
+- `POST /api/v1/auth/logout?area=admin|farmer|guest`
+
+---
+
+## v1.0 — Java Spring Boot (Backup)
+
+Legacy backup version remains in the repository root.
+
+### Prerequisites
+- Java 21
+- MySQL 8+
+- Maven wrapper included
+
+### Run
+```powershell
+# from repo root
+$env:JWT_SECRET="replace-with-strong-secret-at-least-32-bytes"
 $env:OPAQUE_ID_SECRET="replace-with-a-strong-secret"
 $env:ADMIN_BOOTSTRAP_PASSWORD="ChangeMe123!"
-```
-
-Notes:
-- Default JWT/opaque secrets exist for local dev, but you should override them.
-- Admin bootstrap is enabled by default (`app.admin.bootstrap-enabled=true`).
-
-## 5) Run the application
-
-From project root:
-
-```powershell
 .\mvnw.cmd spring-boot:run
 ```
 
-The app starts on:
+Default URL: `http://localhost:8083`
 
-```text
-http://localhost:8083
-```
+### Legacy DB config
+`src/main/resources/application.properties` (default local):
+- `jdbc:mysql://localhost:3305/boiler_db`
+- user: `root`
+- password: `root`
 
-## 6) Build and run JAR (optional)
+## Troubleshooting
 
-```powershell
-.\mvnw.cmd clean package
-java -jar target\broiler-farming-system-0.0.1-SNAPSHOT.jar
-```
-
-## 7) Default access / main URLs
-
-- Public home: `http://localhost:8083/`
-- Login: `http://localhost:8083/login`
-- Register: `http://localhost:8083/register`
-- Admin login: `http://localhost:8083/admin/login`
-- Farmer area: `http://localhost:8083/farmer/...`
-- Guest area: `http://localhost:8083/guest/...`
-
-Bootstrap admin defaults (change in real use):
-- Email: `admin@gmail.com`
-- Username: `admin`
-- Password: value of `ADMIN_BOOTSTRAP_PASSWORD` (or default local config value)
-
-## 8) Run tests
-
-```powershell
-.\mvnw.cmd test
-```
-
-## 9) Common issues
-
-### MySQL connection failed
-- Confirm MySQL is running.
-- Confirm port is `3305` (or update config).
-- Confirm DB `boiler_db` exists.
-- Confirm username/password are correct.
-
-### Port 8083 already in use
-Change `server.port` in `src/main/resources/application.properties`, then restart.
-
-### Login/auth issues after config change
-- Make sure `JWT_SECRET` is stable while app is running.
-- Clear browser cookies/local storage for the app and login again.
-
-### Uploaded files not visible
-- Check `app.upload.dir` (default `uploads`).
-- Ensure the app has permission to read/write that folder.
-
-## 10) Quick start (copy/paste)
-
-```powershell
-# 1. Set secrets
-$env:JWT_SECRET="replace-with-a-strong-secret-at-least-32-bytes"
-$env:OPAQUE_ID_SECRET="replace-with-a-strong-secret"
-$env:ADMIN_BOOTSTRAP_PASSWORD="ChangeMe123!"
-
-# 2. Run
-.\mvnw.cmd spring-boot:run
-```
-
-Then open `http://localhost:8083`.
+- **DB connection error:** confirm MySQL is running, port/db/user/password match `.env` or `application.properties`.
+- **Port in use:** change Next.js port with `npm run dev -- -p 3000` or Spring `server.port`.
+- **Auth issues:** clear cookies/localStorage and sign in again.
+- **Prisma error:** run `npx prisma generate` after install/schema changes.

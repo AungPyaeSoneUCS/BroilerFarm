@@ -1,14 +1,14 @@
-﻿# About the Broiler Farming System
+﻿# About the Broiler Farming System (v1.1)
 
 ## Project summary
 
-**Broiler Farming System** is a web-based management platform for broiler poultry businesses. It is designed to connect the main actors in the broiler workflow:
+**Broiler Farming System** is a web-based management platform for broiler poultry businesses. It connects:
 
 - **Farmers** who run farms and batches
 - **Guests/Buyers** who browse and purchase through the marketplace
 - **Admins** who verify, configure, moderate, and monitor the platform
 
-The project combines operational farm tools (batch tracking, daily logs, medicine, estimation, profit) with business workflows (marketplace orders, licenses, payments) and platform controls (notifications, chat, moderation, reports).
+**v1.1** is the modern Next.js + TypeScript remake (responsive for mobile/tablet/desktop). The original Java Spring Boot implementation is kept as a backup/reference in the repository root.
 
 ## Problem this system solves
 
@@ -22,7 +22,7 @@ Broiler farming involves daily operational records, medication schedules, cost t
 - communicate and receive notifications,
 - give admins visibility and control.
 
-## Core modules
+## Core modules (same feature set)
 
 ### 1) Public & onboarding
 - Public landing and information pages (home, breeds, articles, FAQ).
@@ -67,7 +67,7 @@ Broiler farming involves daily operational records, medication schedules, cost t
 - Admin can review and manage payment records.
 
 ### 8) Communication & moderation
-- P2P and group chat (WebSocket/STOMP).
+- P2P and group chat.
 - Notifications for important events.
 - Feedback tickets, warnings, and appeals.
 - Profanity moderation for user-generated content.
@@ -85,70 +85,32 @@ Broiler farming involves daily operational records, medication schedules, cost t
 | **Farmer** | Manage farms/batches, logs/medicine/costs, create sales posts/offers, handle orders, submit licenses/payments |
 | **Admin** | Review licenses/payments, manage users/content/config, monitor logs/analytics, moderate platform activity |
 
-## Architecture at a glance
+## v1.1 architecture (Next.js)
 
 ```text
-Browser (JSP/Thymeleaf + static JS/CSS)
+Responsive Web UI (mobile/tablet/desktop)
         |
-        |  HTTP (pages + /api/v1/** JSON)
-        |  WebSocket/STOMP (/ws)
+        |  Next.js App Router (pages + /api/v1/* route handlers)
         v
-Spring Boot Application
-  ├─ Controllers (REST + view)
-  ├─ Security (JWT + role cookies + guards)
+Next.js Application (TypeScript)
+  ├─ Middleware (route protection)
+  ├─ Auth (JWT jose + bcrypt + role cookies)
   ├─ Services (business rules/transactions)
-  ├─ Repositories (JPA)
-  ├─ Scheduling (cron/watchdog/startup catch-up)
-  └─ Integrations (SMS, PDF, file storage)
+  ├─ Prisma ORM (MySQL)
+  └─ Integrations (storage, SMS, PDF, realtime jobs) [roadmap slices]
         |
         v
-MySQL (boiler_db) + local uploads/
+MySQL (boiler_db) + uploads/storage
 ```
 
-## Data model summary
+## v1.1 implementation status
 
-The data model is centered around **users**, **farms**, and **batches**:
-
-- A **farmer user** owns one or more **farms**.
-- A **farm** runs one or more **batches** over time.
-- A **batch** contains operational records (daily logs, inventory, expenses, alarms/tasks, payments).
-- A **license** is linked to farms and snapshotted to batches for audit.
-- Marketplace entities connect **sales posts / buy requests / offers / orders / payment slips**.
-- Support entities handle **chat, notifications, feedback, warnings, appeals, reports**.
-
-For table-level detail, see the Database Design section in [`README.md`](./README.md).
-
-## API & security behavior
-
-- JSON APIs are primarily under `/api/v1/**`.
-- Auth uses JWT (`Authorization: Bearer <token>`).
-- Web page areas also use role-specific HTTP-only cookies.
-- Protected API calls return JSON errors (`401/403` etc.); protected pages redirect to the appropriate login.
-- Standard API error shape:
-
-```json
-{
-  "timestamp": "...",
-  "status": 400,
-  "error": "Bad Request",
-  "message": "..."
-}
-```
-
-## Operational features
-
-- **File uploads:** stored locally in `uploads/` and served as `/uploads/**`.
-- **Scheduled jobs:** daily rollover/catch-up and domain cron tasks.
-- **PDF generation:** admin/user audit reports.
-- **SMS:** Vonage integration (environment/profile dependent).
-- **Moderation:** profanity filtering for English/Myanmar content.
-
-## Current status
-
-This repository contains the **current Spring Boot implementation**.  
-The modernization plan to migrate this codebase to **Next.js + TypeScript (App Router)** is documented in [`change.md`](./change.md).
+- **Implemented now:** responsive UI shell, auth (register/login/logout), JWT+cookie session, Prisma core schema mapping, farmer/guest/admin dashboard shells, protected routes.
+- **Porting next (same features):** farms/batches/logs, medicine/tasks, estimation/profit, marketplace/orders, licenses/payments, admin/reports, chat/notifications, cron jobs, Myanmar/validation parity.
 
 ## Related files
 
-- [`README.md`](./README.md) — setup, structure, and database overview
-- [`change.md`](./change.md) — migration plan and architecture mapping
+- [`README.md`](./README.md) — v1.1 overview and quick start
+- [`nextjs/README.md`](./nextjs/README.md) — run the v1.1 app
+- [`How To Run.md`](./How%20To%20Run.md) — run guides
+- [`change.md`](./change.md) — migration plan and mapping
