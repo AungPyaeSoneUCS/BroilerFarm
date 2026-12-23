@@ -1,5 +1,9 @@
 ﻿# How To Run
 
+> **v1.1 (Next.js) is the active version.** For the recommended Next.js run guide, see **[Run With Next JS.md](./Run%20With%20Next%20JS.md)**.  
+> Also see: [Database.md](./Database.md) · [ABOUT_PROJECT.md](./ABOUT_PROJECT.md) · [change.md](./change.md) · [README.md](./README.md)
+
+
 ## v1.1 — Next.js (Recommended / Active)
 
 The v1.1 remake is in the `nextjs/` folder.
@@ -92,3 +96,4 @@ Default URL: `http://localhost:8083`
 - **Port in use:** change Next.js port with `npm run dev -- -p 3000` or Spring `server.port`.
 - **Auth issues:** clear cookies/localStorage and sign in again.
 - **Prisma error:** run `npx prisma generate` after install/schema changes.
+

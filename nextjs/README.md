@@ -1,4 +1,4 @@
-# Broiler Farming System v1.1 (Next.js)
+﻿# Broiler Farming System v1.1 (Next.js)
 
 Modern responsive remake of the Java Spring Boot system. **Long-lived Node deployment** (web + worker + realtime) chosen for full parity with cron/watchdog, STOMP chat, and local file uploads.
 
@@ -58,5 +58,13 @@ Or with Docker: `docker build -t broiler-farming-next .`
 - `POST /api/v1/auth/logout?area=admin|farmer|guest`
 - `POST /api/internal/cron/[job]` (requires `x-cron-secret`)
 
+## Related docs
+- [../README.md](../README.md) — project overview
+- [../Run With Next JS.md](../Run%20With%20Next%20JS.md) — full run guide
+- [../Database.md](../Database.md) — database design
+- [../ABOUT_PROJECT.md](../ABOUT_PROJECT.md) — project details
+- [../change.md](../change.md) — migration plan
+
 ## Feature parity roadmap
 Farm/Batch/DailyLog → Medicine/Alarms/Notifications → Estimation/Expense/Profit → Marketplace/Orders → Payments/Licenses → Admin/Analytics/Reports → Chat/Chatbot, preserving JSON shapes, HTTP statuses, `@Transactional` boundaries (Prisma `$transaction` + `SELECT ... FOR UPDATE`), Myanmar Unicode and Pyidaungsu PDF font shaping.
+

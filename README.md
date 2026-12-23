@@ -117,12 +117,22 @@ See [`ABOUT_PROJECT.md`](./ABOUT_PROJECT.md) and [`change.md`](./change.md) for 
 { "timestamp": "...", "status": 400, "error": "Bad Request", "message": "..." }
 ```
 
-## Docs
+## 📚 Documentation
 
-- [`nextjs/README.md`](./nextjs/README.md) — run v1.1 Next.js app
-- [`How To Run.md`](./How%20To%20Run.md) — run guides (v1.1 + legacy Java backup)
-- [`ABOUT_PROJECT.md`](./ABOUT_PROJECT.md) — full project/domain explanation
-- [`change.md`](./change.md) — migration plan and mapping
+| Document | Description |
+|---|---|
+| [🚀 Run With Next JS.md](./Run%20With%20Next%20JS.md) | Run the v1.1 Next.js app (recommended) |
+| [🗄️ Database.md](./Database.md) | MySQL schema, tables, relationships, enums |
+| [📖 ABOUT_PROJECT.md](./ABOUT_PROJECT.md) | Full project/domain explanation & architecture |
+| [🧭 change.md](./change.md) | Spring Boot -> Next.js migration plan & progress |
+| [🛠️ How To Run.md](./How%20To%20Run.md) | Legacy Java (v1.0 backup) run guide |
+| [nextjs/README.md](./nextjs/README.md) | App-local Next.js notes |
 
 ---
-<div align="center">v1.1 Next.js • Java backup retained • Mobile responsive • Same core features roadmap</div>
+<div align="center">
+
+**v1.1 Next.js** · Java backup retained · Mobile responsive · Long-lived Node · Same core features roadmap
+
+[Run Next.js](./Run%20With%20Next%20JS.md) · [Database](./Database.md) · [About](./ABOUT_PROJECT.md) · [Migration](./change.md)
+
+</div>

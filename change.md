@@ -1,5 +1,7 @@
 ﻿# Change Log / Migration Plan (Spring Boot -> Next.js v1.1)
 
+> **Docs:** [README](./README.md) · [Run With Next.js](./Run%20With%20Next%20JS.md) · [Database](./Database.md) · [About Project](./ABOUT_PROJECT.md) · [Migration Plan](./change.md) · [How To Run (legacy)](./How%20To%20Run.md)
+
 ## Date
 - 2026-12-23
 
@@ -68,3 +70,4 @@ Migration of `broiler-farming-system` (Java 21, Spring Boot 4.1.0, MySQL 8.0.46 
 - Preserve exact JSON request/response shapes, field names and HTTP status codes (`ApiError` contract).
 - Wrap multi-step writes in `prisma.$transaction`; use `$queryRaw SELECT ... FOR UPDATE` for Spring `@Transactional` + pessimistic lock hotspots (farm next-batch, licence capacity, order/payment review).
 - Preserve `utf8mb4` Burmese text and Pyidaungsu font shaping in PDFs/vouchers; keep `/uploads/**` URL contract.
+

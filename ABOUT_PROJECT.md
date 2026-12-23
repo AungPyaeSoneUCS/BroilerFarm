@@ -1,5 +1,7 @@
 ﻿# About the Broiler Farming System (v1.1)
 
+> **Docs:** [README](./README.md) · [Run With Next.js](./Run%20With%20Next%20JS.md) · [Database](./Database.md) · [About Project](./ABOUT_PROJECT.md) · [Migration Plan](./change.md) · [How To Run (legacy)](./How%20To%20Run.md)
+
 ## Project summary
 
 **Broiler Farming System** is a web-based management platform for broiler poultry businesses. It connects:
@@ -114,3 +116,4 @@ MySQL (boiler_db) + uploads/storage
 - [`nextjs/README.md`](./nextjs/README.md) — run the v1.1 app
 - [`How To Run.md`](./How%20To%20Run.md) — run guides
 - [`change.md`](./change.md) — migration plan and mapping
+
