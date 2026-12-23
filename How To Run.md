@@ -1,99 +1,132 @@
-﻿# How To Run
+﻿<div align="center">
+
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:5c2a0b,100:e07a2f&height=140&section=header&text=How%20To%20Run&fontSize=44&fontColor=ffffff&desc=Legacy%20Java%20v1.0%20Backup%20%E2%80%A2%20Spring%20Boot&descAlignY=72&descSize=16" width="100%" alt="How to run" />
+
+</div>
+
+> **Docs:** [README](./README.md) · [Run With Next.js](./Run%20With%20Next%20JS.md) · [Database](./Database.md) · [About Project](./ABOUT_PROJECT.md) · [Migration Plan](./change.md) · [How To Run (legacy)](./How%20To%20Run.md)
+
+# How To Run
 
 > **v1.1 (Next.js) is the active version.** For the recommended Next.js run guide, see **[Run With Next JS.md](./Run%20With%20Next%20JS.md)**.  
 > Also see: [Database.md](./Database.md) · [ABOUT_PROJECT.md](./ABOUT_PROJECT.md) · [change.md](./change.md) · [README.md](./README.md)
 
+## Next.js v1.1 (Active, recommended)
 
-## v1.1 — Next.js (Recommended / Active)
+See the full guide: **[Run With Next JS.md](./Run%20With%20Next%20JS.md)** (also [
+extjs/README.md](./nextjs/README.md)).
 
-The v1.1 remake is in the `nextjs/` folder.
-
-### Prerequisites
-- Node.js 20+
-- npm
-- MySQL 8+ (`boiler_db`, can reuse existing DB)
-
-### 1. Install
-```powershell
+`powershell
 cd nextjs
 npm install
 Copy-Item .env.example .env
-```
-
-Edit `nextjs/.env`:
-```env
-DATABASE_URL="mysql://root:root@localhost:3305/boiler_db"
-JWT_SECRET="replace-with-a-strong-secret-at-least-32-bytes"
-JWT_EXPIRES_IN="7d"
-APP_URL="http://localhost:8083"
-```
-
-### 2. Validate schema & generate Prisma client
-```powershell
 npx prisma validate
 npx prisma generate
-```
-> Full 50-table schema from `boiler_db_full.sql`. For an existing `boiler_db`, baseline Prisma migrations (`prisma migrate resolve`) instead of `prisma db push`.
+npm run dev        # web :8083
+npm run worker     # cron/watchdog sidecar
+npm run realtime   # chat :8084 (npm i socket.io)
+`
 
-### 3. Run (long-lived Node)
-```powershell
-npm run dev      # web on :8083
-npm run worker   # cron/watchdog sidecar
-npm run realtime # chat server on :8084 (requires: npm i socket.io)
-```
-Open: `http://localhost:8083`
-
-### 4. Production build
-```powershell
-npm run build
-npm run start
-```
-
-### Main v1.1 URLs
-- `/` — responsive landing page
-- `/login` — login
-- `/register` — register (Farmer/Guest)
-- `/farmer/dashboard` — farmer dashboard
-- `/guest/dashboard` — guest dashboard
-- `/admin/dashboard` — admin dashboard
-
-### v1.1 API (implemented foundation)
-- `POST /api/v1/auth/register`
-- `POST /api/v1/auth/login`
-- `POST /api/v1/auth/logout?area=admin|farmer|guest`
+- Open: http://localhost:8083
+- DB: MySQL 8.0.46 oiler_db (see [Database.md](./Database.md))
 
 ---
 
-## v1.0 — Java Spring Boot (Backup)
+## Legacy Java v1.0 (Backup reference)
 
-Legacy backup version remains in the repository root.
+This guide is for running the original Spring Boot backup project on a local machine.
 
-### Prerequisites
-- Java 21
-- MySQL 8+
-- Maven wrapper included
+## 1. Requirements
 
-### Run
-```powershell
-# from repo root
-$env:JWT_SECRET="replace-with-strong-secret-at-least-32-bytes"
-$env:OPAQUE_ID_SECRET="replace-with-a-strong-secret"
-$env:ADMIN_BOOTSTRAP_PASSWORD="ChangeMe123!"
+Install these first:
+
+- Java 21 (JDK 21)
+- MySQL 8.0+ (or MariaDB compatible)
+- Maven (optional, because project already includes Maven Wrapper mvnw.cmd)
+
+## 2. Database Setup
+
+1. Start MySQL service.
+2. Create database:
+
+`sql
+CREATE DATABASE boiler_db;
+`
+
+3. (Optional) Import sample/full dump:
+
+`ash
+mysql -u root -p boiler_db < boiler_db_full.sql
+`
+
+## 3. Configure Application
+
+Main config file:
+
+- src/main/resources/application.properties
+
+Default important values:
+
+- App URL: http://localhost:8083
+- DB URL: jdbc:mysql://localhost:3305/boiler_db?createDatabaseIfNotExist=true
+- DB username: oot
+- DB password: oot
+
+If your MySQL uses different port/user/password, update these values.
+
+## 4. Run The Project
+
+Open terminal in project root:
+
+`powershell
+cd C:\Users\ASUS\Desktop\Nan\broiler-farming-system
+`
+
+### Option A (Recommended): Maven Wrapper
+
+`powershell
 .\mvnw.cmd spring-boot:run
-```
+`
 
-Default URL: `http://localhost:8083`
+### Option B: Build JAR then run
 
-### Legacy DB config
-`src/main/resources/application.properties` (default local):
-- `jdbc:mysql://localhost:3305/boiler_db`
-- user: `root`
-- password: `root`
+`powershell
+.\mvnw.cmd clean package -DskipTests
+java -jar target\broiler-farming-system-0.0.1-SNAPSHOT.war
+`
 
-## Troubleshooting
+## 5. Open In Browser
 
-- **DB connection error:** confirm MySQL is running, port/db/user/password match `.env` or `application.properties`.
-- **Port in use:** change Next.js port with `npm run dev -- -p 3000` or Spring `server.port`.
-- **Auth issues:** clear cookies/localStorage and sign in again.
-- **Prisma error:** run `npx prisma generate` after install/schema changes.
+- Home: http://localhost:8083/
+- Login: http://localhost:8083/login
+- Register: http://localhost:8083/register
 
+## 6. Stop The Project
+
+In the running terminal, press:
+
+- Ctrl + C
+
+## 7. Common Problems
+
+### Port already in use (8083)
+
+- Change server.port in pplication.properties (example: 8084)
+- Run again
+
+### Cannot connect to DB
+
+- Check MySQL service is running
+- Check DB name, port, username, password in pplication.properties
+
+### Java version error
+
+- Make sure Java 21 is installed and active:
+
+`powershell
+java -version
+`
+
+<div align="center">
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:5c2a0b,100:e07a2f&height=40&section=footer" width="100%" alt="footer" />
+</div>
