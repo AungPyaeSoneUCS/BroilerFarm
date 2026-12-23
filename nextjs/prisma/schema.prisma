@@ -1,0 +1,74 @@
+﻿generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  FREE
+  PAID
+  ADMIN
+}
+
+enum AccountType {
+  GUEST
+  FARMER
+}
+
+enum BatchStatus {
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+model User {
+  id          BigInt      @id @default(autoincrement())
+  fullName    String      @map("full_name")
+  username    String      @unique
+  phoneNumber String      @map("phone_number")
+  email       String      @unique
+  password    String
+  location    String?
+  role        UserRole    @default(FREE)
+  accountType AccountType @default(FARMER) @map("account_type")
+  isBanned    Boolean     @default(false) @map("is_banned")
+  createdAt   DateTime    @default(now()) @map("created_date")
+  farms       Farm[]
+  batches     Batch[]     @relation("FarmerBatches")
+  @@map("users")
+}
+
+model Farm {
+  id                  BigInt   @id @default(autoincrement())
+  farmerId            BigInt   @map("farmer_id")
+  farmName            String   @map("farm_name")
+  initialChickenCount Int?     @map("initial_chicken_count")
+  farmCapacity        Int?     @map("farm_capacity")
+  region              String?
+  township            String?
+  address             String?
+  createdAt           DateTime @default(now()) @map("created_date")
+  farmer              User     @relation(fields: [farmerId], references: [id])
+  batches             Batch[]
+  @@map("farms")
+}
+
+model Batch {
+  id                  BigInt      @id @default(autoincrement())
+  farmerId            BigInt      @map("farmer_id")
+  farmId              BigInt?     @map("farm_id")
+  batchNumber         Int?        @map("batch_number")
+  batchName           String?     @map("batch_name")
+  initialChickenCount Int?        @map("initial_chicken_count")
+  cycleDurationDays   Int?        @map("cycle_duration_days")
+  isStarted           Boolean     @default(false) @map("is_started")
+  startDate           DateTime?   @map("start_date")
+  status              BatchStatus @default(ACTIVE)
+  createdAt           DateTime    @default(now()) @map("created_date")
+  farmer              User        @relation("FarmerBatches", fields: [farmerId], references: [id])
+  farm                Farm?       @relation(fields: [farmId], references: [id])
+  @@map("batches")
+}
