@@ -24,14 +24,18 @@ JWT_EXPIRES_IN="7d"
 APP_URL="http://localhost:8083"
 ```
 
-### 2. Generate Prisma client
+### 2. Validate schema & generate Prisma client
 ```powershell
+npx prisma validate
 npx prisma generate
 ```
+> Full 50-table schema from `boiler_db_full.sql`. For an existing `boiler_db`, baseline Prisma migrations (`prisma migrate resolve`) instead of `prisma db push`.
 
-### 3. Run dev server
+### 3. Run (long-lived Node)
 ```powershell
-npm run dev
+npm run dev      # web on :8083
+npm run worker   # cron/watchdog sidecar
+npm run realtime # chat server on :8084 (requires: npm i socket.io)
 ```
 Open: `http://localhost:8083`
 

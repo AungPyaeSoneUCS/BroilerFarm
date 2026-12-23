@@ -105,7 +105,7 @@ MySQL (boiler_db) + uploads/storage
 
 ## v1.1 implementation status
 
-- **Implemented now:** responsive UI shell, auth (register/login/logout), JWT+cookie session, Prisma core schema mapping, farmer/guest/admin dashboard shells, protected routes.
+- **Implemented now:** full Prisma/MySQL schema for all 50 tables (`boiler_db_full.sql`), auth (register/login/logout) with exact JSON contract, JWT+cookie session with DB re-resolve, Myanmar numeral/phone/password/profanity/error utilities, responsive UI shell + farmer/guest/admin dashboard shells, protected routes, long-lived Node worker/realtime/cron design.
 - **Porting next (same features):** farms/batches/logs, medicine/tasks, estimation/profit, marketplace/orders, licenses/payments, admin/reports, chat/notifications, cron jobs, Myanmar/validation parity.
 
 ## Related files

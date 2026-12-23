@@ -1,4 +1,4 @@
-﻿generator client {
+generator client {
   provider = "prisma-client-js"
 }
 
@@ -7,68 +7,1085 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum UserRole {
-  FREE
-  PAID
-  ADMIN
+enum RequestStatus {
+  APPROVED
+  PENDING
+  REJECTED
 }
 
-enum AccountType {
-  GUEST
-  FARMER
+enum AppealStatus {
+  ACCEPTED
+  PENDING
+  REJECTED
 }
 
 enum BatchStatus {
   ACTIVE
-  COMPLETED
   CANCELLED
+  COMPLETED
 }
 
-model User {
-  id          BigInt      @id @default(autoincrement())
-  fullName    String      @map("full_name")
-  username    String      @unique
-  phoneNumber String      @map("phone_number")
-  email       String      @unique
-  password    String
-  location    String?
-  role        UserRole    @default(FREE)
-  accountType AccountType @default(FARMER) @map("account_type")
-  isBanned    Boolean     @default(false) @map("is_banned")
-  createdAt   DateTime    @default(now()) @map("created_date")
-  farms       Farm[]
-  batches     Batch[]     @relation("FarmerBatches")
-  @@map("users")
+enum BreedStatus {
+  ACTIVE
+  ARCHIVED
 }
 
-model Farm {
-  id                  BigInt   @id @default(autoincrement())
-  farmerId            BigInt   @map("farmer_id")
-  farmName            String   @map("farm_name")
-  initialChickenCount Int?     @map("initial_chicken_count")
-  farmCapacity        Int?     @map("farm_capacity")
-  region              String?
-  township            String?
-  address             String?
-  createdAt           DateTime @default(now()) @map("created_date")
-  farmer              User     @relation(fields: [farmerId], references: [id])
-  batches             Batch[]
-  @@map("farms")
+enum PriceUnit {
+  PER_BIRD
+  PER_VISS
+}
+
+enum OfferStatus {
+  ACCEPTED
+  DECLINED
+  PENDING
+  WITHDRAWN
+}
+
+enum WeightUnit {
+  KG
+  VISS
+}
+
+enum DemandStatus {
+  FULFILLED
+  OPEN
+}
+
+enum PostStatus {
+  APPROVED
+  PENDING
+  REJECTED
+}
+
+enum DiseasesSeverity {
+  MILD
+  MODERATE
+  SEVERE
+}
+
+enum TicketStatus {
+  CLOSED
+  IN_PROGRESS
+  PENDING
+  REJECTED
+  RESOLVED
+}
+
+enum KnowledgePostType {
+  ANNOUNCEMENT
+  ARTICLE
+  DISEASE_GUIDE
+  TIP
+}
+
+enum KnowledgePostStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum License_historyAction {
+  CAPACITY_CHANGE
+  CORRECTED
+  EXPIRED
+  ORIGINAL
+  REJECTED
+  RENEWAL
+  RENEWAL_AND_CAPACITY_CHANGE
+  RESUBMITTED
+  REVOKED
+  VERIFIED
+}
+
+enum License_historyStatus {
+  ACTIVE
+  EXPIRED
+  PENDING_VERIFICATION
+  REJECTED
+  REVOKED
+}
+
+enum LicenseStatus {
+  ACTIVE
+  EXPIRED
+  PENDING_VERIFICATION
+  REJECTED
+  REVOKED
+}
+
+enum OrderStatus {
+  ACCEPTED
+  PENDING
+  REJECTED
+}
+
+enum MedicationTaskStatus {
+  COMPLETED
+  DUE
+  OVERDUE
+}
+
+enum Notification_settingsNotificationType {
+  ADMIN_WARNING_ISSUED
+  BATCH_ARRIVAL_CARE_TASK
+  BATCH_AUTO_COMPLETED
+  BATCH_CYCLE_ENDING_SOON
+  BUY_REQUEST_APPROVED
+  BUY_REQUEST_OFFER_ACCEPTED
+  BUY_REQUEST_OFFER_DECLINED
+  BUY_REQUEST_OFFER_RECEIVED
+  BUY_REQUEST_REJECTED
+  COST_VARIANCE_WARNING
+  DAILY_LOG_MISSING
+  FEEDBACK_TICKET_RESOLVED
+  MEDICINE_ALARM_DUE
+  ORDER_ACCEPTED
+  ORDER_RECEIVED
+  ORDER_REJECTED
+  PAYMENT_APPROVED
+  PAYMENT_REJECTED
+  POSTING_EXTENSION_EXPIRING_SOON
+  SALES_POST_APPROVED
+  SALES_POST_REJECTED
+  USER_APPEAL_RESOLVED
+}
+
+enum NotificationType {
+  ADMIN_WARNING_ISSUED
+  BATCH_ARRIVAL_CARE_TASK
+  BATCH_AUTO_COMPLETED
+  BATCH_CYCLE_ENDING_SOON
+  BUY_REQUEST_APPROVED
+  BUY_REQUEST_OFFER_ACCEPTED
+  BUY_REQUEST_OFFER_DECLINED
+  BUY_REQUEST_OFFER_RECEIVED
+  BUY_REQUEST_REJECTED
+  COST_VARIANCE_WARNING
+  DAILY_LOG_MISSING
+  FEEDBACK_TICKET_RESOLVED
+  LICENSE_EXPIRING_SOON
+  MEDICINE_ALARM_DUE
+  ORDER_ACCEPTED
+  ORDER_RECEIVED
+  ORDER_REJECTED
+  PAYMENT_APPROVED
+  PAYMENT_REJECTED
+  POSTING_EXTENSION_EXPIRING_SOON
+  SALES_POST_APPROVED
+  SALES_POST_REJECTED
+  USER_APPEAL_RESOLVED
+}
+
+enum Offline_salesPriceUnit {
+  PER_BIRD
+  PER_VISS
+}
+
+enum Offline_salesWeightUnit {
+  KG
+  VISS
+}
+
+enum PaymentType {
+  BATCH_REGISTRATION
+  POSTING_EXTENSION
+}
+
+enum PaymentStatus {
+  APPROVED
+  PENDING
+  REJECTED
+}
+
+enum System_logsAction {
+  BAN_USER
+  DELETE_BUY_REQUEST
+  DELETE_GROUP_CHAT_MESSAGE
+  DELETE_SALES_POST
+  DELETE_USER
+  DISMISS_FLAG
+  FULFILL_BUY_REQUEST
+  ISSUE_WARNING
+  RESOLVE_APPEAL
+  UNBAN_USER
+  UPDATE_GROUP_CHAT_PROFILE
+}
+
+enum AccountType {
+  FARMER
+  GUEST
+}
+
+enum UserRole {
+  ADMIN
+  FREE
+  PAID
+}
+
+model AccountUpgradeRequest {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  adminNote String? @db.Text @map("admin_note")
+  reason String? @db.Text
+  requestedAt DateTime @db.DateTime(6) @map("requested_at")
+  reviewedAt DateTime? @db.DateTime(6) @map("reviewed_at")
+  status RequestStatus
+  requestedById BigInt @db.BigInt @map("requested_by_id")
+  reviewedByAdminId BigInt? @db.BigInt @map("reviewed_by_admin_id")
+  reviewedByAdmin User? @relation("account_upgrade_requests_reviewed_by_admin_id_fkey", fields: [reviewedByAdminId], references: [id])
+  requestedBy User @relation("account_upgrade_requests_requested_by_id_fkey", fields: [requestedById], references: [id])
+  @@index([requestedById], map: "FK4y705odkvcmmnho5470ub5ydr")
+  @@index([reviewedByAdminId], map: "FK2ryxt4ru3mn272j8xbvni60k6")
+  @@map("account_upgrade_requests")
+}
+
+model Appeal {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  adminResponse String? @db.Text @map("admin_response")
+  createdAt DateTime @default(now()) @db.DateTime(6) @map("created_at")
+  message String @db.Text
+  resolvedAt DateTime? @db.DateTime(6) @map("resolved_at")
+  status AppealStatus
+  resolvedBy BigInt? @db.BigInt @map("resolved_by")
+  warningId BigInt @db.BigInt @map("warning_id")
+  warning UserWarning @relation("appeals_warning_id_fkey", fields: [warningId], references: [id])
+  resolvedByRef User? @relation("appeals_resolved_by_fkey", fields: [resolvedBy], references: [id])
+  @@unique([warningId], map: "UKgvdvssu2fjfipw6tf182r92g8")
+  @@index([resolvedBy], map: "FKt12ca7jvf81h7o56aki9vm5xo")
+  @@map("appeals")
+}
+
+model ArticleCategory {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  createdDate DateTime @default(now()) @db.DateTime(6) @map("created_date")
+  displayOrder Int @map("display_order")
+  name String @db.VarChar(100)
+  knowledgePosts KnowledgePost[] @relation("knowledge_posts_category_id_fkey")
+  @@unique([name], map: "uk_article_categories_name")
+  @@map("article_categories")
+}
+
+model BatchAlarm {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  completedAt DateTime? @db.DateTime(6) @map("completed_at")
+  isCompleted Boolean @default(false) @db.Bit(1) @map("is_completed")
+  medicineName String @db.VarChar(150) @map("medicine_name")
+  batchId BigInt @db.BigInt @map("batch_id")
+  batch Batch @relation("batch_alarms_batch_id_fkey", fields: [batchId], references: [id])
+  medicationTaskLogs MedicationTaskLog[] @relation("medication_task_logs_batch_alarm_id_fkey")
+  @@index([batchId], map: "FKapetlxuoubnnq5d1ypsr75d58")
+  @@map("batch_alarms")
+}
+
+model BatchExpense {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  amount Decimal @db.Decimal(12, 2)
+  description String? @db.VarChar(255)
+  expenseDate DateTime @db.DateTime(6) @map("expense_date")
+  expenseName String? @db.VarChar(150) @map("expense_name")
+  batchId BigInt @db.BigInt @map("batch_id")
+  batch Batch @relation("batch_expenses_batch_id_fkey", fields: [batchId], references: [id])
+  @@index([batchId], map: "FK7vr15tt357t95g763dv8qwpc2")
+  @@map("batch_expenses")
+}
+
+model BatchManureRevenue {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  bagCount Int? @map("bag_count")
+  note String? @db.VarChar(255)
+  pricePerBag Decimal? @db.Decimal(12, 2) @map("price_per_bag")
+  updatedAt DateTime @default(now()) @db.DateTime(6) @map("updated_at")
+  batchId BigInt @db.BigInt @map("batch_id")
+  batch Batch @relation("batch_manure_revenue_batch_id_fkey", fields: [batchId], references: [id])
+  @@unique([batchId], map: "UKg3b54v0l6x6l6mta3uu1af4kj")
+  @@map("batch_manure_revenue")
 }
 
 model Batch {
-  id                  BigInt      @id @default(autoincrement())
-  farmerId            BigInt      @map("farmer_id")
-  farmId              BigInt?     @map("farm_id")
-  batchNumber         Int?        @map("batch_number")
-  batchName           String?     @map("batch_name")
-  initialChickenCount Int?        @map("initial_chicken_count")
-  cycleDurationDays   Int?        @map("cycle_duration_days")
-  isStarted           Boolean     @default(false) @map("is_started")
-  startDate           DateTime?   @map("start_date")
-  status              BatchStatus @default(ACTIVE)
-  createdAt           DateTime    @default(now()) @map("created_date")
-  farmer              User        @relation("FarmerBatches", fields: [farmerId], references: [id])
-  farm                Farm?       @relation(fields: [farmId], references: [id])
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  adminApprovedAt DateTime? @db.DateTime(6) @map("admin_approved_at")
+  batchName String? @db.VarChar(150) @map("batch_name")
+  batchNumber Int? @map("batch_number")
+  createdDate DateTime @default(now()) @db.DateTime(6) @map("created_date")
+  cycleDurationDays Int? @map("cycle_duration_days")
+  initialChickenCount Int? @map("initial_chicken_count")
+  isStarted Boolean @default(false) @db.Bit(1) @map("is_started")
+  startDate DateTime? @db.Date @map("start_date")
+  status BatchStatus
+  farmId BigInt? @db.BigInt @map("farm_id")
+  farmerId BigInt @db.BigInt @map("farmer_id")
+  licenseId BigInt? @db.BigInt @map("license_id")
+  costFinalized Boolean @default(false) @db.Bit(1) @map("cost_finalized")
+  license License? @relation("batches_license_id_fkey", fields: [licenseId], references: [id])
+  farm Farm? @relation("batches_farm_id_fkey", fields: [farmId], references: [id])
+  farmer User @relation("batches_farmer_id_fkey", fields: [farmerId], references: [id])
+  batchAlarms BatchAlarm[] @relation("batch_alarms_batch_id_fkey")
+  batchExpenses BatchExpense[] @relation("batch_expenses_batch_id_fkey")
+  batchManureRevenues BatchManureRevenue[] @relation("batch_manure_revenue_batch_id_fkey")
+  buyRequestOffers BuyRequestOffer[] @relation("buy_request_offers_batch_id_fkey")
+  dailyLogs DailyLog[] @relation("daily_logs_batch_id_fkey")
+  estimationBatchFeedPrices EstimationBatchFeedPrice[] @relation("estimation_batch_feed_price_batch_id_fkey")
+  estimationBatchMedicinePrices EstimationBatchMedicinePrice[] @relation("estimation_batch_medicine_price_batch_id_fkey")
+  inventoryItems InventoryItem[] @relation("inventory_items_batch_id_fkey")
+  medicationTaskLogs MedicationTaskLog[] @relation("medication_task_logs_batch_id_fkey")
+  medicineScheduleAcks MedicineScheduleAck[] @relation("medicine_schedule_acks_batch_id_fkey")
+  offlineSales OfflineSale[] @relation("offline_sales_batch_id_fkey")
+  paymentTransactions PaymentTransaction[] @relation("payment_transactions_batch_id_fkey")
+  salesPosts SalesPost[] @relation("sales_posts_batch_id_fkey")
+  @@unique([farmId, batchNumber], map: "uk_batches_farm_number")
+  @@index([farmerId], map: "FK8jpfgpyipfuk9haxt0vfqnuya")
+  @@index([licenseId], map: "FK629dtflb5cqli4mipwspyk1")
   @@map("batches")
+}
+
+model BreedFamily {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  createdDate DateTime @default(now()) @db.DateTime(6) @map("created_date")
+  displayOrder Int @map("display_order")
+  name String @db.VarChar(100)
+  breeds Breed[] @relation("breeds_family_id_fkey")
+  @@unique([name], map: "uk_breed_families_name")
+  @@map("breed_families")
+}
+
+model Breed {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  avgMarketWeightKg Decimal? @db.Decimal(6, 2) @map("avg_market_weight_kg")
+  createdDate DateTime @default(now()) @db.DateTime(6) @map("created_date")
+  description String? @db.VarChar(2000)
+  fcr Decimal? @db.Decimal(6, 2)
+  growthPeriodDays Int? @map("growth_period_days")
+  imageUrl String? @db.VarChar(500) @map("image_url")
+  name String @db.VarChar(150)
+  origin String? @db.VarChar(100)
+  status BreedStatus
+  familyId BigInt? @db.BigInt @map("family_id")
+  family BreedFamily? @relation("breeds_family_id_fkey", fields: [familyId], references: [id])
+  @@index([familyId], map: "fk_breeds_family")
+  @@map("breeds")
+}
+
+model BuyRequestOffer {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  averageWeight Decimal? @db.Decimal(10, 2) @map("average_weight")
+  createdDate DateTime @default(now()) @db.DateTime(6) @map("created_date")
+  farmAddress String? @db.VarChar(500) @map("farm_address")
+  message String? @db.Text
+  offeredPrice Decimal? @db.Decimal(12, 2) @map("offered_price")
+  offeredQuantity Int? @map("offered_quantity")
+  priceUnit PriceUnit? @map("price_unit")
+  respondedAt DateTime? @db.DateTime(6) @map("responded_at")
+  status OfferStatus
+  weightUnit WeightUnit? @map("weight_unit")
+  batchId BigInt? @db.BigInt @map("batch_id")
+  buyRequestId BigInt @db.BigInt @map("buy_request_id")
+  farmerId BigInt @db.BigInt @map("farmer_id")
+  farmer User @relation("buy_request_offers_farmer_id_fkey", fields: [farmerId], references: [id])
+  batch Batch? @relation("buy_request_offers_batch_id_fkey", fields: [batchId], references: [id])
+  buyRequest BuyRequest @relation("buy_request_offers_buy_request_id_fkey", fields: [buyRequestId], references: [id])
+  buyRequests BuyRequest[] @relation("buy_requests_fulfilled_with_offer_id_fkey")
+  marketplaceOrders MarketplaceOrder[] @relation("marketplace_orders_buy_request_offer_id_fkey")
+  @@index([batchId], map: "FK9x3jal5j1rc0l8oskwdo94qht")
+  @@index([buyRequestId], map: "FKj19se2okxs21wthrt9kbxo2x2")
+  @@index([farmerId], map: "FK75s4b4bb0clkyodsr11worwy8")
+  @@map("buy_request_offers")
+}
+
+model BuyRequest {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  contactPhone String? @db.VarChar(30) @map("contact_phone")
+  createdDate DateTime @default(now()) @db.DateTime(6) @map("created_date")
+  demandStatus DemandStatus @map("demand_status")
+  description String? @db.Text
+  fulfilledAt DateTime? @db.DateTime(6) @map("fulfilled_at")
+  location String? @db.VarChar(255)
+  photoUrl String? @db.VarChar(500) @map("photo_url")
+  quantity Int?
+  rejectionReason String? @db.VarChar(500) @map("rejection_reason")
+  requiredDate DateTime? @db.Date @map("required_date")
+  reviewedAt DateTime? @db.DateTime(6) @map("reviewed_at")
+  sizeWeight String? @db.VarChar(120) @map("size_weight")
+  status PostStatus
+  targetPrice Decimal? @db.Decimal(12, 2) @map("target_price")
+  title String @db.VarChar(200)
+  creatorId BigInt @db.BigInt @map("creator_id")
+  fulfilledWithOfferId BigInt? @db.BigInt @map("fulfilled_with_offer_id")
+  reviewedByAdminId BigInt? @db.BigInt @map("reviewed_by_admin_id")
+  reviewedByAdmin User? @relation("buy_requests_reviewed_by_admin_id_fkey", fields: [reviewedByAdminId], references: [id])
+  fulfilledWithOffer BuyRequestOffer? @relation("buy_requests_fulfilled_with_offer_id_fkey", fields: [fulfilledWithOfferId], references: [id])
+  creator User @relation("buy_requests_creator_id_fkey", fields: [creatorId], references: [id])
+  buyRequestOffers BuyRequestOffer[] @relation("buy_request_offers_buy_request_id_fkey")
+  @@index([creatorId], map: "FKtjpsqm64k2ar33f1pflbvy2e2")
+  @@index([fulfilledWithOfferId], map: "FKf2qtlctp81ni2dmrq6dd4vsuh")
+  @@index([reviewedByAdminId], map: "FK5onqnb3ln2n0468jv3x2klvr8")
+  @@map("buy_requests")
+}
+
+model ChatMessage {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  content String @db.Text
+  isRead Boolean @default(false) @db.Bit(1) @map("is_read")
+  sentAt DateTime @default(now()) @db.DateTime(6) @map("sent_at")
+  receiverId BigInt @db.BigInt @map("receiver_id")
+  senderId BigInt @db.BigInt @map("sender_id")
+  receiver User @relation("chat_messages_receiver_id_fkey", fields: [receiverId], references: [id])
+  sender User @relation("chat_messages_sender_id_fkey", fields: [senderId], references: [id])
+  @@index([receiverId], map: "FKand7mh9iu4kt3n1tn2w9i9of0")
+  @@index([senderId], map: "FKgiqeap8ays4lf684x7m0r2729")
+  @@map("chat_messages")
+}
+
+model DailyLog {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  dailyMortalityCount Int @map("daily_mortality_count")
+  logDate DateTime @db.Date @map("log_date")
+  totalRemainingChickenCount Int @map("total_remaining_chicken_count")
+  batchId BigInt @db.BigInt @map("batch_id")
+  batch Batch @relation("daily_logs_batch_id_fkey", fields: [batchId], references: [id])
+  medicationTaskLogs MedicationTaskLog[] @relation("medication_task_logs_daily_log_id_fkey")
+  @@unique([batchId, logDate], map: "uk_daily_logs_batch_date")
+  @@map("daily_logs")
+}
+
+model Disease {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  createdDate DateTime @default(now()) @db.DateTime(6) @map("created_date")
+  imageUrl String? @db.VarChar(500) @map("image_url")
+  keySymptoms String? @db.VarChar(2000) @map("key_symptoms")
+  name String @db.VarChar(150)
+  notes String? @db.VarChar(2000)
+  severity DiseasesSeverity
+  @@map("diseases")
+}
+
+model EstimationBaseConfig {
+  id BigInt @id @db.BigInt
+  benchmarkBatchSize BigInt? @db.BigInt @map("benchmark_batch_size")
+  broilerLayerFeedBagsPer1000 Decimal? @db.Decimal(10, 4) @map("broiler_layer_feed_bags_per_1000")
+  broilerLayerFeedPricePerBag Decimal? @db.Decimal(10, 2) @map("broiler_layer_feed_price_per_bag")
+  chickFeedBagsPer1000 Decimal? @db.Decimal(10, 4) @map("chick_feed_bags_per_1000")
+  chickFeedPricePerBag Decimal? @db.Decimal(10, 2) @map("chick_feed_price_per_bag")
+  growerFeedBagsPer1000 Decimal? @db.Decimal(10, 4) @map("grower_feed_bags_per_1000")
+  growerFeedPricePerBag Decimal? @db.Decimal(10, 2) @map("grower_feed_price_per_bag")
+  pricePerChick Decimal? @db.Decimal(10, 2) @map("price_per_chick")
+  updatedAt DateTime @default(now()) @db.DateTime(6) @map("updated_at")
+  updatedByAdminId BigInt? @db.BigInt @map("updated_by_admin_id")
+  @@map("estimation_base_config")
+}
+
+model EstimationBatchFeedPrice {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  chickFeedPricePerBag Decimal @db.Decimal(10, 2) @map("chick_feed_price_per_bag")
+  estimatedChickFeedPricePerBag Decimal? @db.Decimal(10, 2) @map("estimated_chick_feed_price_per_bag")
+  estimatedFinisherFeedPricePerBag Decimal? @db.Decimal(10, 2) @map("estimated_finisher_feed_price_per_bag")
+  estimatedGrowerFeedPricePerBag Decimal? @db.Decimal(10, 2) @map("estimated_grower_feed_price_per_bag")
+  estimatedPricePerChick Decimal? @db.Decimal(10, 2) @map("estimated_price_per_chick")
+  finisherFeedPricePerBag Decimal @db.Decimal(10, 2) @map("finisher_feed_price_per_bag")
+  growerFeedPricePerBag Decimal @db.Decimal(10, 2) @map("grower_feed_price_per_bag")
+  updatedAt DateTime @default(now()) @db.DateTime(6) @map("updated_at")
+  batchId BigInt @db.BigInt @map("batch_id")
+  pricePerChick Decimal? @db.Decimal(10, 2) @map("price_per_chick")
+  batch Batch @relation("estimation_batch_feed_price_batch_id_fkey", fields: [batchId], references: [id])
+  @@unique([batchId], map: "UK1m5vdlmvqhmka4tww6v9uqqx4")
+  @@map("estimation_batch_feed_price")
+}
+
+model EstimationBatchMedicinePrice {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  estimatedPricePerBottle Decimal? @db.Decimal(10, 2) @map("estimated_price_per_bottle")
+  retailPricePerBottle Decimal @db.Decimal(10, 2) @map("retail_price_per_bottle")
+  updatedAt DateTime @default(now()) @db.DateTime(6) @map("updated_at")
+  batchId BigInt @db.BigInt @map("batch_id")
+  medicineConfigId BigInt @db.BigInt @map("medicine_config_id")
+  batch Batch @relation("estimation_batch_medicine_price_batch_id_fkey", fields: [batchId], references: [id])
+  medicineConfig EstimationMedicineConfig @relation("estimation_batch_medicine_price_medicine_config_id_fkey", fields: [medicineConfigId], references: [id])
+  @@unique([batchId, medicineConfigId], map: "UKal8fbogw9enhok4qbsh9hb2dq")
+  @@index([medicineConfigId], map: "FK2klf72pv71pcv0cmya2osor6f")
+  @@map("estimation_batch_medicine_price")
+}
+
+model EstimationMedicineConfig {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  adminBaselineVolume Decimal? @db.Decimal(10, 4) @map("admin_baseline_volume")
+  medicineName String @db.VarChar(150) @map("medicine_name")
+  pricePerUnit Decimal @db.Decimal(10, 2) @map("price_per_unit")
+  unit String? @db.VarChar(30)
+  updatedAt DateTime @default(now()) @db.DateTime(6) @map("updated_at")
+  volumePerBottle Decimal? @db.Decimal(10, 4) @map("volume_per_bottle")
+  estimationBatchMedicinePrices EstimationBatchMedicinePrice[] @relation("estimation_batch_medicine_price_medicine_config_id_fkey")
+  @@unique([medicineName], map: "UK4cd74o5yw72whtbn8nkejyfl3")
+  @@map("estimation_medicine_config")
+}
+
+model Faq {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  answer String @db.Text
+  createdDate DateTime @default(now()) @db.DateTime(6) @map("created_date")
+  question String @db.VarChar(500)
+  @@map("faqs")
+}
+
+model Farm {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  createdDate DateTime @default(now()) @db.DateTime(6) @map("created_date")
+  farmName String @db.VarChar(150) @map("farm_name")
+  initialChickenCount Int? @map("initial_chicken_count")
+  farmerId BigInt @db.BigInt @map("farmer_id")
+  address String? @db.VarChar(300)
+  district String? @db.VarChar(100)
+  farmCapacity Int? @map("farm_capacity")
+  region String? @db.VarChar(100)
+  township String? @db.VarChar(100)
+  wardVillage String? @db.VarChar(150) @map("ward_village")
+  licenseId BigInt? @db.BigInt @map("license_id")
+  license License? @relation("farms_license_id_fkey", fields: [licenseId], references: [id])
+  farmer User @relation("farms_farmer_id_fkey", fields: [farmerId], references: [id])
+  batches Batch[] @relation("batches_farm_id_fkey")
+  @@index([farmerId], map: "FKtbo2t7502mhreqv7wg0n33f6s")
+  @@index([licenseId], map: "FK9sev38nglgxg9qshxh83qfb8o")
+  @@map("farms")
+}
+
+model FeedbackTicket {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  content String @db.Text
+  createdDate DateTime @default(now()) @db.DateTime(6) @map("created_date")
+  rejectReason String? @db.Text @map("reject_reason")
+  resolvedDate DateTime? @db.DateTime(6) @map("resolved_date")
+  status TicketStatus
+  handledByAdminId BigInt? @db.BigInt @map("handled_by_admin_id")
+  submittedById BigInt @db.BigInt @map("submitted_by_id")
+  handledByAdmin User? @relation("feedback_tickets_handled_by_admin_id_fkey", fields: [handledByAdminId], references: [id])
+  submittedBy User @relation("feedback_tickets_submitted_by_id_fkey", fields: [submittedById], references: [id])
+  @@index([handledByAdminId], map: "FK568oni7fdsdc386vilcxw3dxn")
+  @@index([submittedById], map: "FKd8yw2c6eppf5lf5t3ig6551t4")
+  @@map("feedback_tickets")
+}
+
+model GroupChatMember {
+  groupChatId BigInt @db.BigInt @map("group_chat_id")
+  userId BigInt @db.BigInt @map("user_id")
+  lastReadAt DateTime? @db.DateTime(6) @map("last_read_at")
+  user User @relation("group_chat_members_user_id_fkey", fields: [userId], references: [id])
+  groupChat GroupChat @relation("group_chat_members_group_chat_id_fkey", fields: [groupChatId], references: [id])
+  @@id([groupChatId, userId])
+  @@index([userId], map: "FK5kyum8picuhaumu92gummgyi3")
+  @@map("group_chat_members")
+}
+
+model GroupChatMessage {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  content String @db.Text
+  sentAt DateTime @default(now()) @db.DateTime(6) @map("sent_at")
+  groupChatId BigInt @db.BigInt @map("group_chat_id")
+  senderId BigInt @db.BigInt @map("sender_id")
+  groupChat GroupChat @relation("group_chat_messages_group_chat_id_fkey", fields: [groupChatId], references: [id])
+  sender User @relation("group_chat_messages_sender_id_fkey", fields: [senderId], references: [id])
+  @@index([groupChatId], map: "FKm35khe1jnw552f8x3te9bux0r")
+  @@index([senderId], map: "FKp0a4ndmw8cr32di5flji641a9")
+  @@map("group_chat_messages")
+}
+
+model GroupChat {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  createdDate DateTime @default(now()) @db.DateTime(6) @map("created_date")
+  groupName String @db.VarChar(150) @map("group_name")
+  imageUrl String? @db.VarChar(500) @map("image_url")
+  createdById BigInt @db.BigInt @map("created_by_id")
+  createdBy User @relation("group_chats_created_by_id_fkey", fields: [createdById], references: [id])
+  groupChatMembers GroupChatMember[] @relation("group_chat_members_group_chat_id_fkey")
+  groupChatMessages GroupChatMessage[] @relation("group_chat_messages_group_chat_id_fkey")
+  @@index([createdById], map: "FKsf82ycsiousl9ghbwys7w4yr5")
+  @@map("group_chats")
+}
+
+model InventoryItem {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  createdDate DateTime @default(now()) @db.DateTime(6) @map("created_date")
+  itemName String @db.VarChar(150) @map("item_name")
+  quantityInStock Decimal @db.Decimal(12, 2) @map("quantity_in_stock")
+  unit String @db.VarChar(20)
+  updatedAt DateTime @default(now()) @db.DateTime(6) @map("updated_at")
+  batchId BigInt @db.BigInt @map("batch_id")
+  batch Batch @relation("inventory_items_batch_id_fkey", fields: [batchId], references: [id])
+  @@unique([batchId, itemName], map: "uk_inventory_items_batch_item")
+  @@map("inventory_items")
+}
+
+model KnowledgePostDocument {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  documentUrl String @db.VarChar(500) @map("document_url")
+  knowledgePostId BigInt @db.BigInt @map("knowledge_post_id")
+  knowledgePost KnowledgePost @relation("knowledge_post_documents_knowledge_post_id_fkey", fields: [knowledgePostId], references: [id])
+  @@index([knowledgePostId], map: "FK3gleeharxpha61fk26j1uwoad")
+  @@map("knowledge_post_documents")
+}
+
+model KnowledgePostImage {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  imageUrl String @db.VarChar(500) @map("image_url")
+  knowledgePostId BigInt @db.BigInt @map("knowledge_post_id")
+  knowledgePost KnowledgePost @relation("knowledge_post_images_knowledge_post_id_fkey", fields: [knowledgePostId], references: [id])
+  @@index([knowledgePostId], map: "FKqm6mj6l3diurqodicpp5m2vhg")
+  @@map("knowledge_post_images")
+}
+
+model KnowledgePost {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  contentEn String @db.Text @map("content_en")
+  contentMy String @db.Text @map("content_my")
+  createdDate DateTime @default(now()) @db.DateTime(6) @map("created_date")
+  postType KnowledgePostType @map("post_type")
+  status KnowledgePostStatus
+  titleEn String @db.VarChar(255) @map("title_en")
+  titleMy String @db.VarChar(255) @map("title_my")
+  adminId BigInt @db.BigInt @map("admin_id")
+  categoryId BigInt? @db.BigInt @map("category_id")
+  admin User @relation("knowledge_posts_admin_id_fkey", fields: [adminId], references: [id])
+  category ArticleCategory? @relation("knowledge_posts_category_id_fkey", fields: [categoryId], references: [id])
+  knowledgePostDocuments KnowledgePostDocument[] @relation("knowledge_post_documents_knowledge_post_id_fkey")
+  knowledgePostImages KnowledgePostImage[] @relation("knowledge_post_images_knowledge_post_id_fkey")
+  @@index([adminId], map: "FK5a5euci91as9lmqwjnigiruei")
+  @@index([categoryId], map: "FKsopxrtyun21wijg5vnymkskui")
+  @@map("knowledge_posts")
+}
+
+model LicenseCapacityChangeRequest {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  adminNote String? @db.VarChar(500) @map("admin_note")
+  createdAt DateTime @default(now()) @db.DateTime(6) @map("created_at")
+  currentCapacity Int @map("current_capacity")
+  documentUrl String? @db.VarChar(500) @map("document_url")
+  reason String? @db.VarChar(500)
+  requestedCapacity Int @map("requested_capacity")
+  reviewedAt DateTime? @db.DateTime(6) @map("reviewed_at")
+  status RequestStatus
+  farmerId BigInt @db.BigInt @map("farmer_id")
+  licenseId BigInt @db.BigInt @map("license_id")
+  reviewedBy BigInt? @db.BigInt @map("reviewed_by")
+  license License @relation("license_capacity_change_requests_license_id_fkey", fields: [licenseId], references: [id])
+  reviewedByRef User? @relation("license_capacity_change_requests_reviewed_by_fkey", fields: [reviewedBy], references: [id])
+  farmer User @relation("license_capacity_change_requests_farmer_id_fkey", fields: [farmerId], references: [id])
+  @@index([farmerId], map: "FKtiryjh3fxw74f1jgdsyvri60t")
+  @@index([licenseId], map: "FK4yoe5xxade0l6knshhlq5xx3t")
+  @@index([reviewedBy], map: "FK6d0bffhtksrbeuq1s01osejqy")
+  @@map("license_capacity_change_requests")
+}
+
+model LicenseHistory {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  action License_historyAction
+  capacity Int
+  documentUrl String? @db.VarChar(500) @map("document_url")
+  expiryDate DateTime @db.Date @map("expiry_date")
+  issueDate DateTime @db.Date @map("issue_date")
+  note String? @db.VarChar(500)
+  performedAt DateTime @db.DateTime(6) @map("performed_at")
+  status License_historyStatus
+  versionNo Int @map("version_no")
+  licenseId BigInt @db.BigInt @map("license_id")
+  performedBy BigInt? @db.BigInt @map("performed_by")
+  license License @relation("license_history_license_id_fkey", fields: [licenseId], references: [id])
+  performedByRef User? @relation("license_history_performed_by_fkey", fields: [performedBy], references: [id])
+  @@unique([licenseId, versionNo], map: "uk_license_history_version")
+  @@index([performedBy], map: "FKg3wsveyw3j62ibneoj3ceiemy")
+  @@map("license_history")
+}
+
+model LicenseRenewalRequest {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  adminNote String? @db.VarChar(500) @map("admin_note")
+  createdAt DateTime @default(now()) @db.DateTime(6) @map("created_at")
+  documentUrl String? @db.VarChar(500) @map("document_url")
+  farmerNote String? @db.VarChar(500) @map("farmer_note")
+  requestedExpiry DateTime @db.Date @map("requested_expiry")
+  reviewedAt DateTime? @db.DateTime(6) @map("reviewed_at")
+  status RequestStatus
+  farmerId BigInt @db.BigInt @map("farmer_id")
+  licenseId BigInt @db.BigInt @map("license_id")
+  reviewedBy BigInt? @db.BigInt @map("reviewed_by")
+  farmer User @relation("license_renewal_requests_farmer_id_fkey", fields: [farmerId], references: [id])
+  reviewedByRef User? @relation("license_renewal_requests_reviewed_by_fkey", fields: [reviewedBy], references: [id])
+  license License @relation("license_renewal_requests_license_id_fkey", fields: [licenseId], references: [id])
+  @@index([farmerId], map: "FKimtvmphadvyhq28trvrep5ddx")
+  @@index([licenseId], map: "FKoourl6utsgal66t13oiwh6y75")
+  @@index([reviewedBy], map: "FKmr79qc15n0qwf1qvarrt9dxcw")
+  @@map("license_renewal_requests")
+}
+
+model License {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  capacity Int
+  createdAt DateTime @default(now()) @db.DateTime(6) @map("created_at")
+  documentUrl String? @db.VarChar(500) @map("document_url")
+  expiryDate DateTime @db.Date @map("expiry_date")
+  issueDate DateTime @db.Date @map("issue_date")
+  licenseNo String @db.VarChar(80) @map("license_no")
+  region String @db.VarChar(100)
+  rejectionReason String? @db.VarChar(500) @map("rejection_reason")
+  status LicenseStatus
+  updatedAt DateTime @default(now()) @db.DateTime(6) @map("updated_at")
+  verifiedAt DateTime? @db.DateTime(6) @map("verified_at")
+  versionNo Int @map("version_no")
+  farmerId BigInt @db.BigInt @map("farmer_id")
+  verifiedBy BigInt? @db.BigInt @map("verified_by")
+  address String? @db.VarChar(255)
+  farmer User @relation("licenses_farmer_id_fkey", fields: [farmerId], references: [id])
+  verifiedByRef User? @relation("licenses_verified_by_fkey", fields: [verifiedBy], references: [id])
+  batches Batch[] @relation("batches_license_id_fkey")
+  farms Farm[] @relation("farms_license_id_fkey")
+  licenseCapacityChangeRequests LicenseCapacityChangeRequest[] @relation("license_capacity_change_requests_license_id_fkey")
+  licenseHistories LicenseHistory[] @relation("license_history_license_id_fkey")
+  licenseRenewalRequests LicenseRenewalRequest[] @relation("license_renewal_requests_license_id_fkey")
+  @@unique([licenseNo], map: "UKqqu70fnnibgeeouww7hbu8cjc")
+  @@index([farmerId], map: "FK97m0x2k51vrh6x3kd4iohr5i1")
+  @@index([verifiedBy], map: "FKj65310gqpv5rqqeiogvf8da65")
+  @@map("licenses")
+}
+
+model MarketplaceOrderPaymentSlip {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  marketplaceOrderId BigInt @db.BigInt @map("marketplace_order_id")
+  sequenceNo Int @map("sequence_no")
+  transferAmount Decimal @db.Decimal(14, 2) @map("transfer_amount")
+  transactionReference String @db.VarChar(100) @map("transaction_reference")
+  slipImageUrl String @db.VarChar(500) @map("slip_image_url")
+  marketplaceOrder MarketplaceOrder @relation("marketplace_order_payment_slips_marketplace_order_id_fkey", fields: [marketplaceOrderId], references: [id])
+  @@unique([transactionReference], map: "uk_mops_transaction_reference")
+  @@index([marketplaceOrderId], map: "idx_mops_order")
+  @@map("marketplace_order_payment_slips")
+}
+
+model MarketplaceOrder {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  averageWeight Decimal? @db.Decimal(10, 2) @map("average_weight")
+  buyerLocation String? @db.VarChar(255) @map("buyer_location")
+  buyerName String @db.VarChar(150) @map("buyer_name")
+  buyerPhone String @db.VarChar(30) @map("buyer_phone")
+  orderedAt DateTime @default(now()) @db.DateTime(6) @map("ordered_at")
+  paymentAccountNumber String? @db.VarChar(50) @map("payment_account_number")
+  paymentMethodName String? @db.VarChar(50) @map("payment_method_name")
+  paymentScreenshotUrl String? @db.VarChar(500) @map("payment_screenshot_url")
+  priceUnit PriceUnit @map("price_unit")
+  quantity Int
+  rejectionReason String? @db.VarChar(500) @map("rejection_reason")
+  respondedAt DateTime? @db.DateTime(6) @map("responded_at")
+  responseSeenByBuyer Boolean @default(false) @db.Bit(1) @map("response_seen_by_buyer")
+  seenBySeller Boolean @default(false) @db.Bit(1) @map("seen_by_seller")
+  status OrderStatus
+  totalAmount Decimal @db.Decimal(14, 2) @map("total_amount")
+  transactionLast6 String? @db.VarChar(6) @map("transaction_last6")
+  unitPrice Decimal @db.Decimal(12, 2) @map("unit_price")
+  weightUnit WeightUnit? @map("weight_unit")
+  buyRequestOfferId BigInt? @db.BigInt @map("buy_request_offer_id")
+  buyerId BigInt @db.BigInt @map("buyer_id")
+  salesPostId BigInt? @db.BigInt @map("sales_post_id")
+  sellerId BigInt @db.BigInt @map("seller_id")
+  buyer User @relation("marketplace_orders_buyer_id_fkey", fields: [buyerId], references: [id])
+  buyRequestOffer BuyRequestOffer? @relation("marketplace_orders_buy_request_offer_id_fkey", fields: [buyRequestOfferId], references: [id])
+  seller User @relation("marketplace_orders_seller_id_fkey", fields: [sellerId], references: [id])
+  salesPost SalesPost? @relation("marketplace_orders_sales_post_id_fkey", fields: [salesPostId], references: [id])
+  marketplaceOrderPaymentSlips MarketplaceOrderPaymentSlip[] @relation("marketplace_order_payment_slips_marketplace_order_id_fkey")
+  @@index([sellerId, status], map: "idx_mo_seller_status")
+  @@index([buyerId], map: "idx_mo_buyer")
+  @@index([salesPostId], map: "idx_mo_post")
+  @@index([buyRequestOfferId], map: "idx_mo_offer")
+  @@map("marketplace_orders")
+}
+
+model MedicationTaskLog {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  calculatedDose Decimal @db.Decimal(12, 2) @map("calculated_dose")
+  completedAt DateTime? @db.DateTime(6) @map("completed_at")
+  createdAt DateTime @default(now()) @db.DateTime(6) @map("created_at")
+  dailyLogMissingToday Boolean? @db.Bit(1) @map("daily_log_missing_today")
+  dueNotifiedAt DateTime? @db.DateTime(6) @map("due_notified_at")
+  eveningNotifiedAt DateTime? @db.DateTime(6) @map("evening_notified_at")
+  instructionNote String? @db.Text @map("instruction_note")
+  liveBirdCountAtTrigger Int @map("live_bird_count_at_trigger")
+  medicineName String @db.VarChar(150) @map("medicine_name")
+  snoozeCount Int @map("snooze_count")
+  snoozedUntil DateTime? @db.DateTime(6) @map("snoozed_until")
+  status MedicationTaskStatus
+  taskDate DateTime @db.Date @map("task_date")
+  unit String? @db.VarChar(30)
+  waterVolumeAtTrigger Decimal? @db.Decimal(12, 2) @map("water_volume_at_trigger")
+  batchId BigInt @db.BigInt @map("batch_id")
+  batchAlarmId BigInt @db.BigInt @map("batch_alarm_id")
+  dailyLogId BigInt? @db.BigInt @map("daily_log_id")
+  batch Batch @relation("medication_task_logs_batch_id_fkey", fields: [batchId], references: [id])
+  dailyLog DailyLog? @relation("medication_task_logs_daily_log_id_fkey", fields: [dailyLogId], references: [id])
+  batchAlarm BatchAlarm @relation("medication_task_logs_batch_alarm_id_fkey", fields: [batchAlarmId], references: [id])
+  @@unique([batchAlarmId, taskDate], map: "uk_medication_task_alarm_date")
+  @@index([batchId], map: "FKbhiwipdk93e8oglkbigfljcbe")
+  @@index([dailyLogId], map: "FKinywbl6ov18ecpjy4qqb2kupj")
+  @@map("medication_task_logs")
+}
+
+model MedicineScheduleAck {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  ackDate DateTime @db.Date @map("ack_date")
+  completedAt DateTime? @db.DateTime(6) @map("completed_at")
+  isDone Boolean @default(false) @db.Bit(1) @map("is_done")
+  batchId BigInt @db.BigInt @map("batch_id")
+  batch Batch @relation("medicine_schedule_acks_batch_id_fkey", fields: [batchId], references: [id])
+  @@unique([batchId, ackDate], map: "uk_medicine_acks_batch_date")
+  @@unique([batchId, ackDate], map: "uk_medicine_schedule_ack_batch_date")
+  @@map("medicine_schedule_acks")
+}
+
+model NotificationSetting {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  enabledForPaidFarmers Boolean @default(false) @db.Bit(1) @map("enabled_for_paid_farmers")
+  notificationType Notification_settingsNotificationType @map("notification_type")
+  updatedAt DateTime @default(now()) @db.DateTime(6) @map("updated_at")
+  @@unique([notificationType], map: "UK7afofgerxy2s9qcjf2d6cab1j")
+  @@map("notification_settings")
+}
+
+model Notification {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  createdAt DateTime @default(now()) @db.DateTime(6) @map("created_at")
+  isRead Boolean @default(false) @db.Bit(1) @map("is_read")
+  messageEn String @db.Text @map("message_en")
+  messageMy String @db.Text @map("message_my")
+  relatedEntityId BigInt? @db.BigInt @map("related_entity_id")
+  relatedEntityType String? @db.VarChar(40) @map("related_entity_type")
+  titleEn String @db.VarChar(255) @map("title_en")
+  titleMy String @db.VarChar(255) @map("title_my")
+  type NotificationType
+  recipientId BigInt @db.BigInt @map("recipient_id")
+  recipient User @relation("notifications_recipient_id_fkey", fields: [recipientId], references: [id])
+  @@index([recipientId], map: "FKqqnsjxlwleyjbxlmm213jaj3f")
+  @@map("notifications")
+}
+
+model OfflineSale {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  averageWeight Decimal? @db.Decimal(10, 2) @map("average_weight")
+  buyerName String? @db.VarChar(150) @map("buyer_name")
+  buyerPhone String? @db.VarChar(30) @map("buyer_phone")
+  createdAt DateTime @default(now()) @db.DateTime(6) @map("created_at")
+  note String? @db.VarChar(255)
+  priceUnit Offline_salesPriceUnit @map("price_unit")
+  quantity Int
+  saleDate DateTime @db.Date @map("sale_date")
+  totalAmount Decimal @db.Decimal(14, 2) @map("total_amount")
+  unitPrice Decimal @db.Decimal(12, 2) @map("unit_price")
+  weightUnit Offline_salesWeightUnit? @map("weight_unit")
+  batchId BigInt @db.BigInt @map("batch_id")
+  batch Batch @relation("offline_sales_batch_id_fkey", fields: [batchId], references: [id])
+  @@index([batchId], map: "idx_offline_sales_batch")
+  @@map("offline_sales")
+}
+
+model PaymentChannel {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  createdAt DateTime @default(now()) @db.DateTime(6) @map("created_at")
+  displayOrder Int @map("display_order")
+  isActive Boolean @default(false) @db.Bit(1) @map("is_active")
+  methodName String @db.VarChar(50) @map("method_name")
+  phoneNumber String @db.VarChar(30) @map("phone_number")
+  updatedAt DateTime @default(now()) @db.DateTime(6) @map("updated_at")
+  @@unique([methodName], map: "UK9iwsth7ku7hoiss3fg412ixgq")
+  @@map("payment_channels")
+}
+
+model PaymentTransaction {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  amount Decimal? @db.Decimal(12, 2)
+  paymentMethod String? @db.VarChar(50) @map("payment_method")
+  paymentPhoneNumber String? @db.VarChar(30) @map("payment_phone_number")
+  paymentType PaymentType @map("payment_type")
+  postingExtensionDurationMonths Int? @map("posting_extension_duration_months")
+  rejectionReason String? @db.VarChar(500) @map("rejection_reason")
+  reviewedAt DateTime? @db.DateTime(6) @map("reviewed_at")
+  screenshotUrl String @db.VarChar(500) @map("screenshot_url")
+  status PaymentStatus
+  transactionTimestamp DateTime @db.DateTime(6) @map("transaction_timestamp")
+  batchId BigInt? @db.BigInt @map("batch_id")
+  reviewedByAdminId BigInt? @db.BigInt @map("reviewed_by_admin_id")
+  userId BigInt @db.BigInt @map("user_id")
+  transactionLast6 String? @db.VarChar(6) @map("transaction_last6")
+  reviewedByAdmin User? @relation("payment_transactions_reviewed_by_admin_id_fkey", fields: [reviewedByAdminId], references: [id])
+  batch Batch? @relation("payment_transactions_batch_id_fkey", fields: [batchId], references: [id])
+  user User @relation("payment_transactions_user_id_fkey", fields: [userId], references: [id])
+  @@index([batchId], map: "FKjhhcyua21723u80kgsak4wqyf")
+  @@index([reviewedByAdminId], map: "FK49872opmc19o8owiu23w9hac7")
+  @@index([userId], map: "FKo4904wf3pxl3mbx5ntf52h70w")
+  @@map("payment_transactions")
+}
+
+model PostFeePackage {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  createdAt DateTime @default(now()) @db.DateTime(6) @map("created_at")
+  displayOrder Int @map("display_order")
+  durationMonths Int @map("duration_months")
+  feeAmount Decimal @db.Decimal(12, 2) @map("fee_amount")
+  isActive Boolean @default(false) @db.Bit(1) @map("is_active")
+  packageName String @db.VarChar(100) @map("package_name")
+  updatedAt DateTime @default(now()) @db.DateTime(6) @map("updated_at")
+  @@map("post_fee_packages")
+}
+
+model PremiumFeeTier {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  createdAt DateTime @default(now()) @db.DateTime(6) @map("created_at")
+  feeAmount Decimal @db.Decimal(12, 2) @map("fee_amount")
+  maxChickenCount Int @map("max_chicken_count")
+  minChickenCount Int @map("min_chicken_count")
+  updatedAt DateTime @default(now()) @db.DateTime(6) @map("updated_at")
+  @@map("premium_fee_tiers")
+}
+
+model PushSubscription {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  auth String @db.VarChar(255)
+  createdAt DateTime @default(now()) @db.DateTime(6) @map("created_at")
+  deviceLabel String? @db.VarChar(100) @map("device_label")
+  endpoint String @db.Text
+  p256dh String @db.VarChar(255)
+  userId BigInt @db.BigInt @map("user_id")
+  user User @relation("push_subscriptions_user_id_fkey", fields: [userId], references: [id])
+  @@index([userId], map: "FK1v577hpc7v9mdrm2uyk6kqgnl")
+  @@map("push_subscriptions")
+}
+
+model SalesPost {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  averageWeight Decimal? @db.Decimal(10, 2) @map("average_weight")
+  contactPhone String? @db.VarChar(30) @map("contact_phone")
+  createdDate DateTime @default(now()) @db.DateTime(6) @map("created_date")
+  description String? @db.Text
+  farmAddress String? @db.VarChar(500) @map("farm_address")
+  location String? @db.VarChar(255)
+  photoUrl String? @db.VarChar(500) @map("photo_url")
+  price Decimal? @db.Decimal(12, 2)
+  priceUnit PriceUnit? @map("price_unit")
+  quantity Int?
+  rejectionReason String? @db.VarChar(500) @map("rejection_reason")
+  reviewedAt DateTime? @db.DateTime(6) @map("reviewed_at")
+  status PostStatus
+  title String @db.VarChar(200)
+  weightUnit WeightUnit? @map("weight_unit")
+  batchId BigInt? @db.BigInt @map("batch_id")
+  creatorId BigInt @db.BigInt @map("creator_id")
+  reviewedByAdminId BigInt? @db.BigInt @map("reviewed_by_admin_id")
+  reviewedByAdmin User? @relation("sales_posts_reviewed_by_admin_id_fkey", fields: [reviewedByAdminId], references: [id])
+  creator User @relation("sales_posts_creator_id_fkey", fields: [creatorId], references: [id])
+  batch Batch? @relation("sales_posts_batch_id_fkey", fields: [batchId], references: [id])
+  marketplaceOrders MarketplaceOrder[] @relation("marketplace_orders_sales_post_id_fkey")
+  @@index([batchId], map: "FKghirodm9cmjt8gxv5vdlkf0wj")
+  @@index([creatorId], map: "FKfmxk1c5cbhvcg53sn7ihqgf4g")
+  @@index([reviewedByAdminId], map: "FK98bg9kljhkho7nc976k1hg4fv")
+  @@map("sales_posts")
+}
+
+model SystemConfiguration {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  configKey String @db.VarChar(100) @map("config_key")
+  configValue String @db.VarChar(255) @map("config_value")
+  description String? @db.VarChar(500)
+  updatedAt DateTime @default(now()) @db.DateTime(6) @map("updated_at")
+  @@unique([configKey], map: "UK867jsfttn43kaegq3c6c24b7r")
+  @@map("system_configurations")
+}
+
+model SystemLog {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  action System_logsAction
+  createdAt DateTime @default(now()) @db.DateTime(6) @map("created_at")
+  description String @db.Text
+  targetId BigInt? @db.BigInt @map("target_id")
+  targetType String @db.VarChar(40) @map("target_type")
+  targetUserFullName String? @db.VarChar(150) @map("target_user_full_name")
+  targetUserId BigInt? @db.BigInt @map("target_user_id")
+  targetUserProfileImageUrl String? @db.VarChar(500) @map("target_user_profile_image_url")
+  adminId BigInt @db.BigInt @map("admin_id")
+  admin User @relation("system_logs_admin_id_fkey", fields: [adminId], references: [id])
+  @@index([adminId], map: "FKcloq5cbo85px1tcwltdrt1lk9")
+  @@map("system_logs")
+}
+
+model UserPaymentMethod {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  accountName String? @db.VarChar(100) @map("account_name")
+  accountNumber String @db.VarChar(50) @map("account_number")
+  createdAt DateTime @default(now()) @db.DateTime(6) @map("created_at")
+  displayOrder Int @map("display_order")
+  methodName String @db.VarChar(50) @map("method_name")
+  userId BigInt @db.BigInt @map("user_id")
+  user User @relation("user_payment_methods_user_id_fkey", fields: [userId], references: [id])
+  @@index([userId], map: "FK6fji64w765usy5so1w2oxcqet")
+  @@map("user_payment_methods")
+}
+
+model UserWarning {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  createdAt DateTime @default(now()) @db.DateTime(6) @map("created_at")
+  reason String @db.Text
+  adminId BigInt @db.BigInt @map("admin_id")
+  recipientId BigInt @db.BigInt @map("recipient_id")
+  admin User @relation("user_warnings_admin_id_fkey", fields: [adminId], references: [id])
+  recipient User @relation("user_warnings_recipient_id_fkey", fields: [recipientId], references: [id])
+  appeals Appeal[] @relation("appeals_warning_id_fkey")
+  @@index([adminId], map: "FK7r3dmhe39v8t68xxil5ck0rru")
+  @@index([recipientId], map: "FKknsb3avp470i8gbun0max6i8q")
+  @@map("user_warnings")
+}
+
+model User {
+  id BigInt @id @default(autoincrement()) @db.BigInt
+  accountType AccountType @map("account_type")
+  createdDate DateTime @default(now()) @db.DateTime(6) @map("created_date")
+  email String @unique @db.VarChar(150)
+  fullName String @db.VarChar(150) @map("full_name")
+  isBanned Boolean @default(false) @db.Bit(1) @map("is_banned")
+  isFlaggedForReview Boolean @default(false) @db.Bit(1) @map("is_flagged_for_review")
+  location String? @db.VarChar(255)
+  marketplacePostingApproved Boolean @default(false) @db.Bit(1) @map("marketplace_posting_approved")
+  password String @db.VarChar(255)
+  phoneNumber String @db.VarChar(20) @map("phone_number")
+  postingExtensionExpiry DateTime? @db.DateTime(6) @map("posting_extension_expiry")
+  preferredLanguage String @db.VarChar(10) @map("preferred_language")
+  profileImageUrl String? @db.VarChar(500) @map("profile_image_url")
+  role UserRole
+  username String @unique @db.VarChar(50)
+  accountUpgradeRequests AccountUpgradeRequest[] @relation("account_upgrade_requests_reviewed_by_admin_id_fkey")
+  accountUpgradeRequestsByRequestedBy AccountUpgradeRequest[] @relation("account_upgrade_requests_requested_by_id_fkey")
+  appeals Appeal[] @relation("appeals_resolved_by_fkey")
+  batches Batch[] @relation("batches_farmer_id_fkey")
+  buyRequestOffers BuyRequestOffer[] @relation("buy_request_offers_farmer_id_fkey")
+  buyRequests BuyRequest[] @relation("buy_requests_reviewed_by_admin_id_fkey")
+  buyRequestsByCreator BuyRequest[] @relation("buy_requests_creator_id_fkey")
+  chatMessages ChatMessage[] @relation("chat_messages_receiver_id_fkey")
+  chatMessagesBySender ChatMessage[] @relation("chat_messages_sender_id_fkey")
+  farms Farm[] @relation("farms_farmer_id_fkey")
+  feedbackTickets FeedbackTicket[] @relation("feedback_tickets_handled_by_admin_id_fkey")
+  feedbackTicketsBySubmittedBy FeedbackTicket[] @relation("feedback_tickets_submitted_by_id_fkey")
+  groupChatMembers GroupChatMember[] @relation("group_chat_members_user_id_fkey")
+  groupChatMessages GroupChatMessage[] @relation("group_chat_messages_sender_id_fkey")
+  groupChats GroupChat[] @relation("group_chats_created_by_id_fkey")
+  knowledgePosts KnowledgePost[] @relation("knowledge_posts_admin_id_fkey")
+  licenseCapacityChangeRequests LicenseCapacityChangeRequest[] @relation("license_capacity_change_requests_reviewed_by_fkey")
+  licenseCapacityChangeRequestsByFarmer LicenseCapacityChangeRequest[] @relation("license_capacity_change_requests_farmer_id_fkey")
+  licenseHistories LicenseHistory[] @relation("license_history_performed_by_fkey")
+  licenseRenewalRequests LicenseRenewalRequest[] @relation("license_renewal_requests_farmer_id_fkey")
+  licenseRenewalRequestsByReviewedBy LicenseRenewalRequest[] @relation("license_renewal_requests_reviewed_by_fkey")
+  licenses License[] @relation("licenses_farmer_id_fkey")
+  licensesByVerifiedBy License[] @relation("licenses_verified_by_fkey")
+  marketplaceOrders MarketplaceOrder[] @relation("marketplace_orders_buyer_id_fkey")
+  marketplaceOrdersBySeller MarketplaceOrder[] @relation("marketplace_orders_seller_id_fkey")
+  notifications Notification[] @relation("notifications_recipient_id_fkey")
+  paymentTransactions PaymentTransaction[] @relation("payment_transactions_reviewed_by_admin_id_fkey")
+  paymentTransactionsByUser PaymentTransaction[] @relation("payment_transactions_user_id_fkey")
+  pushSubscriptions PushSubscription[] @relation("push_subscriptions_user_id_fkey")
+  salesPosts SalesPost[] @relation("sales_posts_reviewed_by_admin_id_fkey")
+  salesPostsByCreator SalesPost[] @relation("sales_posts_creator_id_fkey")
+  systemLogs SystemLog[] @relation("system_logs_admin_id_fkey")
+  userPaymentMethods UserPaymentMethod[] @relation("user_payment_methods_user_id_fkey")
+  userWarnings UserWarning[] @relation("user_warnings_admin_id_fkey")
+  userWarningsByRecipient UserWarning[] @relation("user_warnings_recipient_id_fkey")
+  @@unique([email], map: "UK6dotkott2kjsp8vw4d0m25fb7")
+  @@unique([username], map: "UKr43af9ap4edm43mmtq01oddj6")
+  @@map("users")
 }

@@ -1,13 +1,15 @@
-﻿{
+{
   "name": "broiler-farming-nextjs",
   "version": "1.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev -p 8083",
-    "build": "next build",
+    "build": "prisma generate && next build",
     "start": "next start -p 8083",
-    "lint": "next lint",
+    "worker": "tsx scripts/worker.ts",
+    "realtime": "tsx scripts/realtime.ts",
     "db:generate": "prisma generate",
+    "db:validate": "prisma validate",
     "db:push": "prisma db push"
   },
   "dependencies": {
@@ -28,6 +30,7 @@
     "@types/react-dom": "^19.1.5",
     "prisma": "^6.8.0",
     "tailwindcss": "^4.1.7",
+    "tsx": "^4.19.0",
     "typescript": "^5.8.3"
   }
 }

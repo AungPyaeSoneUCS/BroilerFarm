@@ -1,40 +1,104 @@
-﻿import bcrypt from "bcryptjs";
+import bcrypt from "bcryptjs";
 import { prisma } from "@/server/db/prisma";
-import { signAuthToken, cookieNameFor } from "@/server/auth/jwt";
+import {
+  cookieNameFor,
+  getExpirationSeconds,
+  signAuthToken,
+  type AccountType,
+  type UserRole,
+} from "@/server/auth/jwt";
+import {
+  AccountBannedException,
+  DuplicateResourceException,
+  InvalidCredentialsException,
+} from "@/lib/http/errors";
+import type { LoginInput, RegisterInput } from "@/lib/env";
 
-type RegisterInput = { fullName: string; username: string; phoneNumber: string; email: string; password: string; location?: string | null; accountType: "GUEST" | "FARMER" };
-type LoginInput = { usernameOrEmail: string; password: string };
+// Exact AuthResponse shape from dto/auth/AuthResponse.java.
+export type AuthResponse = {
+  accessToken: string;
+  tokenType: "Bearer";
+  expiresInSeconds: number;
+  userId: number;
+  username: string;
+  role: UserRole;
+  accountType: AccountType;
+};
 
-function toNum(v: bigint) { return Number(v); }
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[A-Za-z]{2,}$/;
 
-export async function registerUser(input: RegisterInput) {
-  const existing = await prisma.user.findFirst({ where: { OR: [{ username: input.username }, { email: input.email }] } });
-  if (existing) throw Object.assign(new Error("Username or email is already registered."), { status: 409 });
-  const password = await bcrypt.hash(input.password, 10);
-  const user = await prisma.user.create({ data: { ...input, password, role: "FREE" } });
-  return issue(user);
+function normalizeEmail(raw: string) {
+  return raw.trim().toLowerCase();
 }
 
-export async function loginUser(input: LoginInput) {
-  const user = await prisma.user.findFirst({ where: { OR: [{ username: input.usernameOrEmail }, { email: input.usernameOrEmail }] } });
-  if (!user) throw Object.assign(new Error("Invalid username/email or password."), { status: 401 });
-  if (user.isBanned) throw Object.assign(new Error("This account has been banned."), { status: 403 });
-  const ok = await bcrypt.compare(input.password, user.password);
-  if (!ok) throw Object.assign(new Error("Invalid username/email or password."), { status: 401 });
-  return issue(user);
-}
-
-async function issue(user: { id: bigint; username: string; role: "FREE" | "PAID" | "ADMIN"; accountType: "GUEST" | "FARMER" }) {
-  const claims = { sub: user.username, userId: String(user.id), role: user.role, accountType: user.accountType, username: user.username };
-  const token = await signAuthToken(claims);
+async function issue(user: {
+  id: bigint;
+  username: string;
+  role: UserRole;
+  accountType: AccountType;
+}): Promise<AuthResponse> {
+  const accessToken = await signAuthToken({
+    sub: user.username,
+    userId: String(user.id),
+    role: user.role,
+    accountType: user.accountType,
+  });
   return {
+    accessToken,
     tokenType: "Bearer",
-    accessToken: token,
-    expiresInSeconds: 604800,
-    userId: toNum(user.id),
+    expiresInSeconds: getExpirationSeconds(),
+    userId: Number(user.id),
     username: user.username,
     role: user.role,
     accountType: user.accountType,
-    cookieName: cookieNameFor(user.role, user.accountType),
   };
+}
+
+export function authCookieNameFor(response: AuthResponse) {
+  return cookieNameFor(response.role, response.accountType);
+}
+
+export async function registerUser(input: RegisterInput): Promise<AuthResponse> {
+  const fullName = input.fullName.trim();
+  const username = input.username.trim();
+  const email = normalizeEmail(input.email);
+
+  if (!EMAIL_PATTERN.test(email)) throw new InvalidCredentialsException("Please enter a valid email address.");
+
+  if (await prisma.user.findUnique({ where: { username }, select: { id: true } })) {
+    throw new DuplicateResourceException(`Username '${username}' is already taken.`);
+  }
+  // MySQL users.email unique index is case-sensitive; check case-insensitively like AuthServiceImpl.
+  const existingEmail = await prisma.user.findFirst({
+    where: { email: { equals: email } },
+    select: { id: true },
+  });
+  if (existingEmail) throw new DuplicateResourceException(`Email '${email}' is already registered.`);
+
+  const user = await prisma.user.create({
+    data: {
+      fullName,
+      username,
+      phoneNumber: input.phoneNumber, // already normalized by phoneSchema
+      email,
+      password: await bcrypt.hash(input.password, 10),
+      location: input.location ?? null,
+      preferredLanguage: input.preferredLanguage?.trim() || "en",
+      accountType: input.accountType,
+      role: "FREE",
+    },
+  });
+  return issue(user);
+}
+
+export async function loginUser(input: LoginInput): Promise<AuthResponse> {
+  const lookup = input.usernameOrEmail.trim();
+  const user = await prisma.user.findFirst({
+    where: { OR: [{ username: lookup }, { email: lookup.toLowerCase() }] },
+  });
+  if (!user) throw new InvalidCredentialsException("Invalid username/email or password.");
+  if (user.isBanned) throw new AccountBannedException("This account has been banned.");
+  const matches = await bcrypt.compare(input.password, user.password);
+  if (!matches) throw new InvalidCredentialsException("Invalid username/email or password.");
+  return issue(user);
 }

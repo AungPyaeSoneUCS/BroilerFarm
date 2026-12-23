@@ -1,9 +1,20 @@
-﻿import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
+import { ALL_COOKIE_NAMES, cookieNameForArea } from "@/server/auth/jwt";
 
+// Mirrors AuthController.logout: ?area=admin|farmer|guest clears one cookie,
+// otherwise clears all three.
 export async function POST(req: NextRequest) {
-  const area = req.nextUrl.searchParams.get("area");
-  const names = area === "admin" ? ["admin_auth_token"] : area === "farmer" ? ["farmer_auth_token"] : area === "guest" ? ["guest_auth_token"] : ["admin_auth_token","farmer_auth_token","guest_auth_token"];
+  const targeted = cookieNameForArea(req.nextUrl.searchParams.get("area"));
+  const names = targeted ? [targeted] : ALL_COOKIE_NAMES;
   const res = new NextResponse(null, { status: 204 });
-  for (const name of names) res.cookies.set(name, "", { httpOnly: true, sameSite: "lax", path: "/", maxAge: 0 });
+  for (const name of names) {
+    res.cookies.set(name, "", {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: req.nextUrl.protocol === "https:",
+      path: "/",
+      maxAge: 0,
+    });
+  }
   return res;
 }

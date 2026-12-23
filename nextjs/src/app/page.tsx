@@ -1,4 +1,4 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { Leaf, BarChart3, ShieldCheck, ShoppingBasket, Smartphone, ArrowRight } from "lucide-react";
 
 const features = [

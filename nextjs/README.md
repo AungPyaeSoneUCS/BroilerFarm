@@ -1,25 +1,25 @@
-﻿# Broiler Farming System v1.1 (Next.js)
+# Broiler Farming System v1.1 (Next.js)
 
-This folder contains the **v1.1 Next.js remake** of the Broiler Farming System (Java Spring Boot v1.0 is kept as backup in the repository root).
+Modern responsive remake of the Java Spring Boot system. **Long-lived Node deployment** (web + worker + realtime) chosen for full parity with cron/watchdog, STOMP chat, and local file uploads.
 
 ## Stack
-- Next.js 15 (App Router) + React 19
-- TypeScript (strict)
-- Tailwind CSS v4 (responsive/mobile-first)
-- Prisma ORM + MySQL
-- Auth: JWT (`jose`) + bcrypt + role-specific HTTP-only cookies
-- Validation: Zod
+- Next.js 15 (App Router) + React 19 + TypeScript (strict)
+- Tailwind CSS v4 (mobile-first responsive)
+- Prisma ORM + MySQL 8.0.46 (`boiler_db`, `utf8mb4`, exact 50-table schema from `boiler_db_full.sql`)
+- Auth: JWT (`jose` HS256) + `bcryptjs` + role-specific HTTP-only cookies
+- Validation: Zod + Myanmar numeral preprocessors
 
-## Included in this v1.1 foundation
-- Responsive landing page
-- Register/Login/Logout (`/api/v1/auth/*`)
-- Role-aware dashboard shells: farmer / guest / admin
-- Middleware route protection
-- Prisma schema mapping for core tables (`users`, `farms`, `batches`) compatible with existing MySQL naming
+## Implemented in v1.1
+- **Full database schema:** `prisma/schema.prisma` mapped to all **50 tables / 27 enums / 69 FKs** in `boiler_db_full.sql`, preserving `bit(1)` booleans, `decimal(p,s)`, `datetime(6)`, `date`, indexes and composite keys. Validated with `npx prisma validate`.
+- **Auth parity:** `POST /api/v1/auth/register`, `/login`, `/logout`; exact `AuthResponse` JSON shape; `Bearer` for `/api/*`, path-bound per-area cookies for pages, DB re-resolve on every request.
+- **Core utilities:** `myanmar-numerals.ts`, `phone.ts`, `password.ts` (exact Burmese rule/message parity with Java), `server/moderation/profanity.ts` + loaded word lists, `lib/http/errors.ts` (`ApiError {timestamp,status,error,message}`).
+- **Security:** `src/middleware.ts` page-area guards + `src/server/auth/session.ts` and `guards.ts`.
+- **Responsive UI:** landing, login, register, farmer/guest/admin dashboard shells.
+- **Non-serverless design:** `scripts/worker.ts` (cron/watchdog/startup catch-up), `scripts/realtime.ts` (Socket.IO chat), secured `POST /api/internal/cron/[job]`, `Dockerfile`.
 
 ## Prerequisites
 - Node.js 20+
-- MySQL 8+ (`boiler_db`)
+- MySQL 8.0.46 (`boiler_db`)
 
 ## Setup
 ```powershell
@@ -28,38 +28,35 @@ npm install
 Copy-Item .env.example .env
 ```
 
-Edit `.env`:
-```env
-DATABASE_URL="mysql://root:root@localhost:3305/boiler_db"
-JWT_SECRET="replace-with-a-strong-secret-at-least-32-bytes"
-JWT_EXPIRES_IN="7d"
-APP_URL="http://localhost:8083"
-```
+Edit `.env` (DATABASE_URL, JWT_SECRET, OPAQUE_ID_SECRET, CRON_SECRET).
 
 ## Prisma
 ```powershell
+npx prisma validate
 npx prisma generate
 ```
 
-> Use existing `boiler_db` data where possible. For a fresh dev DB you can use `npx prisma db push`; for existing shared DBs, prefer reviewed migrations/baseline.
+> For the existing `boiler_db`, baseline migrations (`prisma migrate resolve`) instead of `prisma db push` to avoid destructive changes. `prisma db push` is for fresh dev databases only.
 
-## Run
+## Run (long-lived Node)
 ```powershell
-npm run dev
+npm run dev          # web on :8083
+npm run worker       # cron/watchdog/startup catch-up sidecar
+npm run realtime     # chat server on :8084 (requires: npm i socket.io)
 ```
-Open http://localhost:8083
 
-## Build
+Production:
 ```powershell
 npm run build
 npm run start
 ```
+Or with Docker: `docker build -t broiler-farming-next .`
 
-## API (implemented)
+## API (implemented foundation)
 - `POST /api/v1/auth/register`
 - `POST /api/v1/auth/login`
 - `POST /api/v1/auth/logout?area=admin|farmer|guest`
+- `POST /api/internal/cron/[job]` (requires `x-cron-secret`)
 
 ## Feature parity roadmap
-The following v1.0 domains are planned to be ported into v1.1 in slices:
-Farm/Batch CRUD, Daily Logs, Inventory/Expenses, Medicine/Alarms/Tasks, Estimation/Profit/Variance, Marketplace/Orders, Licenses, Payments/Premium, Notifications/Chat, Admin/Reports/Moderation, Myanmar numeral/phone validation parity, cron/worker jobs.
+Farm/Batch/DailyLog → Medicine/Alarms/Notifications → Estimation/Expense/Profit → Marketplace/Orders → Payments/Licenses → Admin/Analytics/Reports → Chat/Chatbot, preserving JSON shapes, HTTP statuses, `@Transactional` boundaries (Prisma `$transaction` + `SELECT ... FOR UPDATE`), Myanmar Unicode and Pyidaungsu PDF font shaping.

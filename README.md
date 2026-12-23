@@ -17,20 +17,20 @@ Next.js 15 · TypeScript · Tailwind CSS · Prisma · MySQL · JWT
 | Version | Status | Location |
 |---|---|---|
 | **v1.1 (Next.js)** | ✅ Active development | [`/nextjs`](./nextjs) |
-| v1.0 (Java Spring Boot) | Backup/reference | root Java project (`src/`, `pom.xml`) |
+| v1.0 (Java Spring Boot) | Backup/reference | root Java project (`src/`, `pom.xml`, `boiler_db_full.sql`) |
 
-> The original Java code is kept as a backup/reference while v1.1 reaches full feature parity.
+> **Deployment choice:** long-lived Node (web + worker + realtime). Full Prisma schema mapped to all 50 tables of `boiler_db_full.sql` (MySQL 8.0.46, `utf8mb4`). The original Java code is kept as backup/reference while v1.1 reaches full feature parity.
 
 ## What v1.1 Includes
 
 ### Implemented foundation (runnable)
+- ✅ Full Prisma schema for **50 tables / 27 enums / 69 FKs** from `boiler_db_full.sql` (`bit(1)`, `decimal`, `datetime(6)`, exact column/FK parity)
 - ✅ Modern responsive landing page (mobile-first)
-- ✅ Register / Login / Logout flow
-- ✅ JWT auth + role-specific HTTP-only cookies (`admin_auth_token`, `farmer_auth_token`, `guest_auth_token`)
-- ✅ Prisma + MySQL schema mapping for core tables (`users`, `farms`, `batches`)
-- ✅ Role-based dashboard shells (Farmer / Guest / Admin)
-- ✅ Middleware route protection
-- ✅ API error shape parity (`timestamp`, `status`, `error`, `message`)
+- ✅ Register / Login / Logout flow with exact `AuthResponse` JSON contract
+- ✅ JWT auth (`jose`) + role-specific HTTP-only cookies (`admin_auth_token`, `farmer_auth_token`, `guest_auth_token`), Bearer-only API auth, DB re-resolve
+- ✅ Role dashboard shells (Farmer / Guest / Admin) + middleware route protection
+- ✅ Core parity utilities: Myanmar numerals, Burmese phone/password rules, profanity filter, `ApiError {timestamp,status,error,message}` wrapper
+- ✅ Long-lived Node worker / realtime / secured cron design + Dockerfile
 
 ### Same-feature domain roadmap (porting from Java backup)
 - [ ] Farm & batch management (full CRUD/lifecycle)

@@ -1,4 +1,4 @@
-﻿@import "tailwindcss";
+@import "tailwindcss";
 
 :root { --bg: #f7f7f2; --fg: #1b2a1f; --brand: #2f7d4f; --brand-dark: #1f5a37; }
 body { background: var(--bg); color: var(--fg); font-family: ui-sans-serif, system-ui, sans-serif; }
