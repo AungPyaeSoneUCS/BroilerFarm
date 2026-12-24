@@ -35,5 +35,21 @@ build/
 ### Claude Code ###
 .claude/
 
+### Next.js / Node ###
+node_modules/
+.next/
+out/
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+
+### Reference backups (original Java design stays on disk, not in the Next.js repo) ###
+/legacy-java/
+/old-design-of-code/
+
 ### Runtime uploads ###
 /uploads/
+
+/public/uploads/
+
