@@ -1,148 +1,133 @@
 ﻿<div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:134e2a,50:1f7a45,100:7fdca4&height=230&section=header&text=Broiler%20Farming%20System&fontSize=46&fontColor=ffffff&animation=fadeIn&fontAlignY=34&desc=v1.1%20Next.js%20Remake%20%E2%80%A2%20Responsive%20%E2%80%A2%20MySQL%20%E2%80%A2%20Long-lived%20Node&descAlignY=56&descSize=16" width="100%" alt="header" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:134e2a,45:1f7a45,100:7fdca4&height=240&section=header&text=Broiler%20Farming%20System&fontSize=48&fontColor=ffffff&animation=fadeIn&fontAlignY=34&desc=Next.js%20Root%20Remake%20%E2%80%A2%20Legacy-Exact%20UI%20%E2%80%A2%20MySQL%20%2B%20Prisma&descAlignY=56&descSize=16" width="100%" alt="Broiler Farming System header" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2800&pause=900&color=2E8B57&center=true&vCenter=true&width=900&lines=Modern+Farm+Management+%26+Marketplace;Next.js+15+%2B+TypeScript+%2B+Prisma+%2B+MySQL;Mobile-first+Responsive+for+All+Devices;Java+Spring+Boot+v1.0+kept+as+backup" alt="Typing SVG" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=22&duration=2600&pause=900&color=2E8B57&center=true&vCenter=true&width=980&lines=Same+Legacy+Design%2C+Fonts%2C+Styles+and+Pages;Next.js+15+%2B+TypeScript+%2B+Prisma+%2B+MySQL;Root-level+App+Router+Migration+from+Spring+Boot+%2F+JSP;Farmer+%E2%80%A2+Guest+%E2%80%A2+Admin+%E2%80%A2+Marketplace" alt="Typing SVG" />
 
-<br/>
+<p>
+  <a href="./README.md"><img src="https://img.shields.io/badge/🏠_Home-134e2a?style=for-the-badge" alt="Home" /></a>
+  <a href="./Run%20With%20Next%20JS.md"><img src="https://img.shields.io/badge/🚀_Run_Next.js-1f7a45?style=for-the-badge" alt="Run" /></a>
+  <a href="./Database.md"><img src="https://img.shields.io/badge/🗄️_Database-0b5c8a?style=for-the-badge" alt="Database" /></a>
+  <a href="./ABOUT_PROJECT.md"><img src="https://img.shields.io/badge/📘_About-8a5a1f?style=for-the-badge" alt="About" /></a>
+  <a href="./change.md"><img src="https://img.shields.io/badge/🧭_Migration-5a3f8a?style=for-the-badge" alt="Migration" /></a>
+  <a href="./How%20To%20Run.md"><img src="https://img.shields.io/badge/🕰️_Legacy_Run-7a3b2e?style=for-the-badge" alt="Legacy" /></a>
+</p>
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)](./nextjs)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](./nextjs/tsconfig.json)
-[![MySQL](https://img.shields.io/badge/MySQL-8.0.46-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](./Database.md)
-[![Prisma](https://img.shields.io/badge/Prisma-ORM-2D3748?style=for-the-badge&logo=prisma)](./nextjs/prisma/schema.prisma)
-[![License](https://img.shields.io/badge/Version-1.1-2ea44f?style=for-the-badge)](./change.md)
-
-<br/>
-
-**[🚀 Run v1.1](./Run%20With%20Next%20JS.md)** · **[🗄️ Database](./Database.md)** · **[📖 About](./ABOUT_PROJECT.md)** · **[🧭 Migration](./change.md)** · **[🛠️ Legacy Run](./How%20To%20Run.md)**
+<p>
+  <img src="https://img.shields.io/badge/Next.js-15-black?style=flat-square&logo=next.js" alt="Next.js" />
+  <img src="https://img.shields.io/badge/React-19-149eca?style=flat-square&logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Prisma-ORM-2D3748?style=flat-square&logo=prisma" alt="Prisma" />
+  <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/UI-Legacy%20Exact-F4A261?style=flat-square" alt="Legacy UI" />
+</p>
 
 </div>
 
----
+> **Docs navbar:** [Home](./README.md) · [Run With Next.js](./Run%20With%20Next%20JS.md) · [Database](./Database.md) · [About Project](./ABOUT_PROJECT.md) · [Migration Plan](./change.md) · [How To Run (legacy)](./How%20To%20Run.md) · [HELP](./HELP.md)
 
-## ✨ Version 1.1 (Current)
+## What changed (latest root migration)
 
-**v1.1** is the new Next.js (App Router) remake of the original Java Spring Boot system — redesigned to be **mobile/tablet/desktop responsive** with the same core business domains.
+This repository was migrated so the **Next.js app lives at the repo root** (no `nextjs/` app folder). The old Spring Boot/JSP app was replaced as the active app, while the original Java source is preserved locally as an ignored reference (`legacy-java/`) and the original UI source as `old-design-of-code/` (ignored).
 
-| Version | Status | Location |
-|---|---|---|
-| **v1.1 (Next.js)** | ✅ Active development | [/nextjs](./nextjs) |
-| v1.0 (Java Spring Boot) | 📦 Backup/reference | root Java project (src/, pom.xml, oiler_db_full.sql) |
+### Delivered in this migration
+- ✅ Root-level Next.js 15 App Router app (`src/app`, `package.json`, `prisma/`, `scripts/`).
+- ✅ Legacy design preserved: same fonts, colors, CSS, JS, images, icons, page structure, Burmese copy.
+- ✅ Static assets copied verbatim into `public/` from the old `static/` tree.
+- ✅ Public/auth/dashboard pages ported to TSX with original markup/classes/IDs/script order.
+- ✅ Legacy URL redirects added in `next.config.mjs`.
+- ✅ Auth API parity (`/api/v1/auth/login|register|logout`) + core read/write APIs used by legacy JS.
+- ✅ Compatibility fallback for not-yet-ported legacy `/api/v1/*` endpoints (safe JSON defaults / JSON 501).
+- ✅ `npm run build` passes.
 
-> **Deployment choice:** long-lived Node (web + worker + realtime). Full Prisma schema mapped to all 50 tables of oiler_db_full.sql (MySQL 8.0.46, utf8mb4). The original Java code is kept as backup/reference while v1.1 reaches full feature parity.
+## Modern project structure
 
-## 🧩 What v1.1 Includes
+```text
+broiler-farming-system/                  # Next.js app (root)
+├─ src/
+│  ├─ app/
+│  │  ├─ (home)/page.tsx                 # legacy home page (exact structure)
+│  │  ├─ (site)/                         # /breeds /articles /faq /guide
+│  │  ├─ (auth)/                         # /login /register
+│  │  ├─ (dashboard)/                    # /farmer/* /guest/* /admin/*
+│  │  ├─ (voucher)/                      # printable estimation voucher
+│  │  ├─ api/internal/cron/[job]/        # secured cron fallback
+│  │  └─ api/v1/                         # legacy-compatible API routes
+│  ├─ components/                        # HeadLinks, LegacyScripts, SiteChrome
+│  ├─ lib/                               # env, http errors, myanmar numerals, phone/password
+│  ├─ middleware.ts                      # /admin /farmer /guest page guards
+│  └─ server/
+│     ├─ api/                            # dto + http helpers (legacy JSON shapes)
+│     ├─ auth/                           # JWT/cookies/session (DB re-resolve)
+│     ├─ db/prisma.ts
+│     ├─ moderation/
+│     └─ services/
+├─ public/                               # VERBATIM legacy assets (css/js/images/icons/fonts refs)
+│  ├─ public_assets/  shared/  admin/  farmer/  guest/
+│  └─ uploads/logo/                      # required logo assets
+├─ prisma/schema.prisma                  # 50-model MySQL schema (legacy parity)
+├─ scripts/
+│  ├─ worker.ts                          # long-lived cron/watchdog sidecar
+│  ├─ realtime.ts                        # Socket.IO realtime sidecar
+│  └─ convert-old-ui.mjs                 # JSP/JSPF -> TSX converter used for migration
+├─ .env.example
+├─ next.config.mjs
+├─ package.json
+├─ Database.md / Run With Next JS.md / ABOUT_PROJECT.md / change.md
+├─ old-design-of-code/                   # local ignored reference (original UI source)
+└─ legacy-java/                          # local ignored reference (original Spring Boot app)
+```
 
-### ✅ Implemented foundation (runnable)
-- ✅ Full Prisma schema for **50 tables / 27 enums / 69 FKs** from oiler_db_full.sql (it(1), decimal, datetime(6), exact column/FK parity)
-- ✅ Modern responsive landing page (mobile-first)
-- ✅ Register / Login / Logout flow with exact AuthResponse JSON contract
-- ✅ JWT auth (jose) + role-specific HTTP-only cookies (dmin_auth_token, armer_auth_token, guest_auth_token), Bearer-only API auth, DB re-resolve
-- ✅ Role dashboard shells (Farmer / Guest / Admin) + middleware route protection
-- ✅ Core parity utilities: Myanmar numerals, Burmese phone/password rules, profanity filter, ApiError {timestamp,status,error,message} wrapper
-- ✅ Long-lived Node worker / realtime / secured cron design + Dockerfile
+## What is used
 
-### 🛣️ Same-feature domain roadmap (porting from Java backup)
-- [ ] Farm & batch management (full CRUD/lifecycle)
-- [ ] Daily logs, inventory, expenses
-- [ ] Medicine schedules, alarms, medication tasks
-- [ ] Estimation, variance, profit, vouchers/reports
-- [ ] Marketplace (sales posts, buy requests, offers, orders, multi-slip payments)
-- [ ] Licenses (submit/review/renew/capacity/history)
-- [ ] Payments/premium/config
-- [ ] Chat (P2P/group), notifications, push/SMS
-- [ ] Admin management, analytics, moderation, PDF reports
-- [ ] Myanmar numeral/phone/password/profanity parity utilities
-- [ ] Cron/worker jobs (rollover, sweeps, expiry)
-
-## 🧱 Tech Stack (v1.1)
-
-`	ext
-Framework    Next.js 15 (App Router) + React 19
-Language     TypeScript (strict)
-UI           Tailwind CSS (responsive/mobile-first)
-DB/ORM       Prisma + MySQL 8.0.46
-Auth         JWT (jose) + bcryptjs + HTTP-only cookies
-Validation   Zod
-Legacy       Java 21 / Spring Boot 4.1 (backup)
-`
-
-## ⚡ Quick Start (v1.1)
-
-`powershell
-cd nextjs
-npm install
-Copy-Item .env.example .env
-# edit .env (DATABASE_URL, JWT_SECRET)
-npx prisma validate
-npx prisma generate
-npm run dev
-`
-
-Open: **http://localhost:8083**
-
-> Full guide: **[Run With Next JS.md](./Run%20With%20Next%20JS.md)**
-
-## 📁 Project Structure
-
-`	ext
-broiler-farming-system/
-├─ nextjs/                     # v1.1 Next.js app (active)
-│  ├─ src/app/                 # App Router pages + API routes
-│  │  ├─ (public)/             # landing/login/register
-│  │  ├─ farmer/dashboard/     # farmer shell
-│  │  ├─ guest/dashboard/      # guest shell
-│  │  ├─ admin/dashboard/      # admin shell
-│  │  └─ api/v1/auth/          # auth API routes
-│  ├─ src/server/              # auth/db/services/moderation
-│  ├─ src/lib/                 # env/validation/http helpers
-│  ├─ prisma/schema.prisma     # MySQL schema (50 tables)
-│  └─ scripts/                 # worker + realtime
-├─ boiler_db_full.sql          # MySQL 8.0.46 source-of-truth dump
-├─ src/                        # v1.0 Java Spring Boot (backup)
-├─ Run With Next JS.md         # v1.1 run guide
-├─ Database.md                 # database design
-├─ ABOUT_PROJECT.md            # project overview
-├─ change.md                   # migration plan
-└─ How To Run.md               # legacy Java run guide
-`
-
-## 🗄️ Database
-
-v1.1 uses the same MySQL database design (oiler_db) with full schema parity (**50 tables / 27 enums / 69 FKs**).
-
-See: **[Database.md](./Database.md)**
-
-## 🔐 Auth / API Contract
-
-- POST /api/v1/auth/register
-- POST /api/v1/auth/login
-- POST /api/v1/auth/logout?area=admin|farmer|guest
-- Bearer JWT for API + role-specific HTTP-only cookies for web areas.
-- Error shape:
-
-`json
-{ "timestamp": "...", "status": 400, "error": "Bad Request", "message": "..." }
-`
-
-## 📚 Documentation
-
-| Document | Description |
+| Layer | Technology |
 |---|---|
-| [🚀 Run With Next JS.md](./Run%20With%20Next%20JS.md) | Run the v1.1 Next.js app (recommended) |
-| [🗄️ Database.md](./Database.md) | MySQL schema, tables, relationships, enums |
-| [📖 ABOUT_PROJECT.md](./ABOUT_PROJECT.md) | Full project/domain explanation & architecture |
-| [🧭 change.md](./change.md) | Spring Boot -> Next.js migration plan & progress |
-| [🛠️ How To Run.md](./How%20To%20Run.md) | Legacy Java (v1.0 backup) run guide |
-| [nextjs/README.md](./nextjs/README.md) | App-local Next.js notes |
+| Framework | Next.js 15 (App Router), React 19 |
+| Language | TypeScript (strict) |
+| Styling/UI | Legacy CSS/Bootstrap/Bootstrap Icons/fonts preserved exactly (plus project styles) |
+| Database | MySQL 8.0 (`boiler_db`) |
+| ORM | Prisma (`prisma/schema.prisma`) |
+| Auth | JWT (`jose`) + `bcryptjs`, per-area HTTP-only cookies + Bearer support |
+| Validation/utilities | Zod, Myanmar numeral/phone/password helpers |
+| Runtime jobs | `scripts/worker.ts` (cron/watchdog), `scripts/realtime.ts` (Socket.IO) |
+| Legacy parity | `src/server/api/http.ts` + `dto.ts`, legacy JS contract kept |
 
----
+## How to build
+
+```powershell
+npm install
+Copy-Item .env.example .env   # edit DATABASE_URL / JWT_SECRET
+npx prisma generate
+npm run typecheck
+npm run build
+```
+
+## How to run
+
+```powershell
+# 1) configure .env (MySQL must be running; default port 3306)
+npm install
+npx prisma generate
+
+# 2) web app (default :8083)
+npm run dev
+
+# 3) optional sidecars (separate terminals)
+npm run worker
+npm run realtime
+```
+
+Open: `http://localhost:8083`
+
+> Full step-by-step (Windows/MySQL/env/troubleshooting): **[Run With Next JS.md](./Run%20With%20Next%20JS.md)**  
+> Database schema/ER diagram: **[Database.md](./Database.md)**
+
+## Notes
+
+- The active app is the **root Next.js app**. Legacy Java/Spring Boot is kept only as local reference (`legacy-java/`, ignored).
+- Ported UI is legacy-exact; some business APIs are still being ported. Missing legacy endpoints return safe JSON defaults / JSON 501 instead of crashing the UI.
+- Uploaded/runtime data (`uploads/`, `.env`, build outputs) are gitignored; required logo assets are included under `public/uploads/logo/`.
+
 <div align="center">
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:134e2a,50:1f7a45,100:7fdca4&height=120&section=footer" width="100%" alt="footer" />
-
-**v1.1 Next.js** · Java backup retained · Mobile responsive · Long-lived Node · Same core features roadmap
-
-[Run Next.js](./Run%20With%20Next%20JS.md) · [Database](./Database.md) · [About](./ABOUT_PROJECT.md) · [Migration](./change.md)
-
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:7fdca4,50:1f7a45,100:134e2a&height=110&section=footer" width="100%" alt="footer" />
 </div>

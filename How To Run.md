@@ -1,132 +1,71 @@
 ﻿<div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:5c2a0b,100:e07a2f&height=140&section=header&text=How%20To%20Run&fontSize=44&fontColor=ffffff&desc=Legacy%20Java%20v1.0%20Backup%20%E2%80%A2%20Spring%20Boot&descAlignY=72&descSize=16" width="100%" alt="How to run" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:5c2a0b,50:b45a2a,100:e07a2f&height=150&section=header&text=How%20To%20Run&fontSize=46&fontColor=ffffff&desc=Active%3A%20Next.js%20Root%20App%20%E2%80%A2%20Legacy%20Java%20kept%20as%20reference&descAlignY=74&descSize=15" width="100%" alt="How to run" />
+
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=2600&pause=900&color=E07A2F&center=true&vCenter=true&width=860&lines=Use+the+root+Next.js+app+for+v1.2;Legacy+Spring+Boot+docs+kept+for+reference;npm+install+%E2%86%92+prisma+generate+%E2%86%92+npm+run+dev" alt="typing" />
+
+<p>
+  <a href="./README.md"><img src="https://img.shields.io/badge/🏠_Home-134e2a?style=for-the-badge" alt="Home" /></a>
+  <a href="./Run%20With%20Next%20JS.md"><img src="https://img.shields.io/badge/🚀_Run_Next.js-1f7a45?style=for-the-badge" alt="Run" /></a>
+  <a href="./Database.md"><img src="https://img.shields.io/badge/🗄️_Database-0b5c8a?style=for-the-badge" alt="Database" /></a>
+  <a href="./HELP.md"><img src="https://img.shields.io/badge/🆘_HELP-444444?style=for-the-badge" alt="Help" /></a>
+</p>
 
 </div>
 
-> **Docs:** [README](./README.md) · [Run With Next.js](./Run%20With%20Next%20JS.md) · [Database](./Database.md) · [About Project](./ABOUT_PROJECT.md) · [Migration Plan](./change.md) · [How To Run (legacy)](./How%20To%20Run.md)
+> **Docs navbar:** [Home](./README.md) · [Run With Next.js](./Run%20With%20Next%20JS.md) · [Database](./Database.md) · [About Project](./ABOUT_PROJECT.md) · [Migration Plan](./change.md) · [How To Run (legacy)](./How%20To%20Run.md)
 
-# How To Run
+## ✅ Active (recommended): Next.js root app
 
-> **v1.1 (Next.js) is the active version.** For the recommended Next.js run guide, see **[Run With Next JS.md](./Run%20With%20Next%20JS.md)**.  
-> Also see: [Database.md](./Database.md) · [ABOUT_PROJECT.md](./ABOUT_PROJECT.md) · [change.md](./change.md) · [README.md](./README.md)
+The active application is now the **root Next.js app**.
 
-## Next.js v1.1 (Active, recommended)
-
-See the full guide: **[Run With Next JS.md](./Run%20With%20Next%20JS.md)** (also [
-extjs/README.md](./nextjs/README.md)).
-
-`powershell
-cd nextjs
+### Quick run
+```powershell
 npm install
 Copy-Item .env.example .env
-npx prisma validate
+# edit .env -> DATABASE_URL / JWT_SECRET
 npx prisma generate
-npm run dev        # web :8083
-npm run worker     # cron/watchdog sidecar
-npm run realtime   # chat :8084 (npm i socket.io)
-`
+npm run dev
+```
 
-- Open: http://localhost:8083
-- DB: MySQL 8.0.46 oiler_db (see [Database.md](./Database.md))
+Open `http://localhost:8083`.
+
+### Build
+```powershell
+npm run typecheck
+npm run build
+npm run start
+```
+
+For full setup/troubleshooting, use **[Run With Next JS.md](./Run%20With%20Next%20JS.md)**.
 
 ---
 
-## Legacy Java v1.0 (Backup reference)
+## 🕰️ Legacy reference (Spring Boot / Java)
 
-This guide is for running the original Spring Boot backup project on a local machine.
+The original Spring Boot source was moved out of the active root app and kept locally as `legacy-java/` (ignored). It is **not** the active runtime.
 
-## 1. Requirements
+If you need to run the legacy Java version, use the code from your legacy backup/branch and the original Maven/Spring Boot workflow:
 
-Install these first:
-
-- Java 21 (JDK 21)
-- MySQL 8.0+ (or MariaDB compatible)
-- Maven (optional, because project already includes Maven Wrapper mvnw.cmd)
-
-## 2. Database Setup
-
-1. Start MySQL service.
-2. Create database:
-
-`sql
-CREATE DATABASE boiler_db;
-`
-
-3. (Optional) Import sample/full dump:
-
-`ash
-mysql -u root -p boiler_db < boiler_db_full.sql
-`
-
-## 3. Configure Application
-
-Main config file:
-
-- src/main/resources/application.properties
-
-Default important values:
-
-- App URL: http://localhost:8083
-- DB URL: jdbc:mysql://localhost:3305/boiler_db?createDatabaseIfNotExist=true
-- DB username: oot
-- DB password: oot
-
-If your MySQL uses different port/user/password, update these values.
-
-## 4. Run The Project
-
-Open terminal in project root:
-
-`powershell
-cd C:\Users\ASUS\Desktop\Nan\broiler-farming-system
-`
-
-### Option A (Recommended): Maven Wrapper
-
-`powershell
+```powershell
+# example (legacy project root)
 .\mvnw.cmd spring-boot:run
-`
+```
 
-### Option B: Build JAR then run
+Legacy stack reference:
+- Java 21 + Spring Boot 4.1.0
+- Maven (`mvnw` / `mvnw.cmd`)
+- MySQL `boiler_db`
+- JSP/Thymeleaf/static assets (now ported into Next.js root `public/` and `src/app/`)
 
-`powershell
-.\mvnw.cmd clean package -DskipTests
-java -jar target\broiler-farming-system-0.0.1-SNAPSHOT.war
-`
+## Related docs
 
-## 5. Open In Browser
-
-- Home: http://localhost:8083/
-- Login: http://localhost:8083/login
-- Register: http://localhost:8083/register
-
-## 6. Stop The Project
-
-In the running terminal, press:
-
-- Ctrl + C
-
-## 7. Common Problems
-
-### Port already in use (8083)
-
-- Change server.port in pplication.properties (example: 8084)
-- Run again
-
-### Cannot connect to DB
-
-- Check MySQL service is running
-- Check DB name, port, username, password in pplication.properties
-
-### Java version error
-
-- Make sure Java 21 is installed and active:
-
-`powershell
-java -version
-`
+- [README.md](./README.md) — project overview + modern structure
+- [Run With Next JS.md](./Run%20With%20Next%20JS.md) — full Next.js run guide
+- [Database.md](./Database.md) — schema + ER diagram
+- [ABOUT_PROJECT.md](./ABOUT_PROJECT.md) — features/roles/architecture
+- [change.md](./change.md) — migration record
 
 <div align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:5c2a0b,100:e07a2f&height=40&section=footer" width="100%" alt="footer" />
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:5c2a0b,100:e07a2f&height=40&section=footer" width="100%" alt="footer" />
 </div>

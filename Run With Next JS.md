@@ -1,51 +1,57 @@
 ﻿<div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f5132,100:2ea44f&height=140&section=header&text=Run%20With%20Next.js&fontSize=40&fontColor=ffffff&desc=Broiler%20Farming%20System%20v1.1%20%E2%80%A2%20Long-lived%20Node&descAlignY=72&descSize=16" width="100%" alt="Run With Next.js" />
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f5132,50:1f7a45,100:2ea44f&height=150&section=header&text=Run%20With%20Next.js&fontSize=44&fontColor=ffffff&desc=Root%20App%20%E2%80%A2%20Legacy-Exact%20UI%20%E2%80%A2%20Prisma%20%2B%20MySQL&descAlignY=74&descSize=16" width="100%" alt="Run With Next.js" />
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=2600&pause=900&color=2EA44F&center=true&vCenter=true&width=760&lines=Install+%E2%86%92+Configure+%E2%86%92+Prisma+Generate+%E2%86%92+Run;Web+%2B+Worker+%2B+Realtime+for+full+parity;Responsive+on+mobile%2C+tablet%2C+and+desktop" alt="typing" />
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=18&duration=2600&pause=900&color=2EA44F&center=true&vCenter=true&width=860&lines=Install+%E2%86%92+Configure+.env+%E2%86%92+Prisma+Generate+%E2%86%92+Run;Root+Next.js+app+%28no+nextjs%2F+folder%29;npm+run+dev+%E2%80%A2+npm+run+worker+%E2%80%A2+npm+run+realtime" alt="typing" />
+
+<p>
+  <a href="./README.md"><img src="https://img.shields.io/badge/🏠_Home-134e2a?style=for-the-badge" alt="Home" /></a>
+  <a href="./Run%20With%20Next%20JS.md"><img src="https://img.shields.io/badge/🚀_Run_Next.js-1f7a45?style=for-the-badge" alt="Run" /></a>
+  <a href="./Database.md"><img src="https://img.shields.io/badge/🗄️_Database-0b5c8a?style=for-the-badge" alt="Database" /></a>
+  <a href="./ABOUT_PROJECT.md"><img src="https://img.shields.io/badge/📘_About-8a5a1f?style=for-the-badge" alt="About" /></a>
+  <a href="./change.md"><img src="https://img.shields.io/badge/🧭_Migration-5a3f8a?style=for-the-badge" alt="Migration" /></a>
+</p>
 
 </div>
 
-> **Docs:** [README](./README.md) · [Run With Next.js](./Run%20With%20Next%20JS.md) · [Database](./Database.md) · [About Project](./ABOUT_PROJECT.md) · [Migration Plan](./change.md) · [How To Run (legacy)](./How%20To%20Run.md)
+> **Docs navbar:** [Home](./README.md) · [Run With Next.js](./Run%20With%20Next%20JS.md) · [Database](./Database.md) · [About Project](./ABOUT_PROJECT.md) · [Migration Plan](./change.md) · [How To Run (legacy)](./How%20To%20Run.md)
 
-> The modern, mobile-responsive Next.js version of the Broiler Farming System.
-> For the legacy Spring Boot run guide, see [How To Run.md](./How%20To%20Run.md).
+## Quick start (Windows / PowerShell)
 
----
-
-## At a glance
-
-| | |
-|---|---|
-| **App** | Next.js 15 (App Router) + React 19 + TypeScript (strict) |
-| **DB** | MySQL 8.0.46 — oiler_db (existing dump: [oiler_db_full.sql](./boiler_db_full.sql)) |
-| **ORM** | Prisma (50 models, 27 enums, 69 FKs — full schema parity) |
-| **Auth** | JWT (jose) + bcrypt + role-specific HTTP-only cookies |
-| **Deploy model** | Long-lived Node (web + worker + realtime sidecar) |
-| **Default port** | 8083 (web), 8084 (realtime) |
-
-## Prerequisites
-
-- **Node.js 20+** and **npm**
-- **MySQL 8.0.46** running with database oiler_db
-- (Optional) socket.io for realtime chat: 
-pm i socket.io inside 
-extjs/
-
-## 1. Install
-
-`powershell
-cd nextjs
+```powershell
+# from repo root
 npm install
+
+# create env file
 Copy-Item .env.example .env
-`
+# then edit .env (DATABASE_URL, JWT_SECRET, etc.)
 
-## 2. Configure environment (
-extjs/.env)
+# prisma client
+npx prisma validate
+npx prisma generate
 
-`env
+# run web app
+npm run dev
+```
+
+Open: **http://localhost:8083**
+
+## What you need
+
+| Requirement | Notes |
+|---|---|
+| Node.js | 20+ recommended (Next.js 15) |
+| npm | comes with Node |
+| MySQL | 8.0+ recommended, database `boiler_db` |
+| Git | for clone/pull/push |
+
+## Environment (`.env`)
+
+Create `.env` from `.env.example`:
+
+```env
 PORT=8083
-DATABASE_URL="mysql://root:root@localhost:3305/boiler_db"
+DATABASE_URL="mysql://root:root@localhost:3306/boiler_db"
 JWT_SECRET="replace-with-a-strong-secret-at-least-32-bytes"
 JWT_EXPIRATION_MS=604800000
 OPAQUE_ID_SECRET="replace-with-a-strong-secret"
@@ -53,93 +59,78 @@ UPLOAD_DIR="uploads"
 APP_URL="http://localhost:8083"
 CRON_SECRET="replace-with-strong-cron-secret"
 REALTIME_PORT=8084
-`
+```
 
-> Keep JWT_SECRET stable across restarts; changing it invalidates existing sessions.
+### Important
+- Use the **real MySQL port** on your machine (common: `3306`; some local setups use `3307`).
+- Do **not** run `prisma db push` against an existing shared/prod-like DB unless you intend schema changes.
+- `.env` is gitignored.
 
-## 3. Prisma (existing database)
+## Commands
 
-`powershell
-npx prisma validate
-npx prisma generate
-`
-
-**Important:** this schema is mapped to the existing oiler_db (50 tables).  
-- Fresh local dev DB only: 
-px prisma db push
-- Existing/shared DB: **baseline migrations** (prisma migrate resolve) — do **not** destructive push/reset.
-
-## 4. Run (long-lived Node)
-
-`powershell
-npm run dev        # web (App Router + API) on :8083
-npm run worker     # cron/watchdog/startup-catch-up sidecar
-npm run realtime   # Socket.IO chat server on :8084 (needs socket.io)
-`
-
-Open: **http://localhost:8083**
-
-## 5. Production build
-
-`powershell
-npm run build
-npm run start      # serves on :8083
-`
-
-Docker (web image):
-`powershell
-cd nextjs
-docker build -t broiler-farming-next .
-docker run --env-file .env -p 8083:8083 broiler-farming-next
-`
-> Run 
-pm run worker / 
-pm run realtime as separate long-lived processes (or containers) alongside the web app.
-
-## Main routes
-
-| Area | URL |
+| Command | Purpose |
 |---|---|
-| Public home | / |
-| Login / Register | /login, /register |
-| Farmer dashboard | /farmer/dashboard |
-| Guest dashboard | /guest/dashboard |
-| Admin dashboard | /admin/dashboard |
+| `npm run dev` | Start Next.js dev server on port 8083 |
+| `npm run build` | `prisma generate` + production build |
+| `npm run start` | Start production server on port 8083 |
+| `npm run typecheck` | TypeScript check (`tsc --noEmit`) |
+| `npm run worker` | Long-lived cron/watchdog sidecar |
+| `npm run realtime` | Socket.IO realtime sidecar (port 8084) |
+| `npm run db:validate` | Validate Prisma schema |
+| `npm run db:generate` | Generate Prisma client |
 
-## Implemented API (v1.1 foundation)
+## Run the full local stack
 
-| Method | Endpoint | Notes |
-|---|---|---|
-| POST | /api/v1/auth/register | creates FREE user; returns AuthResponse + sets role cookie |
-| POST | /api/v1/auth/login | returns AuthResponse + sets role cookie |
-| POST | /api/v1/auth/logout?area=admin\|farmer\|guest | clears area cookie (or all) |
-| POST | /api/internal/cron/[job] | secured by x-cron-secret |
+Use separate terminals:
 
-**Auth contract:** Authorization: Bearer <JWT> for /api/**; role-specific HTTP-only cookies for page areas (dmin_auth_token, armer_auth_token, guest_auth_token).  
-**Error contract:** { "timestamp", "status", "error", "message" }.
+```powershell
+# terminal 1 - web
+npm run dev
+```
+
+```powershell
+# terminal 2 - worker/cron sidecar (optional but recommended)
+npm run worker
+```
+
+```powershell
+# terminal 3 - realtime sidecar (optional)
+npm run realtime
+```
+
+## Build for production
+
+```powershell
+npm install
+npx prisma generate
+npm run typecheck
+npm run build
+npm run start
+```
+
+## Project structure (root)
+
+```text
+.
+├─ src/app/                 # Next.js routes (pages + /api/v1 + internal cron)
+├─ src/components/          # shared UI/layout/script helpers
+├─ src/server/              # auth, db, dto/http helpers, services
+├─ public/                  # legacy static assets (verbatim)
+├─ prisma/schema.prisma     # MySQL schema (50 models)
+├─ scripts/worker.ts        # cron/watchdog
+├─ scripts/realtime.ts      # realtime server
+├─ .env.example
+└─ package.json
+```
 
 ## Troubleshooting
 
-- **DB connection error:** verify MySQL is running, port/db/user/password match DATABASE_URL.
-- **P1012 / Prisma errors:** run 
-px prisma validate and 
-px prisma generate.
-- **Port in use:** 
-pm run dev -- -p 3000 (and update APP_URL).
-- **Auth/cookie issues:** clear site cookies/localStorage, confirm JWT_SECRET unchanged.
-- **Realtime not starting:** install optional dep 
-pm i socket.io in 
-extjs/.
-
-## Related docs
-
-- [README.md](./README.md) — project overview
-- [ABOUT_PROJECT.md](./ABOUT_PROJECT.md) — features, roles, architecture
-- [Database.md](./Database.md) — schema & table design
-- [How To Run.md](./How%20To%20Run.md) — legacy Java (v1.0) run guide
-- [change.md](./change.md) — migration plan & progress
-- [nextjs/README.md](./nextjs/README.md) — app-local notes
+- **Login/API fails / DB error**: check `DATABASE_URL`, MySQL service, port, DB name `boiler_db`.
+- **Prisma client missing**: run `npx prisma generate`.
+- **Port 8083 in use**: stop the other process or run `next dev -p 8085` (and update APP_URL if needed).
+- **Page loads but some data actions fail**: some legacy `/api/v1/*` business endpoints are still being ported; fallback returns safe JSON/501.
+- **Legacy Java files**: kept locally under `legacy-java/` (ignored), not the active app.
 
 <div align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f5132,100:2ea44f&height=40&section=footer" width="100%" alt="footer" />
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:0f5132,100:2ea44f&height=40&section=footer" width="100%" alt="footer" />
 </div>
