@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 <img src="https://capsule-render.vercel.app/api?type=rect&color=0:3a1d5c,50:6d3fb8,100:8a4fff&height=150&section=header&text=Migration%20%26%20Change%20Log&fontSize=42&fontColor=ffffff&desc=Spring%20Boot%2FJSP%20%E2%86%92%20Next.js%20Root%20App%20(legacy-exact%20UI)&descAlignY=74&descSize=15" width="100%" alt="Migration" />
 
@@ -57,15 +57,15 @@ Replace the active Spring Boot/JSP root app with a **Next.js app at repository r
 
 ```mermaid
 flowchart TB
-  B[Browser\nLegacy-exact pages + legacy JS] --> NX[Next.js 15 App Router (root)]
-  NX --> MW[middleware.ts\n/admin /farmer /guest guards]
-  NX --> API[/api/v1/* Route Handlers/]
-  API --> DTO[src/server/api/dto.ts + http.ts]
-  API --> AUTH[src/server/auth/*]
-  DTO --> PRISMA[Prisma Client]
+  B["Browser<br/>Legacy-exact pages + legacy JS"] --> NX["Next.js 15 App Router (root)"]
+  NX --> MW["middleware.ts<br/>/admin /farmer /guest guards"]
+  NX --> API["/api/v1/* Route Handlers"]
+  API --> DTO["src/server/api/dto.ts + http.ts"]
+  API --> AUTH["src/server/auth/*"]
+  DTO --> PRISMA["Prisma Client"]
   AUTH --> PRISMA
-  PRISMA --> MYSQL[(MySQL boiler_db)]
-  NX --> STATIC[public/* verbatim legacy assets]
+  PRISMA --> MYSQL[("MySQL boiler_db")]
+  NX --> STATIC["public/* verbatim legacy assets"]
 ```
 
 ## Modern project structure
